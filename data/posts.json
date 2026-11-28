@@ -1,5 +1,28 @@
 [
   {
+    "slug": "find-lost-phone",
+    "date": "2026-11-28",
+    "tags": [
+      "android",
+      "iphone",
+      "security",
+      "lost-phone"
+    ],
+    "cover": "images/2026/cover-find-lost-phone.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ضاع هاتفك؟ كيف تحدد مكانه وتقفله وتمسحه عن بُعد",
+      "excerpt": "دليل عملي لتجهيز هاتف أندرويد أو آيفون مسبقًا، وما تفعله خطوة بخطوة إذا ضاع أو سُرق لحماية بياناتك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-28"
+  },
+  {
     "slug": "fifa-cyberattack-data-breach",
     "date": "2026-11-28",
     "tags": [
