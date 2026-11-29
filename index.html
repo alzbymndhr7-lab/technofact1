@@ -403,6 +403,7 @@ footer .fs a:hover{color:var(--a);border-color:var(--a)}
 .ofc-snd:focus-visible,.kcta:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .ofc.day .ofsvg [class^="win"]{opacity:.08!important;animation:none!important}
 .ag.st .ag-r{color:#f9a8d4}
+.ag.mt{padding:2px 7px 3px}.ag.mt .ag-r{display:none}.ag.mt .ag-n{font-size:11px}
 .kcta{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;white-space:nowrap;font-size:12px;font-weight:700;color:#fff;text-decoration:none;
   background:linear-gradient(135deg,#ec4899,#f97316);border-radius:999px;padding:6px 12px;box-shadow:0 8px 24px rgba(236,72,153,.4);animation:kpulse 2.4s ease-in-out infinite}
 @keyframes kpulse{50%{box-shadow:0 8px 34px rgba(236,72,153,.75)}}
@@ -905,58 +906,71 @@ function obox(x,y,z,w,d,h,c,cls=''){
   return `<g class="${cls}"><polygon points="${P2(L)}" fill="${c[1]}"/><polygon points="${P2(R)}" fill="${c[2]}"/><polygon points="${P2(T)}" fill="${c[0]}"/></g>`;
 }
 const oshadow=(x,y,rx=44,ry=15,op=.45)=>{const [a,b]=iso(x,y,0);return `<ellipse cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" rx="${rx}" ry="${ry}" fill="#000" opacity="${op}" filter="url(#ofBlur)"/>`};
-const C={desk:['#24324f','#1a2540','#121b30'],deskF:['#1b2742','#152038','#0f182b'],mon:['#0b1222','#1c2740','#111a2e'],chair:['#2a1f3d','#21182f','#181124'],
+const C={desk:['#e8edf4','#c5cfdc','#a7b3c5'],deskF:['#d3dbe6','#b5c0cf','#98a5b8'],mon:['#0b1222','#1c2740','#111a2e'],chair:['#263044','#1b2333','#131a27'],
   dark:['#141d31','#0f1729','#0b1120'],wood:['#5b4636','#47362a','#382a20'],white:['#e8eef7','#c9d3e3','#aab6ca']};
 const SKIN=['#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac','#d4a373'];
 
 const AGENTS=[
- {id:'noor',e:'🧠',n:['نور','Noor'],r:['رئيسة التحرير','Editor-in-Chief'],shirt:'#22d3ee',skin:1,hair:'#2b1a12',hs:'long',pose:'point',pos:[6.0,1.15],
+ {id:'boss',e:'👔',n:['أحمد','Ahmed'],r:['المدير العام','General Manager'],shirt:'#1e293b',skin:1,hair:'#1a1a1a',hs:'beard',desk:[1.3,1.95],dev:'mon',exec:1,
+  d:['يضع رؤية تكنو فاكت ويتابع كل الأقسام: المدونة واستوديو التصميم وطلبات العملاء.','Sets Techno Fact’s vision and oversees every wing: the blog, the design studio and client requests.'],
+  t:[['يراجع تقرير الزيارات اليومي','يعتمد خطة محتوى الأسبوع','يتابع طلبات المواقع الجديدة'],['Reviewing the daily traffic report','Approving this week’s content plan','Following up on new website requests']]},
+ {id:'noor',e:'🧠',n:['نور','Noor'],r:['رئيسة التحرير','Editor-in-Chief'],shirt:'#22d3ee',skin:1,hair:'#2b1a12',hs:'long',pose:'point',pos:[7.5,2.5],
   d:['تدير غرفة العمليات وتقرر ماذا يُنشر ومتى، وتراجع كل مقال قبل خروجه للعالم.','Runs the newsroom, decides what ships and when, and reviews every article before it goes live.'],
   t:[['توزّع مهام اليوم على الفريق','تراجع خطة النشر الأسبوعية','تعتمد «{post}» للنشر'],['Assigning today’s tasks','Reviewing the weekly plan','Approving “{post}”']]},
- {id:'sami',e:'🔬',n:['سامي','Sami'],r:['باحث تقني','Tech Researcher'],shirt:'#818cf8',skin:2,hair:'#1a1a1a',hs:'short',glasses:1,desk:[2.2,3.0],dev:'mon',
+ {id:'sami',e:'🔬',n:['سامي','Sami'],r:['باحث تقني','Tech Researcher'],shirt:'#818cf8',skin:2,hair:'#1a1a1a',hs:'short',glasses:1,desk:[1.4,6.4],dev:'mon',
   d:['يغوص في المصادر والأوراق العلمية وأخبار التقنية، ويحوّلها لأفكار مقالات قوية.','Digs through papers, sources and tech news and turns them into strong article ideas.'],
   t:[['يتابع آخر أخبار الذكاء الاصطناعي','يجمع مصادر لمقال جديد','يقرأ ورقة بحثية عن النماذج اللغوية'],['Tracking the latest AI news','Collecting sources for a new piece','Reading a paper on language models']]},
- {id:'layan',e:'✍️',n:['ليان','Layan'],r:['كاتبة المحتوى العربي','Arabic Writer'],shirt:'#f472b6',skin:4,hair:'#6d28d9',hs:'hijab',desk:[5.0,3.0],dev:'laptop',
+ {id:'layan',e:'✍️',n:['ليان','Layan'],r:['كاتبة المحتوى العربي','Arabic Writer'],shirt:'#f472b6',skin:4,hair:'#6d28d9',hs:'hijab',desk:[3.8,6.4],dev:'laptop',
   d:['تحوّل الأفكار التقنية المعقدة لمقالات عربية واضحة وممتعة.','Turns complex tech ideas into clear, enjoyable Arabic articles.'],
   t:[['تكتب مسودة «{post}»','تبسّط شرح مفهوم تقني','تصيغ مقدمة جذابة للمقال'],['Drafting “{post}”','Simplifying a tech concept','Writing a catchy intro']]},
- {id:'adam',e:'🌍',n:['آدم','Adam'],r:['كاتب ومترجم إنجليزي','English Writer'],shirt:'#34d399',skin:0,hair:'#7c4a1e',hs:'short',desk:[7.8,3.0],dev:'mon',
+ {id:'adam',e:'🌍',n:['آدم','Adam'],r:['كاتب ومترجم إنجليزي','English Writer'],shirt:'#34d399',skin:0,hair:'#7c4a1e',hs:'short',desk:[6.2,6.4],dev:'mon',
   d:['يكتب النسخ الإنجليزية من المقالات ويترجمها بدقة تقنية.','Writes and translates the English versions with technical precision.'],
   t:[['يترجم «{post}» للإنجليزية','يراجع المصطلحات التقنية','يكتب ملخصاً بالإنجليزية'],['Translating “{post}”','Checking technical terms','Writing an English summary']]},
- {id:'rami',e:'🔎',n:['رامي','Rami'],r:['مدقّق الحقائق','Fact-Checker'],shirt:'#a3e635',skin:3,hair:'#111',hs:'curly',glasses:1,desk:[2.2,6.2],dev:'dual',
+ {id:'rami',e:'🔎',n:['رامي','Rami'],r:['مدقّق الحقائق','Fact-Checker'],shirt:'#a3e635',skin:3,hair:'#111',hs:'curly',glasses:1,desk:[8.6,6.4],dev:'dual',
   d:['لا تمر أي معلومة قبل أن يتأكد منها — قلب «تكنو فاكت» النابض.','No fact gets through unchecked — the beating heart of Techno Fact.'],
   t:[['يتحقق من 12 مصدراً','يراجع الأرقام والإحصائيات','يطابق الاقتباسات مع أصلها'],['Verifying 12 sources','Checking numbers & stats','Matching quotes to their origin']]},
- {id:'haya',e:'🎨',n:['هيا','Haya'],r:['مصممة الأغلفة','Cover Designer'],shirt:'#fb923c',skin:5,hair:'#3b0d0d',hs:'bun',desk:[5.0,6.2],dev:'tablet',
+ {id:'haya',e:'🎨',n:['هيا','Haya'],r:['مصممة الأغلفة','Cover Designer'],shirt:'#fb923c',skin:5,hair:'#3b0d0d',hs:'bun',desk:[1.4,9.6],dev:'tablet',
   d:['تصمم أغلفة المقالات وبطاقات المشاركة والهوية البصرية للموقع.','Designs article covers, share cards and the site’s visual identity.'],
   t:[['تصمم غلاف «{post}»','تختار ألوان بطاقة المشاركة','تجهّز صورة لإنستغرام'],['Designing the cover for “{post}”','Picking share-card colors','Preparing an Instagram visual']]},
- {id:'kareem',e:'💻',n:['كريم','Kareem'],r:['مطوّر الواجهات','Frontend Developer'],shirt:'#60a5fa',skin:1,hair:'#000',hs:'cap',desk:[7.8,6.2],dev:'dual',
+ {id:'kareem',e:'💻',n:['كريم','Kareem'],r:['مطوّر الواجهات','Frontend Developer'],shirt:'#60a5fa',skin:1,hair:'#000',hs:'cap',desk:[3.8,9.6],dev:'dual',
   d:['يبني ويحسّن واجهة الموقع لتكون سريعة وجميلة على كل الأجهزة.','Builds and polishes the site so it’s fast and beautiful on every device.'],
   t:[['يحسّن سرعة تحميل الموقع','يبني مكوّن جديد للمدونة','يصلح عرض الجداول على الموبايل'],['Speeding up page loads','Building a new blog component','Fixing tables on mobile']]},
- {id:'yousef',e:'🛡️',n:['يوسف','Yousef'],r:['مهندس الأمن والخوادم','Security & Infra'],shirt:'#ef4444',skin:2,hair:'#222',hs:'beard',pose:'stand',pos:[1.55,9.75],
+ {id:'yousef',e:'🛡️',n:['يوسف','Yousef'],r:['مهندس الأمن والخوادم','Security & Infra'],shirt:'#ef4444',skin:2,hair:'#222',hs:'beard',pose:'stand',pos:[1.25,11.45],
   d:['يحرس الخوادم ليلاً ونهاراً ويغلق أي ثغرة قبل أن تُستغل.','Guards the servers day and night and closes every hole before it’s exploited.'],
   t:[['يراقب الخوادم 24/7','يفحص الثغرات الأمنية','يحدّث شهادات HTTPS'],['Monitoring servers 24/7','Scanning for vulnerabilities','Renewing HTTPS certificates']]},
- {id:'maya',e:'📈',n:['مايا','Maya'],r:['خبيرة SEO','SEO Specialist'],shirt:'#facc15',skin:4,hair:'#a16207',hs:'long',desk:[3.5,9.2],dev:'laptop',
+ {id:'maya',e:'📈',n:['مايا','Maya'],r:['خبيرة SEO','SEO Specialist'],shirt:'#facc15',skin:4,hair:'#a16207',hs:'long',desk:[6.2,9.6],dev:'laptop',
   d:['تجعل مقالاتك تظهر في أول نتائج جوجل.','Gets your articles to the top of Google results.'],
   t:[['تحسّن ظهور «{post}» في جوجل','تحلل الكلمات المفتاحية','تحدّث خريطة الموقع'],['Ranking “{post}” on Google','Analyzing keywords','Updating the sitemap']]},
- {id:'omar',e:'📱',n:['عمر','Omar'],r:['مدير السوشال ميديا','Social Media'],shirt:'#c084fc',skin:0,hair:'#4a2511',hs:'short',pose:'walk',path:[[10.9,2.2],[10.9,10.4]],
+ {id:'omar',e:'📱',n:['عمر','Omar'],r:['مدير السوشال ميديا','Social Media'],shirt:'#c084fc',skin:0,hair:'#4a2511',hs:'short',pose:'walk',path:[[2.8,11.4],[10.4,11.4]],
   d:['ينشر المقالات على كل المنصات ويتفاعل مع المتابعين.','Shares every article across platforms and talks with followers.'],
   t:[['ينشر «{post}» على فيسبوك','يرد على تعليقات المتابعين','يجدول منشورات الأسبوع'],['Posting “{post}” on Facebook','Replying to followers','Scheduling this week’s posts']]},
- {id:'salma',e:'📊',n:['سلمى','Salma'],r:['محللة البيانات','Data Analyst'],shirt:'#2dd4bf',skin:5,hair:'#1c1917',hs:'hijab2',desk:[6.4,9.2],dev:'dual',
+ {id:'salma',e:'📊',n:['سلمى','Salma'],r:['محللة البيانات','Data Analyst'],shirt:'#2dd4bf',skin:5,hair:'#1c1917',hs:'hijab2',desk:[8.6,9.6],dev:'dual',
   d:['تقرأ أرقام الزيارات وتكتشف ماذا يحب القرّاء.','Reads the traffic numbers and discovers what readers love.'],
   t:[['تحلل أرقام الزيارات','تكتشف أكثر المواضيع قراءة','تجهّز تقرير الأداء الأسبوعي'],['Analyzing traffic','Finding the most-read topics','Preparing the weekly report']]},
- {id:'ziad',e:'🧪',n:['زياد','Ziad'],r:['مراجع الكود والجودة','Code Review & QA'],shirt:'#f97316',skin:3,hair:'#0a0a0a',hs:'short',glasses:1,pose:'board',pos:[1.05,5.35],
+ {id:'ziad',e:'🧪',n:['زياد','Ziad'],r:['مراجع الكود والجودة','Code Review & QA'],shirt:'#f97316',skin:3,hair:'#0a0a0a',hs:'short',glasses:1,pose:'walk',path:[[.75,9.3],[.75,5.1],[2.6,4.85]],
   d:['يجرّب كل سطر كود في المقالات ويختبر الموقع قبل أي تحديث.','Tests every code sample and the whole site before any update.'],
   t:[['يراجع أمثلة الكود في المقالات','يختبر الموقع على كل الأجهزة','يكتب قائمة الملاحظات'],['Reviewing code samples','Testing on every device','Writing the bug list']]},
- {id:'lina',e:'🖌️',n:['لينا','Lina'],r:['مصممة المواقع','Web Designer'],shirt:'#f472b6',skin:0,hair:'#7c2d12',hs:'bun',desk:[12.4,3.0],dev:'tablet',studio:1,
+ {id:'lina',e:'🖌️',n:['لينا','Lina'],r:['مصممة المواقع','Web Designer'],shirt:'#f472b6',skin:0,hair:'#7c2d12',hs:'bun',desk:[11.6,6.4],dev:'tablet',studio:1,
   d:['تصمم مواقع المطاعم والعيادات والمحلات: الألوان والخطوط وتجربة الزائر من أول نظرة.','Designs sites for restaurants, clinics and shops: colors, type and the first-glance experience.'],
   t:[['تصمم واجهة نموذج المطعم','تختار ألوان هوية لعيادة أسنان','ترسم شكل الموقع على الموبايل أولاً'],['Designing the restaurant demo','Picking a dental clinic palette','Sketching the mobile layout first']]},
- {id:'fares',e:'🚀',n:['فارس','Fares'],r:['مطوّر مواقع العملاء','Client Web Developer'],shirt:'#38bdf8',skin:2,hair:'#111',hs:'short',desk:[12.4,6.2],dev:'dual',studio:1,
+ {id:'fares',e:'🚀',n:['فارس','Fares'],r:['مطوّر مواقع العملاء','Client Web Developer'],shirt:'#38bdf8',skin:2,hair:'#111',hs:'short',desk:[11.6,9.6],dev:'dual',studio:1,
   d:['يحوّل التصميم لموقع سريع يشتغل على كل الشاشات، مع زر واتساب وحجز وخريطة.','Turns designs into fast sites on every screen, with WhatsApp, booking and maps.'],
   t:[['يبرمج نموذج حجز الصالون','يربط زر الطلب بواتساب','يختبر سرعة النموذج على 4G'],['Coding the salon booking demo','Wiring the order button to WhatsApp','Speed-testing a demo on 4G']]},
- {id:'dana',e:'🤝',n:['دانة','Dana'],r:['مسؤولة العملاء','Client Success'],shirt:'#a78bfa',skin:4,hair:'#3f1d0b',hs:'hijab',pose:'walk',path:[[12.0,2.3],[12.0,10.5],[12.9,10.5]],studio:1,
+ {id:'dana',e:'🤝',n:['دانة','Dana'],r:['مسؤولة العملاء','Client Success'],shirt:'#a78bfa',skin:4,hair:'#3f1d0b',hs:'hijab',pose:'walk',path:[[14.45,5.3],[14.45,10.5]],studio:1,
   d:['تستقبل طلبات المواقع، تشرح الباقات، وتتابع مع صاحب المشروع حتى التسليم.','Takes website requests, explains the packages and follows up until delivery.'],
   t:[['تشرح الباقات والأسعار','تجهّز قائمة محتوى الموقع','تعرض نماذج المواقع على الشاشة'],['Explaining the packages','Preparing a site content checklist','Showing demo sites on the screen']]},
 ];
 
+/* ---------- meetings ---------- */
+const SEATS=[[14.8,2.45],[11.75,1.62],[12.55,1.62],[13.35,1.62],[14.15,1.62]]; // 0 = head of the table
+const MEETS=[
+ {t:['اجتماع التحرير الصباحي','Morning editorial meeting'],who:['boss','noor','sami','layan','rami'],
+  l:[[0,'صباح الخير، شو خطتنا اليوم؟','Morning all, what’s today’s plan?'],[1,'خبر تقني، دليل حماية، ومقال مقترح','A news piece, a security guide and a pick'],[2,'عندي خبرين قويين من آخر 24 ساعة','I have two strong stories from the last 24h'],[4,'كل رقم رح يتأكد من مصدره','Every number gets checked at the source'],[0,'ممتاز، يلا على الشغل','Great, let’s get to it']]},
+ {t:['مراجعة استوديو التصميم','Design studio review'],who:['boss','lina','fares','haya','kareem'],
+  l:[[0,'كيف النماذج على الموبايل؟','How do the demos look on mobile?'],[1,'خلّصت تصميم نموذج جديد','I finished a new demo design'],[2,'السرعة ممتازة حتى على 4G','Speed is great even on 4G'],[4,'زر واتساب صار أوضح','The WhatsApp button is clearer now'],[0,'خلّوه جاهز للريلز','Get it ready for the reels']]},
+ {t:['اجتماع الأداء الأسبوعي','Weekly performance review'],who:['boss','noor','maya','salma','adam'],
+  l:[[0,'شو الأرقام هالأسبوع؟','What do the numbers say this week?'],[3,'مقالات الحماية الأكثر قراءة','Security guides are the most read'],[2,'جوجل بلّش يظهر صفحاتنا','Google started showing our pages'],[1,'نزيد أدلة الحماية','Let’s add more security guides'],[0,'اتفقنا','Agreed']]},
+];
 /* ---------- people ---------- */
 function hairSVG(hs,X,hy,col,r=11){
   switch(hs){
@@ -974,8 +988,8 @@ function personSVG(a,X,Y,mode){ // X,Y = floor point (screen)
   const tTop=Y-(hipZ+.64)*S, hy=Y-(hipZ+.93)*S;
   let g='';
   if(!sit){
-    g+=`<g class="${mode==='walk'?'legL':''}"><rect x="${X-8}" y="${Y-.88*S}" width="6.5" height="${.86*S}" rx="3" fill="#1f2937"/><ellipse cx="${X-5}" cy="${Y}" rx="5" ry="2.6" fill="#0b0f19"/></g>`;
-    g+=`<g class="${mode==='walk'?'legR':''}"><rect x="${X+1.5}" y="${Y-.88*S}" width="6.5" height="${.86*S}" rx="3" fill="#273244"/><ellipse cx="${X+5}" cy="${Y}" rx="5" ry="2.6" fill="#0b0f19"/></g>`;
+    g+=`<g class="${mode==='walk'||mode==='go'?'legL':''}"><rect x="${X-8}" y="${Y-.88*S}" width="6.5" height="${.86*S}" rx="3" fill="#1f2937"/><ellipse cx="${X-5}" cy="${Y}" rx="5" ry="2.6" fill="#0b0f19"/></g>`;
+    g+=`<g class="${mode==='walk'||mode==='go'?'legR':''}"><rect x="${X+1.5}" y="${Y-.88*S}" width="6.5" height="${.86*S}" rx="3" fill="#273244"/><ellipse cx="${X+5}" cy="${Y}" rx="5" ry="2.6" fill="#0b0f19"/></g>`;
   }
   // arms
   if(mode==='point'){ g+=`<g class="armUp" style="transform-origin:${X+12}px ${tTop+5}px"><rect x="${X+10}" y="${tTop-22}" width="6.5" height="28" rx="3.2" fill="${a.shirt}"/><circle cx="${X+13.2}" cy="${tTop-23}" r="3.6" fill="${skin}"/></g>`; }
@@ -1002,125 +1016,153 @@ function personSVG(a,X,Y,mode){ // X,Y = floor point (screen)
 }
 
 /* ---------- desk stations ---------- */
+const WOOD=['#8a6a4f','#6e543e','#58432f'];
 function station(a){
   const [dx,dy]=a.desk, cx=dx+1, cy=dy-.32, [X,Y]=iso(cx,cy,0), acc=a.shirt;
   let back='', front='';
-  back+=oshadow(dx+1,dy+.5,70,24,.5);
-  back+=obox(cx-.36,cy-.62,.42,.72,.14,.82,C.chair);           // chair back
-  back+=personSVG(a,X,Y,'sit');
-  // screen light on face
+  back+=oshadow(dx+1,dy+.5,70,24,.42);
+  back+=obox(cx-.36,cy-.62,.42,.72,.14,a.exec?1.05:.82,a.exec?['#1f2937','#111827','#0b1120']:C.chair);
+  back+=`<g id="ofS-${a.id}">${personSVG(a,X,Y,'sit')}</g>`;
   const [gx,gy]=iso(cx,cy,1.45);
   back+=`<ellipse class="flick" cx="${gx}" cy="${gy}" rx="26" ry="20" fill="url(#ofScreenGlow)"/>`;
-  // desk
-  front+=obox(dx+.04,dy+.9,0,1.92,.1,.68,C.deskF);
-  front+=obox(dx,dy,.68,2,1,.07,C.desk);
-  // devices
+  const top=a.exec?WOOD:C.desk, panel=a.exec?['#6e543e','#58432f','#45341f']:C.deskF;
+  front+=obox(dx+.04,dy+.9,0,1.92,.1,.68,panel);
+  if(a.exec) front+=obox(dx+.04,dy,0,.1,.9,.68,panel)+obox(dx+1.86,dy,0,.1,.9,.68,panel);
+  front+=obox(dx,dy,.68,2,1,.07,top);
   const mon=(mx,my,w=.86)=>{const [lx,ly]=iso(mx+w/2,my+.06,1.06);
     return obox(mx+w/2-.05,my+.1,.75,.1,.1,.18,C.dark)+obox(mx,my,.88,w,.07,.5,C.mon)+`<circle cx="${lx}" cy="${ly}" r="3" fill="${acc}" opacity=".9" class="flick"/>`
       +`<polygon points="${P2([iso(mx,my+.07,.9),iso(mx+w,my+.07,.9),iso(mx+w,my+.07,.92),iso(mx,my+.07,.92)])}" fill="${acc}" opacity=".7"/>`;};
   if(a.dev==='mon') front+=mon(dx+.57,dy+.18);
   if(a.dev==='dual') front+=mon(dx+.12,dy+.18,.82)+mon(dx+1.02,dy+.18,.82);
-  if(a.dev==='laptop'){ front+=obox(dx+.6,dy+.35,.75,.8,.45,.03,C.white)+obox(dx+.6,dy+.3,.78,.8,.05,.46,['#cbd5e1','#94a3b8','#e2e8f0']);
+  if(a.dev==='laptop'){ front+=obox(dx+.6,dy+.35,.75,.8,.45,.03,['#94a3b8','#64748b','#cbd5e1'])+obox(dx+.6,dy+.3,.78,.8,.05,.46,['#475569','#334155','#64748b']);
     const [lx,ly]=iso(dx+1,dy+.35,1.02); front+=`<circle cx="${lx}" cy="${ly}" r="3.2" fill="#fff" opacity=".9"/>`; }
   if(a.dev==='tablet'){ front+=obox(dx+.45,dy+.25,.75,1.1,.7,.025,['#0f172a','#0b1222','#0b1222']);
     front+=`<polygon class="flick" points="${P2([iso(dx+.5,dy+.3,.78),iso(dx+1.5,dy+.3,.78),iso(dx+1.5,dy+.9,.78),iso(dx+.5,dy+.9,.78)])}" fill="url(#ofArt)"/>`; }
-  // mug + steam
-  const [mx,my]=iso(dx+1.75,dy+.75,.75);
-  front+=`<rect x="${mx-4}" y="${my-9}" width="8" height="9" rx="2" fill="#f8fafc"/><path class="steam" d="M${mx-1} ${my-12} q3 -5 0 -9 q-3 -4 0 -8" fill="none" stroke="#cbd5e1" stroke-width="1.4" opacity=".6"/>`;
-  // floating code particle
+  if(a.exec){ front+=obox(dx+1.45,dy+.62,.75,.42,.12,.1,['#fbbf24','#d97706','#b45309']);
+    const [nx,ny]=iso(dx+1.66,dy+.74,.83); front+=`<text x="${nx}" y="${ny}" font-size="5" text-anchor="middle" fill="#1c1917" font-weight="700" font-family="IBM Plex Sans Arabic,sans-serif">CEO</text>`; }
+  else { const [mx,my]=iso(dx+1.75,dy+.75,.75);
+    front+=`<rect x="${mx-4}" y="${my-9}" width="8" height="9" rx="2" fill="#f8fafc"/><path class="steam" d="M${mx-1} ${my-12} q3 -5 0 -9 q-3 -4 0 -8" fill="none" stroke="#cbd5e1" stroke-width="1.4" opacity=".6"/>`; }
   const [px,py]=iso(cx,cy,2.0);
-  back+=`<text class="particle" x="${px+18}" y="${py}" font-family="JetBrains Mono,monospace" font-size="11" fill="${acc}" style="animation-delay:${(a.desk[0]*0.7+a.desk[1]*0.3)%3}s">${['{ }','</>','01','=>','#','✓'][Math.floor(dx+dy)%6]}</text>`;
+  back+=`<text class="particle" x="${px+18}" y="${py}" font-family="JetBrains Mono,monospace" font-size="11" fill="${acc}" style="animation-delay:${(dx*0.7+dy*0.3)%3}s">${['{ }','</>','01','=>','#','✓'][Math.floor(dx+dy)%6]}</text>`;
   return {key:cx+cy, svg:back+front, label:iso(cx,cy,2.12)};
 }
 
 /* ---------- room ---------- */
 function wallMatrix(side){ const S=OF.S,H=OF.H;
   return side==='L'? `matrix(${.866*S},${-.5*S},0,${S},${OF.ox-10.392*S},${OF.oy+6*S-S*H})` : `matrix(${.866*S},${.5*S},0,${S},${OF.ox},${OF.oy-S*H})`; }
+const floorM=(x0,y0)=>`matrix(${.866*OF.S},${.5*OF.S},${-.866*OF.S},${.5*OF.S},${OF.ox+(x0-y0)*.866*OF.S},${OF.oy+(x0+y0)*.5*OF.S})`;
+const zone=(x0,y0,x1,y1,fill,extra='')=>`<polygon points="${P2([iso(x0,y0),iso(x1,y0),iso(x1,y1),iso(x0,y1)])}" fill="${fill}" ${extra}/>`;
 function roomSVG(){
-  const H=OF.H; let s='';
-  const X=OF.X, floor=[iso(0,0),iso(X,0),iso(X,12),iso(0,12)];
+  const H=OF.H, X=OF.X; let s='';
   s+=`<polygon points="${P2([iso(0,0),iso(0,12),iso(0,12,H),iso(0,0,H)])}" fill="url(#ofWallL)"/>`;
   s+=`<polygon points="${P2([iso(0,0),iso(X,0),iso(X,0,H),iso(0,0,H)])}" fill="url(#ofWallR)"/>`;
-  s+=`<polygon points="${P2(floor)}" fill="url(#ofFloor)"/>`;
+  s+=`<polygon points="${P2([iso(0,0),iso(X,0),iso(X,12),iso(0,12)])}" fill="url(#ofFloor)"/>`;
   let gl=''; for(let i=1;i<X;i++) gl+=`<line x1="${iso(i,0)[0]}" y1="${iso(i,0)[1]}" x2="${iso(i,12)[0]}" y2="${iso(i,12)[1]}"/>`; for(let i=1;i<12;i++) gl+=`<line x1="${iso(0,i)[0]}" y1="${iso(0,i)[1]}" x2="${iso(X,i)[0]}" y2="${iso(X,i)[1]}"/>`;
-  s+=`<g stroke="rgba(34,211,238,.07)" stroke-width="1">${gl}</g>`;
-  // rug glow
-  s+=`<polygon points="${P2([iso(1.6,2.3),iso(9.9,2.3),iso(9.9,10.7),iso(1.6,10.7)])}" fill="url(#ofRug)" opacity=".9"/>`;
-  // neon baseboards
-  s+=`<polygon points="${P2([iso(11.6,1.6),iso(14.9,1.6),iso(14.9,11.2),iso(11.6,11.2)])}" fill="url(#ofRug2)"/>`;
-  s+=`<polyline points="${P2([iso(0,12,.02),iso(0,0,.02),iso(X,0,.02)])}" fill="none" stroke="var(--a)" stroke-width="2.5" opacity=".75" filter="url(#ofGlow)"/>`;
+  s+=`<g stroke="rgba(148,163,184,.05)" stroke-width="1">${gl}</g>`;
+  // zones: manager parquet, meeting carpet, open-plan glow, studio rug
+  s+=zone(0,0,4.6,4.2,'rgba(146,104,66,.28)');
+  let pq=''; for(let i=.5;i<4.6;i+=.5) pq+=`<line x1="${iso(i,0)[0]}" y1="${iso(i,0)[1]}" x2="${iso(i,4.2)[0]}" y2="${iso(i,4.2)[1]}"/>`; s+=`<g stroke="rgba(0,0,0,.18)" stroke-width="1">${pq}</g>`;
+  s+=zone(10.4,0,X,4.2,'rgba(37,64,140,.35)');
+  s+=zone(11.0,.9,14.95,3.75,'rgba(15,23,42,.45)','rx="6"');
+  s+=zone(1.0,5.0,10.8,10.9,'url(#ofRug)');
+  s+=zone(11.2,5.1,X,11.7,'url(#ofRug2)');
+  s+=`<g transform="${floorM(11.35,11.55)}"><text x="1.85" y="0" font-size=".36" text-anchor="middle" fill="#f9a8d4" opacity=".5" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">استوديو التصميم</text></g>`;
+  // corridor guide lines (subtle)
+  s+=`<line x1="${iso(.4,4.85)[0]}" y1="${iso(.4,4.85)[1]}" x2="${iso(14.8,4.85)[0]}" y2="${iso(14.8,4.85)[1]}" stroke="rgba(125,211,252,.10)" stroke-width="2" stroke-dasharray="6 8"/>`;
+  s+=`<polyline points="${P2([iso(0,12,.02),iso(0,0,.02),iso(X,0,.02)])}" fill="none" stroke="var(--a)" stroke-width="2.5" opacity=".7" filter="url(#ofGlow)"/>`;
   s+=`<polyline points="${P2([iso(0,12,H),iso(0,0,H),iso(X,0,H)])}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>`;
   s+=`<line x1="${iso(0,0)[0]}" y1="${iso(0,0)[1]}" x2="${iso(0,0,H)[0]}" y2="${iso(0,0,H)[1]}" stroke="rgba(255,255,255,.07)" stroke-width="2"/>`;
-  // LEFT wall content (u from front 0..12, v down 0..H)
+  // LEFT wall (u = 12 - y)
   let L='';
-  // window + skyline
   L+=`<rect x="8.5" y=".35" width="3.1" height="1.85" rx=".05" fill="url(#ofSky)" stroke="#2b3a5c" stroke-width=".06"/>`;
   const bl=[[8.6,1.1,.35],[8.98,.75,.3],[9.32,1.3,.28],[9.62,.62,.38],[10.04,1.0,.3],[10.38,.85,.34],[10.76,1.25,.3],[11.1,.7,.42]];
-  bl.forEach(([x,top,w],i)=>{ L+=`<rect x="${x}" y="${top}" width="${w}" height="${2.2-top-.0}" fill="#0a1222"/>`;
+  bl.forEach(([x,top,w],i)=>{ L+=`<rect x="${x}" y="${top}" width="${w}" height="${2.2-top}" fill="#0a1222"/>`;
     for(let yy=top+.12;yy<2.1;yy+=.17) for(let xx=x+.06;xx<x+w-.06;xx+=.1) if((i*7+Math.round(yy*10)+Math.round(xx*10))%3) L+=`<rect class="win${(i+Math.round(yy*10))%4}" x="${xx.toFixed(2)}" y="${yy.toFixed(2)}" width=".045" height=".07" fill="#fde68a"/>`; });
   L+=`<circle id="ofMoon" cx="11.2" cy=".62" r=".16" fill="#f8fafc" opacity=".9" filter="url(#ofGlowS)"/>`;
   L+=`<line x1="10.05" y1=".35" x2="10.05" y2="2.2" stroke="#2b3a5c" stroke-width=".05"/><line x1="8.5" y1="1.25" x2="11.6" y2="1.25" stroke="#2b3a5c" stroke-width=".04"/>`;
-  // whiteboard
-  L+=`<rect x="5.25" y=".55" width="2.6" height="1.45" rx=".05" fill="#e8eef7" stroke="#94a3b8" stroke-width=".05"/>`;
-  L+=`<text x="7.65" y=".85" font-size=".2" fill="#0f172a" text-anchor="end" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">خطة الأسبوع ✓</text>`;
-  L+=`<g stroke="#0ea5e9" stroke-width=".04" fill="none"><rect x="5.45" y="1.05" width=".55" height=".35" rx=".04"/><rect x="6.3" y="1.05" width=".55" height=".35" rx=".04"/><rect x="7.12" y="1.05" width=".55" height=".35" rx=".04"/><path d="M6 1.22h.3M6.85 1.22h.27"/></g>`;
-  L+=`<path d="M5.5 1.75 L5.9 1.6 L6.3 1.68 L6.7 1.5 L7.1 1.55 L7.6 1.35" stroke="#ef4444" stroke-width=".05" fill="none"/>`;
-  // neon logo sign
+  L+=`<rect x="4.75" y=".55" width="2.5" height="1.45" rx=".05" fill="#e8eef7" stroke="#94a3b8" stroke-width=".05"/>`;
+  L+=`<text x="7.05" y=".85" font-size=".2" fill="#0f172a" text-anchor="end" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">خطة الأسبوع ✓</text>`;
+  L+=`<g stroke="#0ea5e9" stroke-width=".04" fill="none"><rect x="4.95" y="1.05" width=".55" height=".35" rx=".04"/><rect x="5.75" y="1.05" width=".55" height=".35" rx=".04"/><rect x="6.55" y="1.05" width=".55" height=".35" rx=".04"/><path d="M5.5 1.22h.25M6.3 1.22h.25"/></g>`;
+  L+=`<path d="M5.0 1.75 L5.4 1.6 L5.8 1.68 L6.2 1.5 L6.6 1.55 L7.05 1.35" stroke="#ef4444" stroke-width=".05" fill="none"/>`;
   L+=`<g filter="url(#ofGlow)"><rect x="1.4" y=".55" width="2.9" height="1.0" rx=".18" fill="none" stroke="var(--a)" stroke-width=".06"/>
     <text x="2.85" y="1.22" font-size=".5" text-anchor="middle" fill="var(--a)" font-family="JetBrains Mono,monospace" font-weight="600">&lt;TF/&gt;</text></g>`;
   L+=`<text x="2.85" y="1.9" font-size=".22" text-anchor="middle" fill="#a3e635" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" filter="url(#ofGlowS)">تكنو فاكت</text>`;
   s+=`<g transform="${wallMatrix('L')}">${L}</g>`;
-  // RIGHT wall: big live screen
+  // RIGHT wall (x direct)
   let R='';
-  R+=`<rect x="2.6" y=".3" width="7.8" height="2.25" rx=".08" fill="#050a14" stroke="#24324f" stroke-width=".07"/>`;
-  R+=`<rect x="2.72" y=".42" width="7.56" height="2.01" rx=".05" fill="url(#ofScreen)"/>`;
-  R+=`<circle class="pulse" cx="10.0" cy=".66" r=".07" fill="#ef4444"/><text x="9.86" y=".71" font-size=".17" fill="#fca5a5" text-anchor="end" font-family="JetBrains Mono,monospace" font-weight="600">LIVE</text>`;
-  R+=`<text x="2.9" y=".71" font-size=".17" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-weight="600">TECHNO FACT · NEWSROOM</text>`;
-  R+=`<text id="ofHead" x="10.05" y="1.18" font-size=".27" fill="#fff" text-anchor="end" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700"></text>`;
-  R+=`<text id="ofSub" x="10.05" y="1.5" font-size=".17" fill="#94a3b8" text-anchor="end" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif"></text>`;
-  for(let i=0;i<9;i++){ const h=.25+((i*37)%10)/22; R+=`<rect class="bar" style="animation-delay:${i*.18}s" x="${3.0+i*.32}" y="${2.3-h}" width=".2" height="${h}" rx=".03" fill="${i%3?'#22d3ee':'#a3e635'}" opacity=".85"/>`; }
-  R+=`<polyline points="6.2,2.2 6.7,1.95 7.2,2.05 7.7,1.75 8.2,1.85 8.7,1.6 9.2,1.7 9.9,1.45" fill="none" stroke="#a3e635" stroke-width=".05" class="dash"/>`;
-  R+=`<text id="ofStat" x="10.05" y="2.32" font-size=".16" fill="#a3e635" text-anchor="end" font-family="JetBrains Mono,monospace"></text>`;
-  // wall clock & shelf
-  R+=`<circle cx="11.3" cy=".9" r=".32" fill="#0b1222" stroke="#cbd5e1" stroke-width=".04"/><line id="ofHandH" x1="11.3" y1=".9" x2="11.3" y2=".72" stroke="#fff" stroke-width=".05"/><line id="ofHandM" x1="11.3" y1=".9" x2="11.3" y2=".64" stroke="var(--a)" stroke-width=".035"/>`;
-  R+=`<rect x="0.6" y=".9" width="1.5" height=".06" fill="#47362a"/><rect x=".7" y=".62" width=".14" height=".28" fill="#ef4444"/><rect x=".86" y=".66" width=".12" height=".24" fill="#3b82f6"/><rect x="1.0" y=".6" width=".15" height=".3" fill="#a3e635"/><circle cx="1.7" cy=".78" r=".12" fill="#22c55e"/>`;
-  // design studio wall (x 12..14.8)
-  R+=`<g filter="url(#ofGlow)"><rect x="12.0" y=".35" width="2.75" height=".78" rx=".14" fill="none" stroke="#f472b6" stroke-width=".05"/>
-    <text x="13.375" y=".68" font-size=".22" text-anchor="middle" fill="#f9a8d4" font-family="JetBrains Mono,monospace" font-weight="600">&lt;design/&gt;</text>
-    <text x="13.375" y=".98" font-size=".2" text-anchor="middle" fill="#fce7f3" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">استوديو التصميم</text></g>`;
-  [['#f97316','#fde68a'],['#0ea5e9','#e0f2fe'],['#ec4899','#fce7f3']].forEach(([c1,c2],i)=>{ const x=12.05+i*.93;
-    R+=`<rect x="${x}" y="1.38" width=".8" height=".95" rx=".04" fill="#0b1222" stroke="#334155" stroke-width=".03"/><rect x="${x+.06}" y="1.44" width=".68" height=".14" fill="${c1}"/><rect x="${x+.06}" y="1.64" width=".68" height=".3" fill="${c2}" opacity=".85"/><rect x="${x+.06}" y="2.0" width=".3" height=".05" fill="#94a3b8"/><rect x="${x+.06}" y="2.1" width=".45" height=".05" fill="#64748b"/><rect x="${x+.44}" y="2.16" width=".3" height=".1" rx=".03" fill="${c1}"/>`; });
+  // manager office: shelf + vision frame
+  R+=`<rect x=".5" y="1.0" width="1.7" height=".06" fill="#6e543e"/><rect x=".6" y=".72" width=".14" height=".28" fill="#ef4444"/><rect x=".76" y=".76" width=".12" height=".24" fill="#3b82f6"/><rect x=".9" y=".7" width=".15" height=".3" fill="#a3e635"/><rect x="1.07" y=".74" width=".1" height=".26" fill="#f8fafc"/><circle cx="1.8" cy=".88" r=".12" fill="#22c55e"/>`;
+  R+=`<rect x=".5" y="1.5" width="1.7" height=".06" fill="#6e543e"/><rect x=".62" y="1.22" width=".5" height=".28" rx=".03" fill="#fbbf24"/><rect x="1.3" y="1.26" width=".13" height=".24" fill="#64748b"/><rect x="1.46" y="1.2" width=".13" height=".3" fill="#0ea5e9"/>`;
+  R+=`<rect x="2.55" y=".5" width="1.7" height="1.2" rx=".04" fill="#0b1222" stroke="#b45309" stroke-width=".05"/><text x="3.4" y=".86" font-size=".18" text-anchor="middle" fill="#fbbf24" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">رؤيتنا</text>
+    <text x="3.4" y="1.12" font-size=".11" text-anchor="middle" fill="#cbd5e1" font-family="IBM Plex Sans Arabic,sans-serif">تقنية واضحة لكل عربي</text><rect x="2.85" y="1.3" width="1.1" height=".05" fill="#334155"/><rect x="3.0" y="1.42" width=".8" height=".05" fill="#334155"/>`;
+  // newsroom live screen
+  R+=`<rect x="5.0" y=".3" width="5.0" height="2.2" rx=".08" fill="#050a14" stroke="#24324f" stroke-width=".07"/>`;
+  R+=`<rect x="5.1" y=".4" width="4.8" height="2.0" rx=".05" fill="url(#ofScreen)"/>`;
+  R+=`<circle class="pulse" cx="9.68" cy=".62" r=".06" fill="#ef4444"/><text x="9.56" y=".67" font-size=".15" fill="#fca5a5" text-anchor="end" font-family="JetBrains Mono,monospace" font-weight="600">LIVE</text>`;
+  R+=`<text x="5.25" y=".67" font-size=".14" fill="#7dd3fc" font-family="JetBrains Mono,monospace" font-weight="600">TECHNO FACT · NEWSROOM</text>`;
+  R+=`<text id="ofHead" x="9.75" y="1.1" font-size=".22" fill="#fff" text-anchor="end" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700"></text>`;
+  R+=`<text id="ofSub" x="9.75" y="1.38" font-size=".14" fill="#94a3b8" text-anchor="end" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif"></text>`;
+  for(let i=0;i<8;i++){ const h=.2+((i*37)%10)/26; R+=`<rect class="bar" style="animation-delay:${i*.18}s" x="${5.3+i*.26}" y="${2.22-h}" width=".16" height="${h}" rx=".03" fill="${i%3?'#22d3ee':'#a3e635'}" opacity=".85"/>`; }
+  R+=`<polyline points="7.6,2.12 7.9,1.95 8.2,2.02 8.5,1.8 8.8,1.88 9.1,1.66 9.4,1.74 9.75,1.55" fill="none" stroke="#a3e635" stroke-width=".04" class="dash"/>`;
+  R+=`<text id="ofStat" x="9.75" y="2.3" font-size=".12" fill="#a3e635" text-anchor="end" font-family="JetBrains Mono,monospace"></text>`;
+  R+=`<circle cx="10.2" cy=".7" r=".16" fill="#0b1222" stroke="#cbd5e1" stroke-width=".03"/><line id="ofHandH" x1="10.2" y1=".7" x2="10.2" y2=".6" stroke="#fff" stroke-width=".035"/><line id="ofHandM" x1="10.2" y1=".7" x2="10.2" y2=".57" stroke="var(--a)" stroke-width=".025"/>`;
+  // meeting room presentation screen
+  R+=`<rect x="11.05" y=".42" width="3.55" height="1.95" rx=".06" fill="#050a14" stroke="#334155" stroke-width=".06"/><rect x="11.13" y=".5" width="3.39" height="1.79" rx=".04" fill="#0b1730"/>`;
+  R+=`<text x="11.3" y=".72" font-size=".12" fill="#93c5fd" font-family="JetBrains Mono,monospace" font-weight="600">MEETING ROOM</text><circle id="ofMtgDot" cx="14.32" cy=".68" r=".06" fill="#22c55e"/>`;
+  R+=`<text id="ofMtgT" x="12.825" y="1.2" font-size=".2" fill="#fff" text-anchor="middle" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700"></text>`;
+  R+=`<text id="ofMtgS" x="12.825" y="1.5" font-size=".13" fill="#94a3b8" text-anchor="middle" direction="rtl" font-family="IBM Plex Sans Arabic,sans-serif"></text>`;
+  R+=`<g opacity=".8"><rect x="11.5" y="1.75" width=".7" height=".36" rx=".04" fill="#1d4ed8"/><rect x="12.45" y="1.75" width=".7" height=".36" rx=".04" fill="#0e7490"/><rect x="13.4" y="1.75" width=".7" height=".36" rx=".04" fill="#9d174d"/></g>`;
   s+=`<g transform="${wallMatrix('R')}">${R}</g>`;
   return s;
 }
+/* glass partitions, split into short segments so they sort correctly with furniture */
+function glassRun(x0,y0,x1,y1,h=2.3){ const out=[], n=Math.max(1,Math.round(Math.hypot(x1-x0,y1-y0))); for(let i=0;i<n;i++){
+  const ax=x0+(x1-x0)*i/n, ay=y0+(y1-y0)*i/n, bx=x0+(x1-x0)*(i+1)/n, by=y0+(y1-y0)*(i+1)/n;
+  const p=[iso(ax,ay,0),iso(bx,by,0),iso(bx,by,h),iso(ax,ay,h)];
+  out.push({key:(ax+bx)/2+(ay+by)/2+.35, svg:`<polygon points="${P2(p)}" fill="rgba(186,230,253,.07)"/><line x1="${p[3][0]}" y1="${p[3][1]}" x2="${p[2][0]}" y2="${p[2][1]}" stroke="rgba(186,230,253,.5)" stroke-width="2"/><line x1="${p[0][0]}" y1="${p[0][1]}" x2="${p[1][0]}" y2="${p[1][1]}" stroke="rgba(148,163,184,.45)" stroke-width="2.5"/><line x1="${p[0][0]}" y1="${p[0][1]}" x2="${p[3][0]}" y2="${p[3][1]}" stroke="rgba(186,230,253,.28)" stroke-width="1.5"/>
+    <polygon points="${P2([iso(ax,ay,h*.55),iso(bx,by,h*.55),iso(bx,by,h*.6),iso(ax,ay,h*.6)])}" fill="rgba(255,255,255,.06)"/>`}); }
+  return out; }
 function propsList(){
   const L=[];
+  // glass rooms
+  L.push(...glassRun(4.6,0,4.6,4.2), ...glassRun(0,4.2,3.5,4.2), ...glassRun(4.4,4.2,4.6,4.2));
+  L.push(...glassRun(10.4,0,10.4,4.2), ...glassRun(10.4,4.2,11.0,4.2), ...glassRun(12.0,4.2,15,4.2));
+  L.push({key:6.5,svg:`<g transform="${planeM(.15,4.2,2.15)}"><rect x=".15" y=".06" width="2.3" height=".34" rx=".08" fill="rgba(15,23,42,.75)" stroke="#b45309" stroke-width=".03"/><text x="1.3" y=".3" font-size=".19" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">مكتب المدير العام</text></g>`});
+  L.push({key:16.7,svg:`<g transform="${planeM(12.15,4.2,2.15)}"><rect x=".1" y=".06" width="2.6" height=".34" rx=".08" fill="rgba(15,23,42,.75)" stroke="#3b82f6" stroke-width=".03"/><circle id="ofMtgDot2" cx=".32" cy=".23" r=".07" fill="#22c55e"/><text x="1.5" y=".3" font-size=".19" text-anchor="middle" fill="#dbeafe" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">غرفة الاجتماعات</text></g>`});
+  // manager office: guest chairs + armchair corner
+  const gchair=(x,y)=>({key:x+y+.2,svg:oshadow(x+.25,y+.25,18,7,.35)+obox(x,y,0,.5,.5,.38,['#334155','#1e293b','#0f172a'])+obox(x,y+.38,.38,.5,.12,.38,['#475569','#334155','#1e293b'])});
+  L.push(gchair(1.75,3.25),gchair(2.6,3.25));
   // server rack (front-left)
-  let sr=oshadow(.75,10.6,40,16)+obox(.25,9.9,0,.75,1.3,2.25,C.dark);
-  for(let r=0;r<9;r++){ for(let k=0;k<3;k++){ const [x,y]=iso(1.0,10.05+k*.38,.25+r*.22); sr+=`<circle class="led${(r+k)%4}" cx="${x}" cy="${y}" r="1.8" fill="${(r+k)%5?'#22c55e':'#f59e0b'}"/>`; } }
-  const [ux,uy]=iso(1.0,10.55,2.0); sr+=`<rect x="${ux-12}" y="${uy-4}" width="24" height="6" rx="2" fill="var(--a)" opacity=".7" filter="url(#ofGlowS)"/>`;
+  let sr=oshadow(.62,10.55,40,16)+obox(.12,9.9,0,.75,1.3,2.25,C.dark);
+  for(let r=0;r<9;r++){ for(let k=0;k<3;k++){ const [x,y]=iso(.87,10.05+k*.38,.25+r*.22); sr+=`<circle class="led${(r+k)%4}" cx="${x}" cy="${y}" r="1.8" fill="${(r+k)%5?'#22c55e':'#f59e0b'}"/>`; } }
+  const [ux,uy]=iso(.87,10.55,2.0); sr+=`<rect x="${ux-12}" y="${uy-4}" width="24" height="6" rx="2" fill="var(--a)" opacity=".7" filter="url(#ofGlowS)"/>`;
   L.push({key:10.9,svg:sr});
-  // plants
-  const plant=(x,y,s=1)=>{ const [px,py]=iso(x+.25,y+.25,.55*s); return oshadow(x+.25,y+.25,20,8)+obox(x,y,0,.5,.5,.5*s,['#7c2d12','#5b2410','#431a0b'])+
+  const plant=(x,y,s=1)=>{ const [px,py]=iso(x+.25,y+.25,.55*s); return oshadow(x+.25,y+.25,20,8)+obox(x,y,0,.5,.5,.5*s,['#e2e8f0','#cbd5e1','#94a3b8'])+
     `<g class="sway" style="transform-origin:${px}px ${py+6}px"><circle cx="${px-8}" cy="${py-8}" r="10" fill="#15803d"/><circle cx="${px+7}" cy="${py-12}" r="11" fill="#16a34a"/><circle cx="${px}" cy="${py-22}" r="10" fill="#22c55e"/></g>`; };
-  L.push({key:1.2,svg:plant(.35,.35,1.1)}); L.push({key:15.2,svg:plant(14.3,.35)}); L.push({key:19.5,svg:plant(9.3,10.6)});
-  // coffee corner (right front)
-  let cf=oshadow(11.4,7.2,30,12)+obox(11.05,6.6,0,.8,1.2,.95,C.wood)+obox(11.25,6.8,.95,.45,.5,.55,['#334155','#1f2937','#111827']);
-  const [cx,cy]=iso(11.48,7.3,1.25); cf+=`<circle cx="${cx}" cy="${cy}" r="2.5" fill="#ef4444" class="led1"/>`;
-  L.push({key:18.2,svg:cf});
-  // studio kiosk: a standing screen that cycles the demo sites
-  let ks=oshadow(13.8,9.75,46,14)+obox(13.72,9.62,0,.16,.12,.95,C.dark)+obox(13.35,9.58,0,.9,.4,.06,C.dark)+obox(13.0,9.6,.95,1.6,.12,1.35,['#1f2937','#111827','#0b1222']);
-  ks+=`<g transform="${planeM(13.06,9.72,2.24)}"><rect x="0" y="0" width="1.48" height="1.23" fill="url(#ofSite)"/>
+  L.push({key:1.2,svg:plant(.3,.3,1.1)},{key:5.6,svg:plant(5.0,.3)},{key:15.4,svg:plant(14.35,.35)},{key:22.6,svg:plant(10.85,11.25)});
+  // lounge in the newsroom corner
+  L.push({key:9.0,svg:oshadow(5.9,3.1,46,14,.35)+obox(5.1,2.9,0,1.6,.62,.36,['#0e7490','#155e75','#164e63'])+obox(5.1,2.9,.36,1.6,.16,.42,['#0891b2','#0e7490','#155e75'])+obox(5.35,3.75,0,.9,.45,.3,WOOD)});
+  // coffee bar
+  let cf=oshadow(9.5,.8,30,12)+obox(9.0,.35,0,1.15,.7,.95,WOOD)+obox(9.15,.42,.95,.42,.45,.5,['#334155','#1f2937','#111827']);
+  const [cx,cy]=iso(9.36,.87,1.25); cf+=`<circle cx="${cx}" cy="${cy}" r="2.5" fill="#ef4444" class="led1"/>`;
+  L.push({key:9.9,svg:cf});
+  // meeting room: chairs, table
+  SEATS.forEach(([sx,sy])=>L.push({key:sx+sy-.3,svg:oshadow(sx,sy+.3,22,8,.35)+obox(sx-.36,sy-.62,.42,.72,.14,.82,['#334155','#1e293b','#0f172a'])}));
+  let tb=oshadow(12.8,2.6,150,30,.45)+obox(11.6,2.2,0,2.4,.5,.66,['#1f2937','#111827','#0b1120'])+obox(11.3,2.0,.66,3.0,.9,.08,WOOD);
+  [[11.8,2.25],[12.6,2.25],[13.4,2.25],[14.2,2.25]].forEach(([x,y],i)=>{ tb+=i%2?obox(x-.2,y,.74,.42,.3,.02,['#f8fafc','#e2e8f0','#cbd5e1']):obox(x-.22,y-.05,.74,.44,.32,.025,['#475569','#334155','#64748b']); });
+  L.push({key:16.9,svg:tb});
+  // studio kiosk cycling the demo sites
+  let ks=oshadow(14.25,11.1,40,12)+obox(14.18,11.0,0,.14,.12,.95,C.dark)+obox(13.85,10.95,0,.8,.35,.06,C.dark)+obox(13.6,11.0,.95,1.3,.12,1.15,['#1f2937','#111827','#0b1222']);
+  ks+=`<g transform="${planeM(13.66,11.12,2.04)}"><g transform="scale(.8,.84)"><rect x="0" y="0" width="1.48" height="1.23" fill="url(#ofSite)"/>
     <rect id="ofKBar" x="0" y="0" width="1.48" height=".16" fill="#f97316"/><text id="ofKName" x=".74" y=".5" font-size=".16" text-anchor="middle" direction="rtl" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">مطعم السنديان</text>
     <text id="ofKSub" x=".74" y=".68" font-size=".09" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="IBM Plex Sans Arabic,sans-serif">نموذج موقع مطعم</text>
-    <rect id="ofKBtn" x=".46" y=".82" width=".56" height=".16" rx=".05" fill="#f97316"/><text x=".74" y=".93" font-size=".08" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">اطلب موقعك</text>
-    <rect class="flick" x="0" y="1.12" width="1.48" height=".11" fill="rgba(255,255,255,.04)"/></g>`;
-  L.push({key:23.4,svg:ks});
+    <rect id="ofKBtn" x=".46" y=".82" width=".56" height=".16" rx=".05" fill="#f97316"/><text x=".74" y=".93" font-size=".08" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700">اطلب موقعك</text></g></g>`;
+  L.push({key:25.2,svg:ks});
   return L;
 }
 function standing(a){
   const [x,y]=a.pos, [X,Y]=iso(x,y,0);
-  return {key:x+y, svg:oshadow(x,y,18,7)+personSVG(a,X,Y,a.pose==='point'?'point':a.pose==='board'?'board':'stand'), label:iso(x,y,2.3)};
+  return {key:x+y, svg:oshadow(x,y,18,7)+`<g id="ofS-${a.id}">${personSVG(a,X,Y,a.pose==='point'?'point':a.pose==='board'?'board':'stand')}</g>`, label:iso(x,y,2.3)};
 }
 function botSVG(){ return `<g id="ofBot"><ellipse cx="0" cy="2" rx="16" ry="6" fill="#000" opacity=".4" filter="url(#ofBlur)"/>
   <rect x="-12" y="-22" width="24" height="22" rx="9" fill="#e2e8f0"/><rect x="-9" y="-18" width="18" height="9" rx="4" fill="#0b1222"/>
@@ -1131,18 +1173,21 @@ function botSVG(){ return `<g id="ofBot"><ellipse cx="0" cy="2" rx="16" ry="6" f
 function officeSVG(){
   const items=[...propsList()], labels=[];
   AGENTS.forEach(a=>{ if(a.desk){ const st=station(a); items.push(st); labels.push([a,st.label]); }
-    else if(a.pos){ const st=standing(a); items.push(st); labels.push([a,st.label]); } });
+    else if(a.pos&&a.pose!=='walk'){ const st=standing(a); items.push(st); labels.push([a,st.label]); } });
+  MEETS.forEach((m,gi)=>m.who.forEach((id,si)=>{ const a=AGENTS.find(x=>x.id===id), [sx,sy]=SEATS[si], [X,Y]=iso(sx,sy,0);
+    items.push({key:sx+sy-.1, svg:`<g id="ofMS-${gi}-${id}" style="display:none">${personSVG(a,X,Y,'sit')}</g>`}); }));
   items.sort((p,q)=>p.key-q.key);
   const walkers=AGENTS.filter(a=>a.pose==='walk');
+  const movers=[...new Set(MEETS.flatMap(m=>m.who))].map(id=>AGENTS.find(x=>x.id===id));
   return {labels, walkers, svg:`<svg viewBox="0 0 ${OF.W} ${OF.Hh}" class="ofsvg" role="img" aria-label="AI office">
   <defs>
-    <linearGradient id="ofWallL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b36"/><stop offset="1" stop-color="#0a1326"/></linearGradient>
-    <linearGradient id="ofWallR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1630"/><stop offset="1" stop-color="#081022"/></linearGradient>
-    <linearGradient id="ofFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a33"/><stop offset="1" stop-color="#060c19"/></linearGradient>
-    <radialGradient id="ofRug" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(34,211,238,.10)"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></radialGradient>
-    <radialGradient id="ofRug2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(244,114,182,.13)"/><stop offset="1" stop-color="rgba(244,114,182,0)"/></radialGradient>
+    <linearGradient id="ofWallL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14203d"/><stop offset="1" stop-color="#0c1730"/></linearGradient>
+    <linearGradient id="ofWallR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c39"/><stop offset="1" stop-color="#0a1428"/></linearGradient>
+    <linearGradient id="ofFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141f38"/><stop offset="1" stop-color="#0a1222"/></linearGradient>
+    <radialGradient id="ofRug" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(34,211,238,.09)"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></radialGradient>
+    <radialGradient id="ofRug2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="rgba(244,114,182,.14)"/><stop offset="1" stop-color="rgba(244,114,182,0)"/></radialGradient>
     <linearGradient id="ofSite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#111827"/></linearGradient>
-    <radialGradient id="ofScreenGlow"><stop offset="0" stop-color="rgba(125,211,252,.55)"/><stop offset="1" stop-color="rgba(125,211,252,0)"/></radialGradient>
+    <radialGradient id="ofScreenGlow"><stop offset="0" stop-color="rgba(125,211,252,.5)"/><stop offset="1" stop-color="rgba(125,211,252,0)"/></radialGradient>
     <linearGradient id="ofSky" x1="0" y1="0" x2="0" y2="1"><stop id="ofSky0" offset="0" stop-color="#1e1b4b"/><stop id="ofSky1" offset=".6" stop-color="#312e81"/><stop id="ofSky2" offset="1" stop-color="#7c3aed"/></linearGradient>
     <linearGradient id="ofScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2540"/><stop offset="1" stop-color="#071426"/></linearGradient>
     <linearGradient id="ofArt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
@@ -1153,6 +1198,7 @@ function officeSVG(){
   ${roomSVG()}
   ${items.map(i=>i.svg).join('')}
   ${walkers.map(w=>`<g id="ofW-${w.id}"><ellipse cx="0" cy="0" rx="16" ry="6" fill="#000" opacity=".4" filter="url(#ofBlur)"/>${personSVG(w,0,0,'walk')}</g>`).join('')}
+  ${movers.map(a=>`<g id="ofMv-${a.id}" style="display:none"><ellipse cx="0" cy="0" rx="16" ry="6" fill="#000" opacity=".4" filter="url(#ofBlur)"/>${personSVG(a,0,0,'go')}</g>`).join('')}
   ${botSVG()}
   </svg>`};
 }
@@ -1170,7 +1216,7 @@ function officeHTML(){
   return `<div class="ofc fade" id="ofc">
    <div class="ofc-bar"><span class="live"><i></i>LIVE</span><b>${t('of_title')}</b><span class="ofc-cnt">· ${t('of_count').replace(/\d+/,AGENTS.length)}</span><span class="ofc-tod" id="ofTod"></span><button class="ofc-snd" id="ofSnd" aria-pressed="false" title="${S.lang==='ar'?'أصوات المكتب':'Office sounds'}">🔇</button><span class="mono ofc-clock" id="ofClock"></span></div>
    <div class="ofc-hint">${t('of_hint')}</div>
-   <div class="ofc-scroll" id="ofScroll" dir="ltr"><div class="ofc-stage">${o.svg}<div class="ofc-tags">${o.labels.map(([a,[x,y]])=>tagHTML(a,x,y)).join('')}${o.walkers.map(w=>tagHTML(w,0,0,true)).join('')}<a class="kcta" href="order/" style="left:${(iso(14.5,9.66,2.9)[0]/OF.W*100).toFixed(2)}%;top:${(iso(14.5,9.66,2.9)[1]/OF.Hh*100).toFixed(2)}%">${S.lang==='ar'?'🛒 اطلب موقعك':'🛒 Get a website'}</a></div></div></div>
+   <div class="ofc-scroll" id="ofScroll" dir="ltr"><div class="ofc-stage">${o.svg}<div class="ofc-tags">${o.labels.map(([a,[x,y]])=>tagHTML(a,x,y)).join('')}${o.walkers.map(w=>tagHTML(w,0,0,true)).join('')}<a class="kcta" href="order/" style="left:${(iso(14.25,11.06,2.25)[0]/OF.W*100).toFixed(2)}%;top:${(iso(14.25,11.06,2.25)[1]/OF.Hh*100).toFixed(2)}%">${S.lang==='ar'?'🛒 اطلب موقعك':'🛒 Get a website'}</a></div></div></div>
    <div class="ofc-feed"><span class="dotg"></span><span id="ofFeed"></span></div>
    <div class="ag-card" id="agCard" hidden></div></div>`;
 }
@@ -1190,12 +1236,12 @@ function startOffice(){
   const ps=published(); let hi=0;
   const head=()=>{ const p=ps.length?ps[hi++%ps.length]:null; const h=$('#ofHead'), sb=$('#ofSub');
     const dirSet=(el,txt)=>{ const ar=/[\u0600-\u06FF]/.test(txt); el.setAttribute('direction',ar?'rtl':'ltr'); el.setAttribute('text-anchor',ar?'start':'end'); el.textContent=txt; };
-    if(h){ let ti=p?tr(p,'title'):(S.lang==='ar'?'غرفة العمليات تعمل الآن':'The ops room is live'); if(ti.length>40) ti=ti.slice(0,38)+'…'; dirSet(h,ti); }
-    if(sb){ let ex=p?tr(p,'excerpt'):''; if(ex.length>58) ex=ex.slice(0,56)+'…'; dirSet(sb,ex); }
+    if(h){ let ti=p?tr(p,'title'):(S.lang==='ar'?'غرفة العمليات تعمل الآن':'The ops room is live'); if(ti.length>30) ti=ti.slice(0,28)+'…'; dirSet(h,ti); }
+    if(sb){ let ex=p?tr(p,'excerpt'):''; if(ex.length>46) ex=ex.slice(0,44)+'…'; dirSet(sb,ex); }
     const st=$('#ofStat'); if(st) st.textContent=`ARTICLES ${ps.length} · AGENTS ${AGENTS.length} · STUDIO ON`; };
   head();
   const clock=()=>{ const d=new Date(); const c=$('#ofClock'); if(c) c.textContent=d.toLocaleTimeString(S.lang==='ar'?'ar-u-nu-latn':'en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    const hh=$('#ofHandH'), mm=$('#ofHandM'); if(hh) hh.setAttribute('transform',`rotate(${(d.getHours()%12)*30+d.getMinutes()/2} 11.3 .9)`); if(mm) mm.setAttribute('transform',`rotate(${d.getMinutes()*6} 11.3 .9)`); };
+    const hh=$('#ofHandH'), mm=$('#ofHandM'); if(hh) hh.setAttribute('transform',`rotate(${(d.getHours()%12)*30+d.getMinutes()/2} 10.2 .7)`); if(mm) mm.setAttribute('transform',`rotate(${d.getMinutes()*6} 10.2 .7)`); };
   clock();
   // feed
   const feed=()=>{ const a=AGENTS[Math.floor(Math.random()*AGENTS.length)]; const f=$('#ofFeed'); if(!f) return;
@@ -1211,7 +1257,7 @@ function startOffice(){
   const lerp=(a,b,k)=>a+(b-a)*k;
   const pingpong=(t,dur)=>{ t=Math.max(0,t); const p=(t%(2*dur))/dur; return p<=1?p:2-p; };
   const along=(pts,k)=>{ const n=pts.length-1, f=k*n, i=Math.min(n-1,Math.floor(f)), r=f-i; return [lerp(pts[i][0],pts[i+1][0],r),lerp(pts[i][1],pts[i+1][1],r)]; };
-  const botPts=[[1.8,11.35],[10.2,11.35],[10.2,8.2]];
+  const botPts=[[1.0,8.0],[10.5,8.0]];
   const t0=performance.now();
   const frame=now=>{ if(!alive()) return; const t=(now-t0)/1000;
     WK.forEach(({w,g,tg,dur,off})=>{ if(!g) return; const k=reduce?0.3:pingpong(t+off,dur); const [x,y]=along(w.path,k); const [X,Y]=iso(x,y,0); g.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)})`);
@@ -1228,6 +1274,7 @@ function startOffice(){
     card.hidden=false; card.querySelector('.agc-x').onclick=()=>card.hidden=true; };
   document.querySelectorAll('#ofc .ag').forEach(b=>b.onclick=()=>show(b.dataset.ag));
   officeLife(alive,reduce,setTask);
+  meetingEngine(alive,reduce);
   opsStart(alive);
 }
 /* ---------- live operations: real posts + the real publishing schedule ---------- */
@@ -1298,6 +1345,50 @@ async function opsStart(alive){
   if(Array.isArray(h)&&h.length){ OPS.hist=h.filter(x=>x&&x.at&&x.slug).map(x=>{ const p=S.posts.find(q=>q.slug===x.slug); return {t:Date.parse(x.at),slug:x.slug,cat:x.category,title:(p&&tr(p,'title'))||x.title||x.slug}; }).sort((a,b)=>b.t-a.t); opsRender(); }
   const iv=setInterval(()=>{ if(!alive()) return clearInterval(iv); opsTick(); },1000);
   const iv2=setInterval(()=>{ if(!alive()) return clearInterval(iv2); opsRender(); },60000);
+}
+/* ---------- meetings: agents leave their desks, meet, and come back ---------- */
+function meetingEngine(alive,reduce){
+  const home={}; OFT.labels.forEach(([a,p])=>home[a.id]=p);
+  const homeOf=a=>a.desk?[a.desk[0]+1,a.desk[1]-.32]:a.pos, C=4.85;
+  const route=(a,si)=>{ const [hx,hy]=homeOf(a), [sx,sy]=SEATS[si], P=[[hx,hy]];
+    if(a.exec) P.push([3.75,hy],[3.95,3.6],[3.95,C]);
+    else if(hy>8){ const ax=hx<6?.95:10.95; P.push([hx,8.0],[ax,8.0],[ax,C]); }
+    else P.push([hx,C]);
+    P.push([11.5,C],[11.5,4.0],[10.85,3.5],[10.85,1.05],[sx,1.05],[sx,sy]); return P; };
+  const seg=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+  const plen=P=>P.slice(1).reduce((L,p,i)=>L+seg(P[i],p),0);
+  const at=(P,d)=>{ for(let i=1;i<P.length;i++){ const l=seg(P[i-1],P[i]); if(d<=l){ const k=l?d/l:0; return [P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]; } d-=l; } return P[P.length-1]; };
+  const V=1.8, HOLD=18, GAP=22;
+  const mk=(gi,T0)=>{ const m=MEETS[gi], mem=m.who.map((id,si)=>{ const a=AGENTS.find(x=>x.id===id), P=route(a,si), L=plen(P), s0=T0+si*.9; return {a,si,P,L,s:s0,arr:s0+L/V,state:'home'}; });
+    const allIn=Math.max(...mem.map(x=>x.arr)), end=allIn+HOLD; mem.forEach((x,i)=>{ x.rs=end+i*.6; x.back=x.rs+x.L/V; });
+    return {gi,m,mem,allIn,end,done:Math.max(...mem.map(x=>x.back))}; };
+  const show=(el,on)=>{ if(el) el.style.display=on?'':'none'; };
+  const tagOf=id=>document.querySelector(`#ofc .ag[data-ag="${id}"]`);
+  const setTag=(id,[x,y])=>{ const tg=tagOf(id); if(tg){ tg.style.left=(x/OF.W*100)+'%'; tg.style.top=(y/OF.Hh*100)+'%'; } };
+  const txt=(sel,v)=>{ const e=$(sel); if(!e) return; e.textContent=v; e.setAttribute('direction',/[\u0600-\u06FF]/.test(v)?'rtl':'ltr'); };
+  let plan=null, last='', li=0, lt=0;
+  const screen=(ph,t)=>{ const title=m=>LL(m.t[0],m.t[1]), nx=t>plan.done?MEETS[(plan.gi+1)%MEETS.length]:plan.m;
+    if(ph==='free'){ txt('#ofMtgT',LL('القاعة متاحة','Room available')); txt('#ofMtgS',LL('التالي: ','Next: ')+title(nx)); }
+    else { txt('#ofMtgT',title(plan.m)); txt('#ofMtgS',{gather:LL('الفريق في الطريق إلى القاعة…','The team is heading in…'),live:LL('● الاجتماع جارٍ الآن','● In session now'),end:LL('انتهى الاجتماع، العودة للمكاتب','Meeting over, back to desks')}[ph]); }
+    ['#ofMtgDot','#ofMtgDot2'].forEach(d=>{ const e=$(d); if(e) e.setAttribute('fill',ph==='gather'||ph==='live'?'#ef4444':'#22c55e'); });
+    if(ph==='gather'){ const f=$('#ofFeed'); if(f){ f.classList.remove('in'); void f.offsetWidth; f.textContent=LL('📅 بدأ الآن: ','📅 Starting now: ')+title(plan.m); f.classList.add('in'); } }
+    if(ph==='end') plan.m.who.forEach(id=>{ const tg=tagOf(id); if(tg) tg.classList.remove('talk'); }); };
+  if(reduce){ plan=mk(0,1e9); screen('free',0); return; }
+  const t0=performance.now(); plan=mk(0,7);
+  const frame=now=>{ if(!alive()) return; const t=(now-t0)/1000;
+    if(t>plan.done+GAP) plan=mk((plan.gi+1)%MEETS.length,t+.5);
+    plan.mem.forEach(x=>{ let st='home', pos=null;
+      if(t>=x.s&&t<x.arr){ st='walk'; pos=at(x.P,(t-x.s)*V); } else if(t>=x.arr&&t<x.rs) st='seat'; else if(t>=x.rs&&t<x.back){ st='walk'; pos=at(x.P,x.L-(t-x.rs)*V); }
+      if(st!==x.state){ show($('#ofS-'+x.a.id),st==='home'); show($('#ofMv-'+x.a.id),st==='walk'); show($(`#ofMS-${plan.gi}-${x.a.id}`),st==='seat');
+        if(st==='home') setTag(x.a.id,home[x.a.id]); if(st==='seat'){ const [sx,sy]=SEATS[x.si]; setTag(x.a.id,iso(sx,sy,x.si%2?1.95:2.6)); } const tg=tagOf(x.a.id); if(tg) tg.classList.toggle('mt',st==='seat'); x.state=st; }
+      if(pos){ const [X,Y]=iso(pos[0],pos[1],0); const g=$('#ofMv-'+x.a.id); if(g) g.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)})`); setTag(x.a.id,iso(pos[0],pos[1],2.3)); } });
+    const ph=t<plan.mem[0].s?'free':t<plan.allIn?'gather':t<plan.end?'live':t<plan.done?'end':'free';
+    if(ph!==last){ screen(ph,t); last=ph; li=0; lt=t; }
+    if(ph==='live'&&t-lt>3.3&&li<plan.m.l.length){ const [w,ar,en]=plan.m.l[li++]; lt=t;
+      plan.m.who.forEach(id=>{ const tg=tagOf(id); if(tg) tg.classList.remove('talk'); });
+      const tg=tagOf(plan.m.who[w]); if(tg){ tg.classList.add('talk'); typeInto(tg.querySelector('.ag-t'),'💬 '+LL(ar,en)); } }
+    requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
 }
 /* ---------- life: day/night, conversations, kiosk, sound ---------- */
 const AMMAN=3*3600e3; // Jordan is on UTC+3 all year
