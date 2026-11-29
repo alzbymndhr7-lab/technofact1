@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-linkedin-account",
+    "date": "2026-11-29",
+    "tags": [
+      "linkedin",
+      "security",
+      "2fa"
+    ],
+    "cover": "images/2026/cover-protect-linkedin-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حسابك على لينكدإن من الاختراق: دليل خطوة بخطوة",
+      "excerpt": "خطوات عملية لحماية حسابك المهني على لينكدإن: كلمة سر قوية، تحقق بخطوتين، مراجعة الأجهزة، وكشف عروض العمل المزيفة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-29"
+  },
+  {
     "slug": "protect-gmail-account",
     "date": "2026-11-28",
     "tags": [
