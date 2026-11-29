@@ -1,5 +1,28 @@
 [
   {
+    "slug": "durov-iphone-ios-update-warning",
+    "date": "2026-11-29",
+    "tags": [
+      "iphone",
+      "ios",
+      "security",
+      "telegram"
+    ],
+    "cover": "images/2026/cover-durov-iphone-ios-update-warning.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تحذير دوروف لمستخدمي آيفون: لماذا يجب أن تحدّث هاتفك الآن؟",
+      "excerpt": "مؤسس تيليجرام يحذّر من اختراق هواتف آيفون غير المحدّثة بمجرد فتح موقع. ما القصة وكيف تحمي جهازك في دقائق؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-11-29"
+  },
+  {
     "slug": "protect-linkedin-account",
     "date": "2026-11-29",
     "tags": [
