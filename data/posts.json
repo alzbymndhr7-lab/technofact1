@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ai-chatbot-prompts-guide",
+    "date": "2026-11-29",
+    "tags": [
+      "ai",
+      "chatgpt",
+      "productivity"
+    ],
+    "cover": "images/2026/cover-ai-chatbot-prompts-guide.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تكتب أوامر ذكية لـ ChatGPT وأخواته: دليل عملي",
+      "excerpt": "تعلّم كيف تكتب طلبًا واضحًا لأدوات الذكاء الاصطناعي لتحصل على إجابات دقيقة ومفيدة من أول مرة، مع الحفاظ على خصوصيتك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-29"
+  },
+  {
     "slug": "durov-iphone-ios-update-warning",
     "date": "2026-11-29",
     "tags": [
