@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-messenger-account",
+    "date": "2026-11-30",
+    "tags": [
+      "messenger",
+      "security",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-protect-messenger-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حسابك ومحادثاتك على ماسنجر: دليل خطوة بخطوة",
+      "excerpt": "قفل التطبيق، وحماية المحادثات المشفرة برمز PIN، وكشف رسائل الاحتيال: خطوات عملية لحماية حسابك على ماسنجر."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-30"
+  },
+  {
     "slug": "public-wifi-safety",
     "date": "2026-11-30",
     "tags": [
