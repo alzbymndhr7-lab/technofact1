@@ -1,5 +1,27 @@
 [
   {
+    "slug": "2-billion-credentials-leak",
+    "date": "2026-11-30",
+    "tags": [
+      "data-breach",
+      "passwords",
+      "infostealer"
+    ],
+    "cover": "images/2026/cover-2-billion-credentials-leak.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ملياري سجل دخول مكشوفة: هل حساباتك بينها وماذا تفعل؟",
+      "excerpt": "قاعدة بيانات مكشوفة تضم نحو ملياري سجل دخول لجيميل وفيسبوك وغيرهما. ما الذي حدث وكيف تحمي حساباتك؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-30"
+  },
+  {
     "slug": "ai-chatbot-prompts-guide",
     "date": "2026-11-29",
     "tags": [
