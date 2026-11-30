@@ -1,5 +1,27 @@
 [
   {
+    "slug": "public-wifi-safety",
+    "date": "2026-11-30",
+    "tags": [
+      "wifi",
+      "security",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-public-wifi-safety.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "الواي فاي العام في المقاهي والمطارات: كيف تتصفح بأمان؟",
+      "excerpt": "دليل عملي لاستخدام شبكات الواي فاي المجانية دون أن تعرّض حساباتك وبياناتك للسرقة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-11-30"
+  },
+  {
     "slug": "2-billion-credentials-leak",
     "date": "2026-11-30",
     "tags": [
