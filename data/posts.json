@@ -1,5 +1,28 @@
 [
   {
+    "slug": "anthropic-lattice-quantum-attack",
+    "date": "2026-12-01",
+    "tags": [
+      "encryption",
+      "quantum",
+      "ai",
+      "security"
+    ],
+    "cover": "images/2026/cover-anthropic-lattice-quantum-attack.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هجوم كمّي على تشفير المستقبل: هل انكسر ML-KEM فعلًا؟",
+      "excerpt": "Anthropic تكشف هجومًا كمّيًا نظريًا على معايير التشفير ما بعد الكمّي. ما الذي حدث، ولماذا لا داعي للذعر، وماذا تفعل؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-01"
+  },
+  {
     "slug": "protect-discord-account",
     "date": "2026-12-01",
     "tags": [

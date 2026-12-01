@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-01",
+    "at": "2026-12-01T11:52:07.609Z",
+    "slug": "anthropic-lattice-quantum-attack",
+    "category": "news",
+    "topic": "anthropic-lattice-quantum-attack",
+    "title": "هجوم كمّي على تشفير المستقبل: هل انكسر ML-KEM فعلًا؟"
+  },
+  {
+    "date": "2026-12-01",
     "at": "2026-12-01T07:19:39.246Z",
     "slug": "protect-discord-account",
     "category": "security",
