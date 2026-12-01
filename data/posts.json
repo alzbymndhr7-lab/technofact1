@@ -1,5 +1,27 @@
 [
   {
+    "slug": "speed-up-windows-pc",
+    "date": "2026-12-01",
+    "tags": [
+      "windows",
+      "pc",
+      "performance"
+    ],
+    "cover": "images/2026/cover-speed-up-windows-pc.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حاسوبك بطيء؟ 11 خطوة لتسريع ويندوز 11 بلا برامج",
+      "excerpt": "خطوات عملية من داخل إعدادات ويندوز 11 نفسها لتسريع حاسوبك البطيء، من برامج بدء التشغيل إلى تحرير المساحة ووضع الطاقة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-01"
+  },
+  {
     "slug": "anthropic-lattice-quantum-attack",
     "date": "2026-12-01",
     "tags": [
