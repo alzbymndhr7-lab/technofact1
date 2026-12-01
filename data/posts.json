@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-discord-account",
+    "date": "2026-12-01",
+    "tags": [
+      "discord",
+      "security",
+      "2fa"
+    ],
+    "cover": "images/2026/cover-protect-discord-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حساب ديسكورد من الاختراق وخدع رمز QR",
+      "excerpt": "دليل عملي لتأمين حساب ديسكورد: كلمة سر قوية، مصادقة متعددة العوامل، رموز احتياط، والحذر من خدعة رمز QR والرسائل المزيفة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-01"
+  },
+  {
     "slug": "protect-messenger-account",
     "date": "2026-11-30",
     "tags": [
