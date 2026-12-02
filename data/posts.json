@@ -1,5 +1,28 @@
 [
   {
+    "slug": "phone-translation-guide",
+    "date": "2026-12-02",
+    "tags": [
+      "translate",
+      "google-translate",
+      "travel",
+      "apps"
+    ],
+    "cover": "images/2026/cover-phone-translation-guide.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هاتفك مترجمك: ترجمة بالكاميرا والصوت ودون إنترنت",
+      "excerpt": "دليل عملي لترجمة اللافتات والقوائم والمحادثات بهاتفك عبر Google Translate وتطبيق الترجمة في آيفون، حتى دون اتصال."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-02"
+  },
+  {
     "slug": "character-ai-chats-auction",
     "date": "2026-12-02",
     "tags": [
