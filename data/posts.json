@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-apple-account",
+    "date": "2026-12-02",
+    "tags": [
+      "apple",
+      "iphone",
+      "security"
+    ],
+    "cover": "images/2026/cover-protect-apple-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حساب Apple على آيفون من الاختراق والسرقة",
+      "excerpt": "دليل عملي لتأمين حساب Apple: المصادقة بخطوتين، وحماية الجهاز المسروق، وجهة اتصال الاستعادة، وكشف رسائل الدعم المزيفة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-02"
+  },
+  {
     "slug": "phone-translation-guide",
     "date": "2026-12-02",
     "tags": [
