@@ -1,5 +1,27 @@
 [
   {
+    "slug": "character-ai-chats-auction",
+    "date": "2026-12-02",
+    "tags": [
+      "character-ai",
+      "privacy",
+      "ai"
+    ],
+    "cover": "images/2026/cover-character-ai-chats-auction.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "محادثاتك للبيع؟ مزاد Character.AI على بيانات 21 مليون حساب",
+      "excerpt": "Character.AI المفلسة تعرض محادثات 21 مليون حساب للبيع بـ10 ملايين دولار و42 مدّعيًا عامًا يعترضون. ما القصة وماذا تفعل؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-02"
+  },
+  {
     "slug": "speed-up-windows-pc",
     "date": "2026-12-01",
     "tags": [
