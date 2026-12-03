@@ -1,5 +1,28 @@
 [
   {
+    "slug": "parental-controls-kids-phone",
+    "date": "2026-12-03",
+    "tags": [
+      "parental-controls",
+      "android",
+      "iphone",
+      "family"
+    ],
+    "cover": "images/2026/cover-parental-controls-kids-phone.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "الرقابة الأبوية على هاتف طفلك: دليل أندرويد وآيفون",
+      "excerpt": "خطوات عملية لضبط وقت الشاشة وفلترة المحتوى والموافقة على التطبيقات في هاتف طفلك باستخدام أدوات غوغل وآبل المجانية."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-03"
+  },
+  {
     "slug": "nsa-post-quantum-encryption-warning",
     "date": "2026-12-03",
     "tags": [
