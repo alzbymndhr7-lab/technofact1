@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-microsoft-account",
+    "date": "2026-12-03",
+    "tags": [
+      "microsoft",
+      "outlook",
+      "security"
+    ],
+    "cover": "images/2026/cover-protect-microsoft-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حساب Microsoft من الاختراق: دليل خطوة بخطوة",
+      "excerpt": "دليل عملي لتأمين حساب Microsoft: مفاتيح المرور، والتحقق بخطوتين، ورمز الاسترداد، ومراقبة النشاط، وكشف الدعم المزيف."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-03"
+  },
+  {
     "slug": "protect-apple-account",
     "date": "2026-12-02",
     "tags": [
