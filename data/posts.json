@@ -1,5 +1,28 @@
 [
   {
+    "slug": "nsa-post-quantum-encryption-warning",
+    "date": "2026-12-03",
+    "tags": [
+      "encryption",
+      "post-quantum",
+      "nsa",
+      "bitcoin"
+    ],
+    "cover": "images/2026/cover-nsa-post-quantum-encryption-warning.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تحذير أمريكي عاجل: هل انتهى عصر التشفير الذي نستخدمه؟",
+      "excerpt": "وكالة الأمن القومي وثماني شركات تقنية كبرى تدعو للانتقال فورًا إلى التشفير ما بعد الكمّي، والعملات الرقمية تهبط. ماذا يعني ذلك لك؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-03"
+  },
+  {
     "slug": "protect-microsoft-account",
     "date": "2026-12-03",
     "tags": [
