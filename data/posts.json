@@ -1,5 +1,28 @@
 [
   {
+    "slug": "nvidia-huang-admits-chip-smuggling",
+    "date": "2026-12-04",
+    "tags": [
+      "nvidia",
+      "ai-chips",
+      "china",
+      "news"
+    ],
+    "cover": "images/2026/cover-nvidia-huang-admits-chip-smuggling.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هوانغ يعترف أمام الكونغرس: رقاقات إنفيديا تُهرَّب إلى الصين",
+      "excerpt": "في جلسة استماع حادة بمجلس الشيوخ، أقر رئيس إنفيديا بتهريب رقاقات شركته إلى الصين. ماذا قال، وكيف يؤثر ذلك على منطقتنا؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-04"
+  },
+  {
     "slug": "parental-controls-kids-phone",
     "date": "2026-12-03",
     "tags": [
