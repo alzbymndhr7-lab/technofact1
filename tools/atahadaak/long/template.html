@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:'Cairo','Noto Color Emoji',sans-serif}
+html.thumb,html.thumb body{width:1280px;height:720px}
+#bg{position:absolute;inset:0;background:var(--bg)}
+#bg:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.10) 0 6deg,transparent 6deg 12deg)}
+#bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.09) 2px,transparent 2px);background-size:64px 64px}
+.em{font-family:'Noto Color Emoji'}
+.top{position:absolute;top:34px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{background:linear-gradient(135deg,#5ee6eb 0 50%,#c21ef0 50%);color:#fff;font-weight:900;font-size:44px;padding:2px 40px 12px;border-radius:50px;border:5px solid #fff;text-shadow:0 3px 0 rgba(0,0,0,.35);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.lvl{background:var(--lc);color:#fff;font-weight:900;font-size:42px;padding:4px 36px 12px;border-radius:50px;border:5px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.cnt{background:#111;color:#fff;font-weight:900;font-size:42px;padding:4px 36px 12px;border-radius:50px;border:5px solid #fff}
+.qbox{position:absolute;top:170px;left:110px;right:110px;height:250px;background:#fff;border-radius:44px;border:7px solid #111;box-shadow:0 16px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 60px 24px;font-weight:900;font-size:70px;line-height:1.35;color:#111}
+.timer{position:absolute;top:455px;left:160px;right:160px;display:flex;align-items:center;gap:30px;direction:ltr}
+.bar{flex:1;height:54px;background:rgba(255,255,255,.55);border-radius:40px;border:6px solid #111;position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:30px;background:linear-gradient(90deg,#ff3b3b,#ffd400 55%,#22d36b)}
+.face{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:76px;line-height:1}
+.num{width:130px;height:130px;border-radius:50%;background:#111;color:#fff;font-size:80px;font-weight:900;display:flex;align-items:center;justify-content:center;border:7px solid #fff}
+.opts{position:absolute;top:610px;left:110px;right:110px;display:flex;gap:46px}
+.opt{flex:1;height:320px;background:#fff;border:7px solid #111;border-radius:40px;box-shadow:0 14px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.opt .ic{font-size:140px;line-height:1.1;font-family:'Noto Color Emoji'}
+.opt .tx{font-weight:900;font-size:58px;color:#111;text-align:center;line-height:1.25;padding:0 20px}
+.opt .let{position:absolute;top:-34px;right:30px;width:72px;height:72px;border-radius:50%;background:#111;color:#fff;font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center;border:5px solid #fff;padding-bottom:6px}
+.opt.ok{background:#22d36b;transform:scale(1.05);box-shadow:0 14px 0 #128a43}
+.opt.ok .tx{color:#fff}
+.opt.ok:after{content:"✅";font-family:'Noto Color Emoji';position:absolute;top:-40px;left:24px;font-size:84px}
+.opt.no{opacity:.32}
+.prog{position:absolute;bottom:22px;left:60px;right:60px;height:16px;background:rgba(0,0,0,.25);border-radius:10px;overflow:hidden;direction:rtl}
+.prog div{height:100%;background:#fff;border-radius:10px}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px}
+.card .big{font-size:230px;line-height:1.1;font-family:'Noto Color Emoji'}
+.card h1{margin-top:24px;background:#fff;border:8px solid #111;border-radius:50px;padding:20px 70px 38px;font-size:104px;font-weight:900;color:#111;line-height:1.3;box-shadow:0 18px 0 rgba(0,0,0,.22)}
+.card h2{margin-top:44px;font-size:64px;font-weight:900;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.3);line-height:1.45}
+/* thumbnail */
+.th{position:absolute;inset:0}
+.th .n{position:absolute;right:90px;top:90px;font-size:330px;font-weight:900;color:#fff;line-height:1;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.35)}
+.th .s{position:absolute;right:46px;top:420px;white-space:nowrap;background:#ffd400;border:8px solid #111;border-radius:36px;padding:4px 34px 18px;font-size:76px;font-weight:900;color:#111;transform:rotate(-3deg);box-shadow:0 12px 0 rgba(0,0,0,.3)}
+.th .t{position:absolute;left:0;right:0;top:0;height:120px;background:#111;color:#fff;font-size:76px;font-weight:900;display:flex;align-items:center;justify-content:center;padding-bottom:12px}
+.th .t b{color:#ffd400;margin:0 18px}
+.th .g{position:absolute;left:34px;top:150px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.th .g div{background:#fff;border:8px solid #111;border-radius:30px;height:250px;display:flex;align-items:center;justify-content:center;font-size:170px;font-family:'Noto Color Emoji';box-shadow:0 10px 0 rgba(0,0,0,.3);position:relative}
+.th .g div.q:after{content:"?";position:absolute;font-family:Cairo;font-weight:900;font-size:120px;color:#ff2d55;bottom:-30px;left:10px;-webkit-text-stroke:6px #111;paint-order:stroke fill}
+.th .brand2{position:absolute;right:60px;bottom:40px;background:linear-gradient(135deg,#5ee6eb 0 50%,#c21ef0 50%);color:#fff;font-weight:900;font-size:56px;padding:0 44px 14px;border-radius:50px;border:6px solid #fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style></head>
+<body><div id="bg"></div><div id="root"></div>
+<script>
+const E=s=>String(s).replace(/(\p{Extended_Pictographic}️?)/gu,'<span class="em">$1</span>');
+const LET=['أ','ب','ج','د'];
+function render(s){
+  document.documentElement.style.setProperty('--bg',s.bg);
+  document.documentElement.style.setProperty('--lc',s.lc||'#111');
+  const r=document.getElementById('root');
+  if(s.kind==='thumb'){
+    document.documentElement.className='thumb';
+    r.innerHTML=`<div class="th"><div class="t">${E(s.top)}</div><div class="n">${s.num}</div><div class="s">${E(s.sub)}</div>
+    <div class="g">${s.icons.map((x,i)=>`<div class="${i==s.icons.length-1?'q':''}">${x}</div>`).join('')}</div></div>`;return;}
+  if(s.kind==='card'){
+    r.innerHTML=`<div class="card"><div class="big">${s.icon}</div><h1>${E(s.title)}</h1><h2>${E(s.sub||'')}</h2></div>`;return;}
+  const t=s.timer;let timer='';
+  if(t!==null&&t!==undefined){
+    const pct=Math.max(0,t*100);const face=t>0.5?'😊':(t>0.2?'😬':'😱');
+    timer=`<div class="timer"><div class="bar"><div class="fill" style="width:${pct}%"></div><div class="face em" style="left:${Math.max(4,pct)}%">${face}</div></div><div class="num">${s.num}</div></div>`;
+  }
+  const opts=s.opts.map((o,i)=>{let c='opt';if(s.reveal)c+=i===s.ans?' ok':' no';
+    return `<div class="${c}"><div class="let">${LET[i]}</div><div class="ic">${o[1]}</div><div class="tx">${E(o[0])}</div></div>`}).join('');
+  r.innerHTML=`<div class="top"><div class="cnt">السؤال ${s.i} من ${s.n}</div><div class="lvl">${E(s.lname)}</div><div class="brand">اتحداك</div></div>
+  <div class="qbox"><div>${E(s.q)}</div></div>${timer}<div class="opts">${opts}</div>
+  <div class="prog"><div style="width:${(s.i/s.n*100).toFixed(2)}%"></div></div>`;
+}
+</script></body></html>
