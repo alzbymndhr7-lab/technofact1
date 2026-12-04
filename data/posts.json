@@ -1,5 +1,27 @@
 [
   {
+    "slug": "windows-11-keyboard-shortcuts",
+    "date": "2026-12-04",
+    "tags": [
+      "windows",
+      "shortcuts",
+      "productivity"
+    ],
+    "cover": "images/2026/cover-windows-11-keyboard-shortcuts.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اختصارات ويندوز 11 التي توفر وقتك: دليل عملي مقسّم حسب الاستخدام",
+      "excerpt": "أهم اختصارات لوحة المفاتيح في ويندوز 11 للنوافذ ولقطات الشاشة والملفات والأمان، مع شرح بسيط لكل اختصار لتبدأ استعمالها اليوم."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-04"
+  },
+  {
     "slug": "nvidia-huang-admits-chip-smuggling",
     "date": "2026-12-04",
     "tags": [
