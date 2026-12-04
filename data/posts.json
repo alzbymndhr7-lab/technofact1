@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-google-account",
+    "date": "2026-12-04",
+    "tags": [
+      "google",
+      "security",
+      "passkeys"
+    ],
+    "cover": "images/2026/cover-protect-google-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حساب Google كاملًا: دليل خطوة بخطوة",
+      "excerpt": "حساب Google مفتاح هاتفك وصورك وملفاتك وكلمات سرك، وهذه 8 خطوات عملية تحميه من الاختراق والضياع."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-04"
+  },
+  {
     "slug": "windows-11-keyboard-shortcuts",
     "date": "2026-12-04",
     "tags": [
