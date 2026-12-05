@@ -1,0 +1,55 @@
+name: social-scheduler
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scheduler
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: automation/scheduler
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get scheduler-data branch
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+        run: |
+          git config --global user.name "technofact-bot"
+          git config --global user.email "technofact-bot@users.noreply.github.com"
+          if git clone -q --depth 1 --branch scheduler-data "$REMOTE" /tmp/sd 2>/dev/null; then
+            echo "branch found"
+          else
+            mkdir -p /tmp/sd && cd /tmp/sd && git init -q -b scheduler-data
+            echo '{"v":1,"items":[]}' > queue.json
+            echo '{"v":1,"results":{}}' > log.json
+            git add . && git commit -qm "Create scheduler data"
+            git remote add origin "$REMOTE" && git push -q origin scheduler-data
+          fi
+      - name: Publish due posts
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node automation/scheduler/run.mjs /tmp/sd/queue.json /tmp/sd/log.json
+      - name: Save log
+        run: |
+          cd /tmp/sd
+          git diff --quiet -- log.json 2>/dev/null && git ls-files --error-unmatch log.json >/dev/null 2>&1 && { echo "no log change"; exit 0; }
+          cp log.json /tmp/log.json
+          for i in 1 2 3; do
+            git add log.json && git commit -qm "Scheduler run" || true
+            git push -q origin HEAD:scheduler-data && exit 0
+            echo "push rejected, retrying ($i)"; sleep $((i*3))
+            git fetch -q --depth 1 origin scheduler-data && git reset -q --hard FETCH_HEAD
+            cp /tmp/log.json log.json
+          done
+          echo "could not save log"; exit 1
