@@ -1,5 +1,28 @@
 [
   {
+    "slug": "scan-documents-with-phone",
+    "date": "2026-12-05",
+    "tags": [
+      "scanner",
+      "pdf",
+      "android",
+      "iphone"
+    ],
+    "cover": "images/2026/cover-scan-documents-with-phone.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حوّل هاتفك إلى ماسح ضوئي: مستنداتك بصيغة PDF في دقيقة",
+      "excerpt": "طرق مجانية لمسح المستندات وحفظها PDF على آيفون وأندرويد، مع نصائح لمسح واضح واحترافي وتنبيهات لحماية وثائقك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-05"
+  },
+  {
     "slug": "artex-ai-hacking-tool-cia-fbi",
     "date": "2026-12-05",
     "tags": [
