@@ -183,7 +183,7 @@ Endpoints (all under `https://graph.facebook.com/${GRAPH_VERSION}`):
 
 **Interfaces:**
 - Consumes: data shapes; existing `api`, `R()`, `GH`, `b64enc`, `b64encBytes`, `pickFile`, `toast`, `busy`, `confirmBox`, `esc`.
-- Produces: `viewSchedule()`, `schedRead(path, def) -> Promise<{data, sha}>`, `schedWrite(path, data, sha, msg) -> Promise<sha>` (contents API PUT with `branch:'scheduler-data'`; on 409/422 re-read, re-apply the change and retry up to 3 times), `schedUpload(file) -> Promise<path>` (to `media/YYYY-MM/<slug>-<ts>.<ext>` on `scheduler-data`, rejects files over 95 MB).
+- Produces: `viewSchedule()`, `schedRead(path, def) -> Promise<{data, sha}>`, `schedWrite(path, data, sha, msg) -> Promise<sha>` (contents API PUT with `branch:'scheduler-data'`; on 409/422 re-read, re-apply the change and retry up to 3 times), `schedUpload(file) -> Promise<path>` (to `media/YYYY-MM/<slug>-<ts>.<ext>` on `scheduler-data`, rejects files over 50 MB).
 
 Page contents:
 - Header with the counts of upcoming, published and failed items; red banner when `log.lastError` exists or `log.lastRun` is older than 60 minutes ("الجدولة متوقفة — آخر تشغيل …").
