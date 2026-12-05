@@ -748,7 +748,7 @@ function validateItem(item) {
   return e;
 }
 /*SYNC-END*/
-const SCH={branch:'scheduler-data',maxBytes:95*1024*1024,reelMaxSec:90};
+const SCH={branch:'scheduler-data',maxBytes:50*1024*1024,reelMaxSec:90};
 const SCH_TZ='+03:00'; // Jordan is UTC+3 all year
 const schRaw=p=>`https://raw.githubusercontent.com/${GH.o}/${GH.r}/${SCH.branch}/${p}`;
 const schLocal=iso=>{ try{ return new Date(iso).toLocaleString('ar-JO',{timeZone:'Asia/Amman',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return iso; } };
@@ -857,7 +857,7 @@ async function viewSchedule(){
   $('#sT').onchange=onType; $('#sC').oninput=counter; $('#spF').onchange=counter; $('#spI').onchange=()=>{ if(typ()==='text'&&$('#spI').checked){ $('#spI').checked=false; toast('إنستغرام يحتاج صورة أو فيديو',true); } counter(); };
   counter();
   $('#sM').onclick=async()=>{ const [f]=await pickFile(typ()==='reel'?'video/mp4,video/quicktime':'image/*'); if(!f) return;
-    if(f.size>SCH.maxBytes){ toast('الملف أكبر من 95 ميغا',true); return; }
+    if(f.size>SCH.maxBytes){ toast('الملف أكبر من 50 ميغا',true); return; }
     file=f; fileInfo=null; reuseMedia=null; let note=`${esc(f.name)} · ${(f.size/1048576).toFixed(1)} MB`;
     if(typ()==='reel'){ fileInfo=await schVideoInfo(f); if(fileInfo){ note+=` · ${Math.round(fileInfo.sec)} ث`;
       if(fileInfo.sec>SCH.reelMaxSec) note+=' <b style="color:var(--warn)">— أطول من 90 ثانية، قد لا يُنشر كريل</b>';
