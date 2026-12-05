@@ -1,5 +1,28 @@
 [
   {
+    "slug": "artex-ai-hacking-tool-cia-fbi",
+    "date": "2026-12-05",
+    "tags": [
+      "ai",
+      "security",
+      "hacking",
+      "artex"
+    ],
+    "cover": "images/2026/cover-artex-ai-hacking-tool-cia-fbi.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "أداة Artex: ذكاء اصطناعي وراء اختراق وكالات أمريكية",
+      "excerpt": "تقرير أمريكي يربط أداة ذكاء اصطناعي مفتوحة باختراق وكالات حكومية. ما هي Artex ولماذا تهمك وكيف تحمي نفسك؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-05"
+  },
+  {
     "slug": "protect-paypal-account",
     "date": "2026-12-05",
     "tags": [
