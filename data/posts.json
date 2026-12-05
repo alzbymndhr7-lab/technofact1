@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-paypal-account",
+    "date": "2026-12-05",
+    "tags": [
+      "paypal",
+      "security",
+      "phishing"
+    ],
+    "cover": "images/2026/cover-protect-paypal-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حساب باي بال من الاختراق والاحتيال",
+      "excerpt": "خطوات عملية لتأمين حساب باي بال: كلمة سر قوية، تحقق بخطوتين، مفاتيح المرور، وكشف رسائل التصيد المزيفة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-05"
+  },
+  {
     "slug": "protect-google-account",
     "date": "2026-12-04",
     "tags": [
