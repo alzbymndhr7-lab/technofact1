@@ -252,6 +252,7 @@ main.view{padding:26px 30px 60px;min-width:0}
       <a data-v="new"><span class="ic">＋</span>مقال جديد</a>
       <a data-v="projects"><span class="ic">◈</span>المشاريع</a>
       <a data-v="media"><span class="ic">▣</span>الوسائط</a>
+      <a data-v="schedule"><span class="ic">⏱</span>الجدولة</a>
       <div class="sep"></div>
       <a data-v="settings"><span class="ic">⚙</span>إعدادات الموقع</a>
       <a data-v="tools"><span class="ic">⚒</span>الأدوات</a>
@@ -393,7 +394,7 @@ async function boot(){
   $('#bname').textContent=S.settings.name_ar||'Techno Fact'; $('#brepo').textContent=GH.o+'/'+GH.r;
   $('#openSite').href=GH.pagesUrl;
   if(S.settings.accent) document.documentElement.style.setProperty('--a',S.settings.accent);
-  const h=location.hash.slice(1); go(['dash','posts','new','projects','media','settings','tools'].includes(h)?h:'dash');
+  const h=location.hash.slice(1); go(['dash','posts','new','projects','media','schedule','settings','tools'].includes(h)?h:'dash');
 }
 
 /* ============ router ============ */
@@ -401,10 +402,10 @@ function go(v,arg){
   if(v!=='editor') S.dirty=false;
   S.view=v; $('#side').classList.remove('open');
   $$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='editor'&&a.dataset.v==='posts')));
-  if(['dash','posts','projects','media','settings','tools'].includes(v)) history.replaceState(null,'','#'+v);
+  if(['dash','posts','projects','media','schedule','settings','tools'].includes(v)) history.replaceState(null,'','#'+v);
   window.scrollTo(0,0);
   if(S.needsSetup && v!=='tools') return viewSetup();
-  ({dash:viewDash,posts:viewPosts,new:()=>openEditor(null),editor:()=>openEditor(arg),projects:viewProjects,media:viewMedia,settings:viewSettings,tools:viewTools})[v]();
+  ({dash:viewDash,posts:viewPosts,new:()=>openEditor(null),editor:()=>openEditor(arg),projects:viewProjects,media:viewMedia,schedule:viewSchedule,settings:viewSettings,tools:viewTools})[v]();
 }
 $$('[data-v]').forEach(a=>a.onclick=()=>go(a.dataset.v));
 $('#bmore').onclick=()=>$('#side').classList.toggle('open');
@@ -714,6 +715,183 @@ function viewMedia(){
   $$('[data-cl]').forEach(b=>b.onclick=()=>copy(b.dataset.cl));
   $$('[data-rm]').forEach(b=>b.onclick=async()=>{ if(!await confirmBox('حذف الصورة','إذا كانت الصورة مستخدمة في مقال فلن تظهر بعد الحذف.','حذف',true))return;
     if(await safeCommit([{path:b.dataset.rm,del:true}],'Delete image','جارٍ الحذف…')) viewMedia(); });
+}
+
+/* ============ schedule (Facebook + Instagram) ============ */
+// The queue lives on branch scheduler-data. This page writes queue.json + media/, the
+// GitHub workflow (.github/workflows/scheduler.yml) publishes and writes log.json.
+// validateItem and its constants are a verbatim copy of automation/scheduler/lib.mjs
+// (a test checks they match).
+/*SYNC-START*/
+const IG_CAPTION_MAX = 2200;
+const IG_HASHTAG_MAX = 30;
+const PLATFORMS = ['facebook', 'instagram'];
+const TYPES = ['reel', 'image', 'text'];
+
+const hashtagCount = s => (String(s || '').match(/#[^\s#]+/g) || []).length;
+
+function validateItem(item) {
+  const e = [];
+  const p = Array.isArray(item?.platforms) ? item.platforms : [];
+  const cap = String(item?.caption || '');
+  if (!p.length) e.push('اختر منصة واحدة على الأقل.');
+  if (p.some(x => !PLATFORMS.includes(x))) e.push('منصة غير معروفة.');
+  if (!TYPES.includes(item?.type)) e.push('نوع المنشور غير معروف.');
+  if (item?.type === 'text' && p.includes('instagram')) e.push('إنستغرام لا يقبل منشوراً نصياً بدون صورة أو فيديو.');
+  if (item?.type === 'text' && !cap.trim()) e.push('اكتب نص المنشور.');
+  if ((item?.type === 'reel' || item?.type === 'image') && !item?.media) e.push(item.type === 'reel' ? 'اختر ملف الفيديو.' : 'اختر الصورة.');
+  if (isNaN(Date.parse(item?.at))) e.push('حدد موعد النشر.');
+  if (p.includes('instagram')) {
+    if ([...cap].length > IG_CAPTION_MAX) e.push(`نص إنستغرام أطول من ${IG_CAPTION_MAX} حرف.`);
+    if (hashtagCount(cap) > IG_HASHTAG_MAX) e.push(`إنستغرام يسمح بـ ${IG_HASHTAG_MAX} هاشتاق كحد أقصى.`);
+  }
+  return e;
+}
+/*SYNC-END*/
+const SCH={branch:'scheduler-data',maxBytes:95*1024*1024,reelMaxSec:90};
+const SCH_TZ='+03:00'; // Jordan is UTC+3 all year
+const schRaw=p=>`https://raw.githubusercontent.com/${GH.o}/${GH.r}/${SCH.branch}/${p}`;
+const schLocal=iso=>{ try{ return new Date(iso).toLocaleString('ar-JO',{timeZone:'Asia/Amman',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return iso; } };
+const schInputNow=(ms=3600e3)=>new Date(Date.now()+ms+3*3600e3).toISOString().slice(0,16);
+const schId=()=>'s_'+Date.now()+'_'+Math.random().toString(36).slice(2,6).padEnd(4,'0');
+async function schedRead(path,def){
+  const j=await api(`${R()}/contents/${path}?ref=${SCH.branch}&t=${Date.now()}`);
+  if(!j||Array.isArray(j)) return {data:def,sha:null};
+  try{ return {data:JSON.parse(j.content?b64dec(j.content):await (await fetch(j.download_url+'?t='+Date.now())).text()),sha:j.sha}; }catch(e){ return {data:def,sha:j.sha}; }
+}
+// One commit on scheduler-data. `files` = [{path, b64}|{path, text}]; `mutateQueue(queue)` (optional) is
+// re-applied to the freshest queue.json on every retry, so a concurrent workflow commit is never lost.
+async function schedCommit(files,msg,mutateQueue){
+  for(let attempt=0;attempt<4;attempt++){
+    try{
+      const ref=await api(`${R()}/git/ref/heads/${SCH.branch}?t=${Date.now()}`).catch(e=>{ if(e.status===409) return null; throw e; });
+      let baseTree=null, parents=[], queue={v:1,items:[]};
+      if(ref){ const bc=await api(`${R()}/git/commits/${ref.object.sha}`); baseTree=bc.tree.sha; parents=[ref.object.sha]; queue=(await schedRead('queue.json',queue)).data||queue; }
+      const entries=[];
+      for(const f of files){ const blob=await api(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify(f.b64!=null?{content:f.b64,encoding:'base64'}:{content:f.text,encoding:'utf-8'})}); entries.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha}); }
+      let nextQueue=null;
+      if(mutateQueue){ queue.v=1; queue.items=Array.isArray(queue.items)?queue.items:[]; nextQueue=mutateQueue(queue)||queue;
+        const qb=await api(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify({content:J(nextQueue),encoding:'utf-8'})}); entries.push({path:'queue.json',mode:'100644',type:'blob',sha:qb.sha}); }
+      if(!ref){ const lb=await api(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify({content:J({v:1,results:{}}),encoding:'utf-8'})}); entries.push({path:'log.json',mode:'100644',type:'blob',sha:lb.sha}); }
+      const nt=await api(`${R()}/git/trees`,{method:'POST',body:JSON.stringify(baseTree?{base_tree:baseTree,tree:entries}:{tree:entries})});
+      const nc=await api(`${R()}/git/commits`,{method:'POST',body:JSON.stringify({message:msg+' [dashboard]',tree:nt.sha,parents})});
+      if(ref) await api(`${R()}/git/refs/heads/${SCH.branch}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+      else await api(`${R()}/git/refs`,{method:'POST',body:JSON.stringify({ref:'refs/heads/'+SCH.branch,sha:nc.sha})});
+      return nextQueue||true;
+    }catch(e){
+      if((e.status===422||e.status===409) && attempt<3){ busy('المزامنة مع GitHub… محاولة '+(attempt+2)); await sleep(2000*(attempt+1)); continue; }
+      throw e;
+    }
+  }
+}
+function schFileB64(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]); fr.onerror=rej; fr.readAsDataURL(file); }); }
+// Instagram takes JPEG only: every image is re-encoded to JPEG (max 1440px wide).
+function schJpeg(file){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{ let w=im.width,h=im.height; if(w>1440){h=Math.round(h*1440/w);w=1440}
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+  URL.revokeObjectURL(im.src); res({b64:c.toDataURL('image/jpeg',.92).split(',')[1],w,h}); }; im.onerror=rej; im.src=URL.createObjectURL(file); }); }
+function schVideoInfo(file){ return new Promise(res=>{ const v=document.createElement('video'); v.preload='metadata';
+  v.onloadedmetadata=()=>{ res({sec:v.duration,w:v.videoWidth,h:v.videoHeight}); URL.revokeObjectURL(v.src); }; v.onerror=()=>res(null); v.src=URL.createObjectURL(file); }); }
+function schStates(item,log){ const r=log?.results?.[item.id]||{}; return item.platforms.map(p=>({p,...(r[p]||{state:'pending'})})); }
+function schGroup(item,log){
+  if(item.cancelled) return 'cancelled';
+  const st=schStates(item,log);
+  if(st.some(s=>s.state==='pending'||(s.state==='failed'&&(s.attempts||0)<MAX_ATTEMPTS_UI))) return 'up';
+  if(st.some(s=>s.state==='failed')) return 'fail';
+  if(st.some(s=>s.state==='missed')) return 'missed';
+  return 'done';
+}
+const MAX_ATTEMPTS_UI=3;
+const SCH_P={facebook:'فيسبوك',instagram:'إنستغرام'}, SCH_T={reel:'ريل',image:'صورة',text:'نص'};
+async function viewSchedule(){
+  $('#view').innerHTML=`<div class="vh"><div><h1>الجدولة</h1><p>جاري التحميل…</p></div></div>`;
+  let queue, log;
+  try{ [queue,log]=await Promise.all([schedRead('queue.json',{v:1,items:[]}),schedRead('log.json',{v:1,results:{}})]); queue=queue.data||{v:1,items:[]}; log=log.data||{v:1,results:{}}; }
+  catch(e){ $('#view').innerHTML=`<div class="empty">تعذّر تحميل الجدولة: ${esc(e.message)}</div>`; return; }
+  const items=(queue.items||[]).filter(Boolean);
+  const groups={up:[],done:[],fail:[],missed:[]};
+  items.forEach(it=>{ const g=schGroup(it,log); if(groups[g]) groups[g].push(it); });
+  groups.up.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  ['done','fail','missed'].forEach(k=>groups[k].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)));
+  const stale=!log.lastRun || Date.now()-Date.parse(log.lastRun)>90*60e3;
+  const banner = log.lastError ? `<div class="restore" style="border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)"><span>⚠ آخر محاولة نشر فشلت: ${esc(log.lastError)}</span></div>`
+    : (stale && items.length ? `<div class="restore" style="border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)"><span>⚠ الناشر التلقائي لم يعمل منذ ${log.lastRun?esc(schLocal(log.lastRun)):'البداية'} — تأكد أن GitHub Actions مفعّلة وأن أسرار Meta مضافة.</span></div>` : '');
+  const chip=s=>{ const m={done:['pub','✓ نُشر'],failed:['dr',(s.attempts||0)>=MAX_ATTEMPTS_UI?'✕ فشل':`↻ إعادة (${s.attempts}/3)`],missed:['dr','فات الموعد'],pending:['sch','⏱ بالانتظار']}[s.state]||['dr',s.state];
+    return `<span class="pill ${m[0]}" title="${esc(s.error||'')}">${SCH_P[s.p]}: ${m[1]}</span>`; };
+  const row=it=>{ const st=schStates(it,log), err=st.find(s=>s.error&&s.state!=='done');
+    const thumb=it.media?(it.type==='reel'?'🎬':`<img src="${esc(schRaw(it.media))}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`):'📝';
+    return `<div class="panel" style="padding:12px 14px;margin-bottom:10px"><div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:26px;min-width:44px;text-align:center">${thumb}</div>
+      <div style="flex:1;min-width:0"><b>${esc(schLocal(it.at))}</b> <small style="color:var(--mut)">· ${SCH_T[it.type]||it.type}</small>
+        <div style="margin:6px 0;display:flex;gap:6px;flex-wrap:wrap">${st.map(chip).join('')}</div>
+        <div style="color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc([...String(it.caption||'')].slice(0,80).join(''))||'—'}</div>
+        ${err?`<div class="err" style="margin:6px 0 0">${esc(err.error)}</div>`:''}</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${schGroup(it,log)==='up'?`<button class="btn sm bad" data-cx="${esc(it.id)}">إلغاء</button>`:''}
+        ${['fail','missed'].includes(schGroup(it,log))?`<button class="btn sm pri" data-rt="${esc(it.id)}">إعادة المحاولة</button>`:''}
+        <button class="btn sm" data-du="${esc(it.id)}">نسخ</button></div></div></div>`; };
+  const sec=(t,arr,lim)=>arr.length?`<h3 style="margin:18px 0 10px">${t} <small style="color:var(--mut);font-weight:400">(${arr.length})</small></h3>${arr.slice(0,lim).map(row).join('')}`:'';
+  $('#view').innerHTML=`<div class="vh"><div><h1>الجدولة</h1><p>${groups.up.length} قادمة · ${groups.done.length} منشورة · ${groups.fail.length} فشلت${log.lastRun?` · آخر تشغيل للناشر: ${esc(schLocal(log.lastRun))}`:''}</p></div><div class="acts"><button class="btn" id="schR">↻ تحديث</button></div></div>
+  ${banner}
+  <div class="two"><div>
+    <div class="panel"><h3>منشور جديد</h3>
+      <div class="f"><label>المنصات</label><div style="display:flex;gap:16px">
+        <label class="chk" style="margin:0"><input type="checkbox" id="spF" checked> فيسبوك</label>
+        <label class="chk" style="margin:0"><input type="checkbox" id="spI" checked> إنستغرام</label></div></div>
+      <div class="f"><label>النوع</label><select class="inp" id="sT"><option value="reel">ريل (فيديو)</option><option value="image">صورة</option><option value="text">نص فقط (فيسبوك)</option></select></div>
+      <div class="f" id="sMw"><label>الملف</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm" id="sM">اختيار ملف</button><small id="sMi" style="color:var(--mut)">لم يتم اختيار ملف</small></div></div>
+      <div class="f"><label>النص (الكابشن) <small id="sCc" style="color:var(--mut)"></small></label><textarea class="inp" id="sC" rows="6"></textarea></div>
+      <div class="f"><label>موعد النشر (بتوقيت الأردن)</label><input class="inp ltr" type="datetime-local" id="sA" value="${schInputNow()}"></div>
+      <div class="err" id="sE"></div>
+      <button class="btn ok block" id="sS">جدولة</button>
+      <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">المستودع عام: نصوص المنشورات المجدولة وملفاتها يمكن رؤيتها قبل نشرها. مفاتيح الحسابات محفوظة في أسرار GitHub ولا تظهر هنا. قد يتأخر النشر حتى 10–20 دقيقة عن الموعد.</p>
+    </div>
+  </div><div>
+    ${sec('قادمة',groups.up,50)||'<div class="empty">لا توجد منشورات قادمة.</div>'}
+    ${sec('فشلت',groups.fail,20)}${sec('فاتت',groups.missed,10)}${sec('منشورة',groups.done,20)}
+  </div></div>`;
+  let file=null, fileInfo=null, reuseMedia=null;
+  const typ=()=>$('#sT').value, plats=()=>[['facebook','#spF'],['instagram','#spI']].filter(([,s])=>$(s).checked).map(([p])=>p);
+  const counter=()=>{ const c=$('#sC').value, n=[...c].length, h=(c.match(/#[^\s#]+/g)||[]).length, ig=plats().includes('instagram');
+    $('#sCc').textContent=ig?`${n}/${IG_CAPTION_MAX} · ${h}/${IG_HASHTAG_MAX} هاشتاق`:`${n} حرف`; $('#sCc').style.color=ig&&(n>IG_CAPTION_MAX||h>IG_HASHTAG_MAX)?'var(--bad)':'var(--mut)'; };
+  const onType=()=>{ $('#sMw').style.display=typ()==='text'?'none':''; if(typ()==='text'){ $('#spI').checked=false; } file=null; fileInfo=null; reuseMedia=null; $('#sMi').textContent='لم يتم اختيار ملف'; counter(); };
+  $('#sT').onchange=onType; $('#sC').oninput=counter; $('#spF').onchange=counter; $('#spI').onchange=()=>{ if(typ()==='text'&&$('#spI').checked){ $('#spI').checked=false; toast('إنستغرام يحتاج صورة أو فيديو',true); } counter(); };
+  counter();
+  $('#sM').onclick=async()=>{ const [f]=await pickFile(typ()==='reel'?'video/mp4,video/quicktime':'image/*'); if(!f) return;
+    if(f.size>SCH.maxBytes){ toast('الملف أكبر من 95 ميغا',true); return; }
+    file=f; fileInfo=null; reuseMedia=null; let note=`${esc(f.name)} · ${(f.size/1048576).toFixed(1)} MB`;
+    if(typ()==='reel'){ fileInfo=await schVideoInfo(f); if(fileInfo){ note+=` · ${Math.round(fileInfo.sec)} ث`;
+      if(fileInfo.sec>SCH.reelMaxSec) note+=' <b style="color:var(--warn)">— أطول من 90 ثانية، قد لا يُنشر كريل</b>';
+      if(fileInfo.w>=fileInfo.h) note+=' <b style="color:var(--warn)">— الفيديو ليس عمودياً 9:16</b>'; } }
+    $('#sMi').innerHTML=note; };
+  $('#schR').onclick=viewSchedule;
+  $('#sS').onclick=async()=>{
+    const v=$('#sA').value, at=v?new Date(v+':00'+SCH_TZ).toISOString():'';
+    const draft={id:schId(),at,platforms:plats(),type:typ(),caption:$('#sC').value,media:file?'pending':(reuseMedia||null),cancelled:false};
+    const errs=validateItem(draft);
+    if(at && Date.parse(at)<Date.now()-60e3) errs.push('الموعد في الماضي.');
+    if(errs.length){ $('#sE').textContent=errs.join(' '); return; }
+    $('#sE').textContent='';
+    busy('جارٍ تجهيز الملف…');
+    try{
+      const files=[];
+      if(file){ const ym=v.slice(0,7), base=(slugify(file.name.replace(/\.[^.]+$/,''))||'file').slice(0,40);
+        if(draft.type==='image'){ const j=await schJpeg(file); draft.media=`media/${ym}/${base}-${Date.now().toString(36)}.jpg`; files.push({path:draft.media,b64:j.b64}); }
+        else { const ext=(file.name.split('.').pop()||'mp4').toLowerCase()==='mov'?'mov':'mp4'; draft.media=`media/${ym}/${base}-${Date.now().toString(36)}.${ext}`; files.push({path:draft.media,b64:await schFileB64(file)}); } }
+      busy(file?'جارٍ رفع الملف… (قد يأخذ دقيقة للفيديو)':'جارٍ الحفظ…');
+      await schedCommit(files,'Schedule post',q=>{ q.items.push(draft); return q; });
+      busy(false); toast('✓ تمت الجدولة'); viewSchedule();
+    }catch(e){ busy(false); toast('فشلت الجدولة: '+e.message,true); console.error(e); }
+  };
+  const byId=id=>items.find(x=>x.id===id);
+  $$('[data-cx]').forEach(b=>b.onclick=async()=>{ if(!await confirmBox('إلغاء المنشور','لن يُنشر هذا المنشور. المنصات التي نُشر عليها مسبقاً لا تتأثر.','إلغاء المنشور',true)) return;
+    busy('جارٍ الإلغاء…'); try{ await schedCommit([],'Cancel scheduled post',q=>{ q.items.forEach(x=>{ if(x&&x.id===b.dataset.cx) x.cancelled=true; }); return q; }); busy(false); toast('تم الإلغاء'); viewSchedule(); }catch(e){ busy(false); toast('فشل: '+e.message,true); } });
+  const clone=async(src,platforms,ms)=>{ const n={...src,id:schId(),at:new Date(Date.now()+ms).toISOString(),platforms,cancelled:false};
+    busy('جارٍ الحفظ…'); try{ await schedCommit([],'Reschedule post',q=>{ q.items.push(n); return q; }); busy(false); toast('✓ أُضيف للجدولة'); viewSchedule(); }catch(e){ busy(false); toast('فشل: '+e.message,true); } };
+  $$('[data-rt]').forEach(b=>b.onclick=()=>{ const it=byId(b.dataset.rt); if(!it) return; const bad=schStates(it,log).filter(s=>s.state!=='done').map(s=>s.p); clone(it,bad,5*60e3); });
+  $$('[data-du]').forEach(b=>b.onclick=()=>{ const it=byId(b.dataset.du); if(!it) return;
+    $('#sT').value=it.type; onType(); $('#spF').checked=it.platforms.includes('facebook'); $('#spI').checked=it.platforms.includes('instagram'); $('#sC').value=it.caption||''; counter();
+    if(it.media){ file=null; $('#sMi').innerHTML='الملف السابق مستخدم — <small>'+esc(it.media)+'</small>'; reuseMedia=it.media; }
+    window.scrollTo({top:0,behavior:'smooth'}); toast('تم نسخ المنشور — اختر موعداً جديداً'); });
 }
 
 /* ============ settings ============ */
