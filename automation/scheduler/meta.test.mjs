@@ -134,3 +134,16 @@ test('explainError covers permissions and media errors', () => {
   assert.match(explainError({ code: 9004, message: 'x' }), /الملف/);
   assert.match(explainError({ code: 1, message: 'boom' }), /Graph 1: boom/);
 });
+
+test('checkAccess reports names and errors without posting', async () => {
+  const { checkAccess } = await import('./meta.mjs');
+  const f = fake([
+    [u => u.startsWith(`${G}/PAGE?fields=name`), { name: 'تكنو فاكت', id: 'PAGE' }],
+    [u => u.startsWith(`${G}/IGU?fields=username`), { error: { code: 190, message: 'expired' } }, 400],
+  ]);
+  const r = await checkAccess(env, f);
+  assert.deepEqual(r.facebook, { ok: true, name: 'تكنو فاكت' });
+  assert.equal(r.instagram.ok, false);
+  assert.match(r.instagram.error, /انتهت صلاحية/);
+  assert.ok(f.calls.every(c => c.opt.method === 'GET'));
+});

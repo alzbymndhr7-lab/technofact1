@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      check:
+        description: Only check access to the accounts (no posting)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -39,6 +44,7 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SCHED_CHECK: ${{ inputs.check && '1' || '' }}
         run: node automation/scheduler/run.mjs /tmp/sd/queue.json /tmp/sd/log.json
       - name: Save log
         run: |

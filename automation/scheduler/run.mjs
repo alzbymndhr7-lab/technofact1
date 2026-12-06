@@ -6,7 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { dueItems, mergeResult } from './lib.mjs';
-import { publish as metaPublish } from './meta.mjs';
+import { publish as metaPublish, checkAccess } from './meta.mjs';
 
 export const HEARTBEAT_MS = 50 * 60 * 1000;
 
@@ -46,7 +46,12 @@ async function main() {
     env: { token: process.env.META_PAGE_TOKEN, pageId: process.env.FB_PAGE_ID, igUserId: process.env.IG_USER_ID },
     mediaBase: `https://raw.githubusercontent.com/${repo}/scheduler-data/`,
   });
-  const changed = JSON.stringify(next.results) !== JSON.stringify(log.results || {})
+  if (process.env.SCHED_CHECK === '1') {
+    next.check = { at: now.toISOString(), ...(await checkAccess({ token: process.env.META_PAGE_TOKEN, pageId: process.env.FB_PAGE_ID, igUserId: process.env.IG_USER_ID })) };
+    console.log('check:', JSON.stringify(next.check));
+  }
+  const changed = !!next.check && JSON.stringify(next.check) !== JSON.stringify(log.check)
+    || JSON.stringify(next.results) !== JSON.stringify(log.results || {})
     || (next.lastError || null) !== (log.lastError || null)
     || !log.lastRun || now - Date.parse(log.lastRun) >= HEARTBEAT_MS;
   if (changed) {

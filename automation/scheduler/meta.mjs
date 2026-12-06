@@ -92,3 +92,17 @@ export async function publish(platform, item, mediaUrl, env, deps = {}) {
     return { state: 'failed', error: e instanceof GraphError ? e.message : 'خطأ في الاتصال: ' + (e?.message || e) };
   }
 }
+
+// Read-only access check (no posting): confirms the token reaches the Page and the Instagram account.
+export async function checkAccess(env, deps = {}) {
+  const d = { fetch: deps.fetch || globalThis.fetch };
+  const one = async (id, fields) => {
+    if (!env?.token) return { ok: false, error: 'مفتاح META_PAGE_TOKEN غير موجود في أسرار GitHub.' };
+    if (!id) return { ok: false, error: 'رقم الحساب غير موجود في أسرار GitHub.' };
+    try {
+      const j = await call(d, `${G}/${id}?fields=${fields}&access_token=${encodeURIComponent(env.token)}`, null, { method: 'GET' });
+      return { ok: true, name: j.name || j.username || id };
+    } catch (e) { return { ok: false, error: e instanceof GraphError ? e.message : 'خطأ في الاتصال: ' + (e?.message || e) }; }
+  };
+  return { facebook: await one(env.pageId, 'name'), instagram: await one(env.igUserId, 'username') };
+}
