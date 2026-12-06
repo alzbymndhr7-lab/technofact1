@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-steam-account",
+    "date": "2026-12-06",
+    "tags": [
+      "steam",
+      "security",
+      "gaming"
+    ],
+    "cover": "images/2026/cover-protect-steam-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حسابك على ستيم من السرقة؟ دليل Steam Guard الكامل",
+      "excerpt": "فعّل Steam Guard عبر تطبيق الهاتف، وراجع أجهزتك، واكشف أشهر حيل سرقة حسابات اللاعبين قبل أن تقع فيها."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-06"
+  },
+  {
     "slug": "screenshot-screen-record-guide",
     "date": "2026-12-06",
     "tags": [
