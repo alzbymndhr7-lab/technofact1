@@ -1,5 +1,28 @@
 [
   {
+    "slug": "alibaba-qwen4-open-model",
+    "date": "2026-12-06",
+    "tags": [
+      "ai",
+      "qwen",
+      "open-source",
+      "alibaba"
+    ],
+    "cover": "images/2026/cover-alibaba-qwen4-open-model.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "Qwen4 من علي بابا: ذكاء اصطناعي مجاني يعمل على حاسوبك دون إنترنت",
+      "excerpt": "علي بابا تطلق أول نموذج مفتوح من عائلة Qwen4 يمكن تشغيله محليًا. ما مواصفاته، وما الجهاز الذي تحتاجه، وما الذي يجب الحذر منه؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-06"
+  },
+  {
     "slug": "scan-documents-with-phone",
     "date": "2026-12-05",
     "tags": [
