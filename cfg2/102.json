@@ -1,0 +1,50 @@
+{
+ "accent": "#b892ff",
+ "accent2": "#f5d06b",
+ "bpm": 112,
+ "seed": 102,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي ٣٠ ثانية",
+   "lines": [
+    "موقع عيادة",
+    "<span class='hl2'>من الصفر</span>"
+   ],
+   "say": "شو بصير لما نبني موقع عيادة من الصفر؟"
+  },
+  {
+   "type": "code",
+   "img": "demo-clinic.jpg",
+   "code": "<header>\n  <h1>Smile Clinic</h1>\n  <a href=\"#book\">Book now</a>\n</header>\n<section id=\"services\">\n  <h2>Our services</h2>\n  <div class=\"card\">...</div>\n</section>",
+   "say": "سطر ورا سطر: اسم العيادة، زر حجز، وصفحة خدمات. وهاي النتيجة على الموبايل."
+  },
+  {
+   "type": "phone",
+   "img": "demo-clinic.jpg",
+   "label": "موقع <span class='hl'>عيادة</span> كامل",
+   "badges": [
+    "حجز موعد أونلاين",
+    "موقعك على الخريطة",
+    "واتساب مباشر"
+   ],
+   "say": "حجز موعد أونلاين، موقع العيادة على الخريطة، وواتساب مباشر للمرضى."
+  },
+  {
+   "type": "stat",
+   "value": 75,
+   "suffix": "%",
+   "label": "من الناس بيحكموا على<br><span class='hl'>مصداقية</span> المحل من تصميم موقعه",
+   "source": "Stanford Web Credibility Research",
+   "say": "وخمسة وسبعين بالمية من الناس بيحكموا على مصداقية المحل من تصميم موقعه."
+  },
+  {
+   "type": "cta",
+   "title": "عيادتك<br><span class='hl2'>بتستاهل</span> موقع",
+   "pill": "من 90 دينار",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "عيادتك بتستاهل موقع زي هيك. راسلنا هلأ."
+  }
+ ]
+}
