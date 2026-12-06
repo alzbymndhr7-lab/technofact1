@@ -1,6 +1,17 @@
 {
   "v": 1,
   "results": {},
-  "lastRun": "2026-12-06T08:00:19.760Z",
-  "lastError": null
+  "lastRun": "2026-12-06T08:58:43.631Z",
+  "lastError": null,
+  "check": {
+    "at": "2026-12-06T08:58:43.631Z",
+    "facebook": {
+      "ok": true,
+      "name": "تكنو فاكت تصميم مواقع وأنظمة"
+    },
+    "instagram": {
+      "ok": true,
+      "name": "technofact.jo"
+    }
+  }
 }
