@@ -30,7 +30,7 @@
     var list = items(); if (!list.length) { box.innerHTML = ''; return; }
     idx = (idx + list.length) % list.length;
     var it = list[idx];
-    box.innerHTML = '<div class="tk-row"><a class="tk-a ' + (dir < 0 ? 'dn' : 'up') + '" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" dir="rtl" lang="ar" title="' + esc(it.t) + '">' +
+    box.innerHTML = '<div class="tk-row"><a class="tk-a ' + (dir < 0 ? 'dn' : 'up') + '" href="' + esc(/^https?:\/\//i.test(it.u || '') ? it.u : '#') + '" target="_blank" rel="noopener noreferrer" dir="rtl" lang="ar" title="' + esc(it.t) + '">' +
       '<span class="tk-t">' + esc(it.t) + '</span><span class="tk-m">' + esc(it.s) + ' · ' + esc(ago(it.d)) + '</span></a>' +
       '<span class="tk-nav"><button type="button" class="tk-b" data-d="-1" aria-label="السابق">›</button><span class="tk-n">' + (idx + 1) + '/' + list.length + '</span><button type="button" class="tk-b" data-d="1" aria-label="التالي">‹</button></span></div>';
     box.querySelectorAll('.tk-b').forEach(function (b) { b.onclick = function () { var d = +b.getAttribute('data-d'); idx += d; show(d); restart(); }; });
