@@ -1,5 +1,28 @@
 [
   {
+    "slug": "screenshot-screen-record-guide",
+    "date": "2026-12-06",
+    "tags": [
+      "screenshot",
+      "windows",
+      "iphone",
+      "android"
+    ],
+    "cover": "images/2026/cover-screenshot-screen-record-guide.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "لقطة الشاشة وتسجيلها بالفيديو: الطريقة على كل أجهزتك",
+      "excerpt": "دليل عملي لتصوير الشاشة وتسجيلها بالفيديو على ويندوز وماك وآيفون وأندرويد دون أي تطبيق إضافي."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-06"
+  },
+  {
     "slug": "alibaba-qwen4-open-model",
     "date": "2026-12-06",
     "tags": [
