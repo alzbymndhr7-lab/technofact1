@@ -1,5 +1,28 @@
 [
   {
+    "slug": "free-up-google-storage",
+    "date": "2026-12-07",
+    "tags": [
+      "google",
+      "gmail",
+      "storage",
+      "google-photos"
+    ],
+    "cover": "images/2026/cover-free-up-google-storage.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "مساحة Google ممتلئة؟ استعد الـ15 غيغابايت في دقائق",
+      "excerpt": "دليل عملي لتحرير مساحة حساب Google المشتركة بين جيميل و Drive وصور Google دون أن تخسر ملفاتك المهمة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-07"
+  },
+  {
     "slug": "lg-energy-solution-cyberattack",
     "date": "2026-12-07",
     "tags": [
