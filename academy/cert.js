@@ -112,7 +112,7 @@ function certHtml(c){
     <div class="c-rule"></div>
     <div class="c-line" style="margin-top:2px">${f?'قد اجتازت':'قد اجتاز'} امتحان المستوى «${L.ar}» في<em>has passed the ${L.en} level examination in</em></div>
     <div class="c-course">${esc(c.course_ar)}</div><div class="c-ecourse">${esc(c.course_en)}</div>
-    <div class="c-det">بنسبة ${c.score}% وبتقدير «${L.grade}»، بما يعادل ${L.hours} ساعة تدريبية، وذلك بتاريخ ${fAr(d)}.
+    <div class="c-det">بنسبة ${c.score}% وبتقدير «${L.grade}»، بما يعادل ${L.hours} ${L.hours<=10?'ساعات':'ساعة'} تدريبية، وذلك بتاريخ ${fAr(d)}.
       <em>with a score of ${c.score}% and a grade of “${L.egrade}”, equivalent to ${L.hours} training hours, on ${fEn(d)}.</em></div>
     <span class="c-track">المسار: ${tr[0]} · Track: ${tr[1]}</span>
     <div class="c-foot">

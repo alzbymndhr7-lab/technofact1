@@ -84,7 +84,7 @@ async function check(id){
   <tr><td>المسار</td><td>${esc((TRACKS[c.track]||[''])[0])}</td></tr>
   <tr><td>المستوى</td><td>${L.ar} (${L.en})</td></tr>
   <tr><td>النتيجة والتقدير</td><td>${c.score}% · ${L.grade}</td></tr>
-  <tr><td>الساعات المعادِلة</td><td>${L.hours} ساعة تدريبية</td></tr>
+  <tr><td>الساعات المعادِلة</td><td>${L.hours} ${L.hours<=10?'ساعات':'ساعة'} تدريبية</td></tr>
   <tr><td>تاريخ الإصدار</td><td>${d.toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</td></tr>
   <tr><td>رقم الشهادة</td><td dir="ltr" style="text-align:right">${esc(c.id)}</td></tr>
   <tr><td>نوع الشهادة</td><td>اجتياز امتحان مستوى عبر موقع تكنو فاكت</td></tr>

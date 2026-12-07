@@ -209,7 +209,7 @@ function home(){
     <div class="step"><i>2</i><b>قدّم الامتحان</b><span>40 سؤال اختيار من متعدد خلال 60 دقيقة. علامة النجاح 70%.</span></div>
     <div class="step"><i>3</i><b>استلم شهادتك</b><span>PDF أو صورة، برقم خاص ورمز QR لأي حدا بدو يتحقق منها.</span></div></div></section>
   <section class="sec"><h2>المستويات والتقديرات</h2><p class="sub">كل مستوى إله تقدير وعدد ساعات تدريبية معادِلة بتنكتب على الشهادة.</p>
-    <div class="lvls">${[1,2,3,4].map(l=>`<div class="lv" style="--c:${LC[l]}"><b>${LEVELS[l].ar}</b><span class="g">تقدير ${LEVELS[l].grade}</span><small>يعادل ${LEVELS[l].hours} ساعة تدريبية</small></div>`).join('')}</div></section>
+    <div class="lvls">${[1,2,3,4].map(l=>`<div class="lv" style="--c:${LC[l]}"><b>${LEVELS[l].ar}</b><span class="g">تقدير ${LEVELS[l].grade}</span><small>يعادل ${LEVELS[l].hours} ${LEVELS[l].hours<=10?'ساعات':'ساعة'} تدريبية</small></div>`).join('')}</div></section>
   <section class="sec" id="courses"><h2>المجالات المتاحة</h2><p class="sub">اكبس على المجال لتختار المستوى وتبدأ.</p>
     ${COURSES.length?Object.keys(byTrack).map(k=>`<div class="trk"><h3>${esc((TRACKS[k]||[k])[0])}</h3><div class="grid">${byTrack[k].map(c=>`<button class="course" data-id="${esc(c.id)}"><b>${esc(c.name_ar)}</b><small>${esc(c.name_en)}</small><span class="lv-dots">${[1,2,3,4].map(l=>`<span style="${c.levels.includes(l)?`color:${LC[l]};border-color:${LC[l]}`:'opacity:.4'}">${LEVELS[l].ar}</span>`).join('')}</span></button>`).join('')}</div></div>`).join(''):(TFA.ready?'<p class="sub">جارٍ تحميل المجالات…</p>':'<p class="sub">المجالات ستظهر هنا عند افتتاح الامتحانات.</p>')}
     <details class="soon"><summary>مجالات قادمة قريباً</summary>${ALL.map(g=>{const it=g.items.filter(n=>!ready.has(n));return it.length?`<h4>${esc(g.ga)}</h4><ul>${it.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}).join('')}</details></section>
@@ -232,7 +232,7 @@ function course(id){
   <div class="panel" style="margin-top:6px"><h2 style="margin:0">${esc(c.name_ar)}</h2><p class="sub" style="direction:ltr;text-align:right;margin:0">${esc(c.name_en)}</p>
   <form id="startF" novalidate>
     <h3 style="margin:22px 0 0;font-size:18px">اختر المستوى</h3>
-    <div class="pick">${[1,2,3,4].map(l=>`<label style="--c:${LC[l]}"><input type="radio" name="lvl" value="${l}" ${c.levels.includes(l)?'':'disabled'}><b>${LEVELS[l].ar}</b><small>تقدير ${LEVELS[l].grade}</small><small>يعادل ${LEVELS[l].hours} ساعة</small>${c.levels.includes(l)?'':'<small>قريباً</small>'}</label>`).join('')}</div>
+    <div class="pick">${[1,2,3,4].map(l=>`<label style="--c:${LC[l]}"><input type="radio" name="lvl" value="${l}" ${c.levels.includes(l)?'':'disabled'}><b>${LEVELS[l].ar}</b><small>تقدير ${LEVELS[l].grade}</small><small>يعادل ${LEVELS[l].hours} ${LEVELS[l].hours<=10?'ساعات':'ساعة'}</small>${c.levels.includes(l)?'':'<small>قريباً</small>'}</label>`).join('')}</div>
     <h3 style="margin:0 0 10px;font-size:18px">بياناتك كما ستظهر على الشهادة</h3>
     <div class="fr"><div class="f"><label for="na">الاسم الكامل بالعربي</label><input id="na" required minlength="3" value="${esc(saved.na||'')}" autocomplete="name"></div>
     <div class="f"><label for="ne">الاسم الكامل بالإنجليزي</label><input id="ne" dir="ltr" required minlength="3" value="${esc(saved.ne||'')}"></div></div>
