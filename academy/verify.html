@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التحقق من شهادة — أكاديمية تكنو فاكت</title>
+<meta name="description" content="تحقق من صحة شهادة صادرة عن أكاديمية تكنو فاكت برقمها أو بمسح رمز QR.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Monsieur+La+Doulaise&display=swap">
+<link rel="stylesheet" href="cert.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tf-theme')||'dark'}catch(e){}</script>
+<style>
+/* VOICE: an official registry desk — plain, certain
+   IDEA: a stamped verification slip from the academy's register
+   PICTURE: a large green/red status seal, then the record, then the certificate itself
+   COLOUR and TYPE: site night-blue; green for valid, red for not found; IBM Plex Sans Arabic
+   LAYOUT: one centred column: search, verdict, record table, certificate */
+:root{--bg:#0b1120;--card:#121b2e;--line:#22304a;--ink:#e8edf5;--mut:#94a3b8;--a:#3b82f6;--v:#8b5cff;--ok:#22c55e;--bad:#ef4444}
+[data-theme=light]{--bg:#f5f7fb;--card:#fff;--line:#dfe5ef;--ink:#0f172a;--mut:#5b6b82}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.pri{border:0;background:linear-gradient(135deg,var(--a),var(--v));color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{border-bottom:1px solid var(--line);padding:14px 0;padding-top:calc(14px + env(safe-area-inset-top))}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar a{text-decoration:none;font-weight:700}
+.bar small{color:var(--mut);font-weight:500}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:32px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form input{flex:1 1 240px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:17px;direction:ltr;text-transform:uppercase}
+.verdict{margin-top:26px;border-radius:22px;padding:22px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);display:flex;gap:18px;align-items:center}
+.verdict svg{width:64px;height:64px;flex:none}
+.verdict b{font-size:22px;display:block}
+.verdict span{color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--card);border-radius:18px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mut);width:34%}
+tr:last-child td{border:0}
+.certbox{margin-top:22px;background:#0006;border-radius:18px;padding:clamp(10px,2vw,20px)}
+.stage{position:relative;width:100%}.stage>.cert{position:absolute;top:0;right:0;transform-origin:top right}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+#shot{position:fixed;left:-14000px;top:0;width:1123px;height:794px}
+</style>
+<header class="bar"><div class="wrap"><a href="./">أكاديمية تكنو فاكت <small>· سجل الشهادات</small></a><a class="btn" href="./">الامتحانات</a></div></header>
+<main class="wrap">
+  <h1>التحقق من شهادة</h1>
+  <p class="sub">امسح رمز QR الموجود على الشهادة، أو اكتب رقمها هنا (مثل TF-26-1A2B3C4D).</p>
+  <form id="f"><input id="q" placeholder="TF-26-XXXXXXXX" aria-label="رقم الشهادة" autocomplete="off"><button class="btn pri">تحقق</button></form>
+  <div id="out" aria-live="polite"></div>
+</main>
+<div id="shot" aria-hidden="true"></div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="cert.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),{esc,LEVELS,TRACKS}=TFCert,out=$('#out');
+const ok='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#22c55e"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const no='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ef4444"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+async function check(id){
+  id=(id||'').trim().toUpperCase();if(!id)return;
+  history.replaceState(null,'','?id='+encodeURIComponent(id));
+  out.innerHTML='<p class="sub" style="margin-top:22px">جارٍ البحث في السجل…</p>';
+  let c=null;
+  try{c=await TFA.verify(id)}catch(e){out.innerHTML=`<div class="verdict" style="--c:var(--mut)"><div><b>تعذّر الاتصال بالسجل</b><span>${TFA.ready?'جرّب مرة ثانية بعد قليل.':'السجل قيد التجهيز.'}</span></div></div>`;return}
+  if(!c||c.revoked){out.innerHTML=`<div class="verdict" style="--c:var(--bad)">${no}<div><b>${c?'هذه الشهادة ملغاة':'لا توجد شهادة بهذا الرقم'}</b><span>${c?'ألغت أكاديمية تكنو فاكت هذه الشهادة.':'تأكد من الرقم. أي شهادة غير موجودة في هذا السجل ليست صادرة عن أكاديمية تكنو فاكت.'}</span></div></div>`;return}
+  const L=LEVELS[c.level],d=new Date(c.issued_at);
+  out.innerHTML=`<div class="verdict" style="--c:var(--ok)">${ok}<div><b>شهادة صحيحة وصادرة عن أكاديمية تكنو فاكت</b><span>This certificate is valid and was issued by Techno Fact Academy.</span></div></div>
+  <table><tbody>
+  <tr><td>اسم ${c.gender==='f'?'المتدرّبة':'المتدرّب'}</td><td><b>${esc(c.name_ar)}</b><br><span dir="ltr">${esc(c.name_en)}</span></td></tr>
+  <tr><td>المجال</td><td>${esc(c.course_ar)}<br><span dir="ltr">${esc(c.course_en)}</span></td></tr>
+  <tr><td>المسار</td><td>${esc((TRACKS[c.track]||[''])[0])}</td></tr>
+  <tr><td>المستوى</td><td>${L.ar} (${L.en})</td></tr>
+  <tr><td>النتيجة والتقدير</td><td>${c.score}% · ${L.grade}</td></tr>
+  <tr><td>الساعات المعادِلة</td><td>${L.hours} ساعة تدريبية</td></tr>
+  <tr><td>تاريخ الإصدار</td><td>${d.toLocaleDateString('ar-JO-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</td></tr>
+  <tr><td>رقم الشهادة</td><td dir="ltr" style="text-align:right">${esc(c.id)}</td></tr>
+  <tr><td>نوع الشهادة</td><td>اجتياز امتحان مستوى عبر موقع تكنو فاكت</td></tr>
+  </tbody></table>
+  <div class="certbox"><div class="stage" id="cs"></div></div>
+  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button></div>`;
+  const st=$('#cs');st.innerHTML=TFCert.certHtml(c);const el=st.firstElementChild;const fit=()=>{const s=st.clientWidth/1123;el.style.transform=`scale(${s})`;st.style.height=794*s+'px'};fit();new ResizeObserver(fit).observe(st);
+  const name=('Techno Fact Certificate - '+c.name_en).replace(/[^\w .-]/g,'');
+  const dl=async k=>{try{const s=$('#shot');s.innerHTML=TFCert.certHtml(c);await TFAExport(s.firstElementChild,k,name);s.innerHTML=''}catch(e){}};
+  $('#dPdf').onclick=()=>dl('pdf');$('#dPng').onclick=()=>dl('png');
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();check($('#q').value)});
+const id=new URLSearchParams(location.search).get('id');if(id){$('#q').value=id;check(id)}
+}
+</script>
+</body>
+</html>

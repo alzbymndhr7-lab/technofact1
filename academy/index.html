@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أكاديمية تكنو فاكت — امتحانات المستوى والشهادات</title>
+<meta name="description" content="اختبر خبرتك في البرمجة والذكاء الاصطناعي والبرامج المكتبية والهندسية بامتحان مستوى، واحصل على شهادة من أكاديمية تكنو فاكت برمز تحقق.">
+<meta property="og:title" content="أكاديمية تكنو فاكت — امتحانات المستوى والشهادات">
+<meta property="og:description" content="امتحانات مستوى من سهل إلى محترف، وشهادة برمز QR للتحقق.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/academy/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Monsieur+La+Doulaise&display=swap">
+<link rel="stylesheet" href="cert.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tf-theme')||'dark'}catch(e){}</script>
+<style>
+/* VOICE: confident exam hall — serious, calm, a little ceremonial
+   IDEA: an examination board: a wall of subject plaques, a timed paper, then the sealed diploma
+   PICTURE: the real certificate, live, in the hero; later the exam paper itself
+   COLOUR and TYPE: the site's night-blue with its blue→violet neon; IBM Plex Sans Arabic; gold only for the seal
+   LAYOUT: hero (text + certificate), how it works, levels, subjects grid, then exam/result views */
+:root{--bg:#0b1120;--bg2:#0f172a;--card:#121b2e;--line:#22304a;--ink:#e8edf5;--mut:#94a3b8;--a:#3b82f6;--v:#8b5cff;--ok:#22c55e;--bad:#ef4444;--gold:#d6b25e}
+[data-theme=light]{--bg:#f5f7fb;--bg2:#eef2f8;--card:#fff;--line:#dfe5ef;--ink:#0f172a;--mut:#5b6b82}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{border:0;background:linear-gradient(135deg,var(--a),var(--v));color:#fff;box-shadow:0 10px 30px -12px var(--v)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--a) 55%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-size:12px;color:var(--mut);font-weight:500;line-height:1.2}
+.bar nav{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.bar nav a{font-size:14.5px;text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:999px}
+.bar nav a:hover{color:var(--ink)}
+.bar nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:620px){.bar nav a.hide-s{display:none}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="10" y1="5" x2="110" y2="115"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><polygon points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5" fill="none" stroke="url(#lg)" stroke-width="6"/><path d="M33 33h54v10H65v44H55V43H33z M65 55h19v9H65z" fill="url(#lg)"/></svg><span>أكاديمية تكنو فاكت<small>امتحانات المستوى والشهادات</small></span></a>
+  <nav><a class="hide-s" href="../">الرئيسية</a><a class="hide-s" href="verify.html">تحقق من شهادة</a><a class="btn pri" href="../order/">اطلب موقعك</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0 24px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+.hero h1 span{background:linear-gradient(135deg,#22e4ff,var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0 0 22px;font-size:17px;max-width:56ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.show{position:relative}
+.show .stage{position:relative;width:100%}
+.show .stage>.cert{position:absolute;top:0;right:0;transform-origin:top right;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);border-radius:4px}
+.show .tag{position:absolute;bottom:-12px;left:16px;font-size:13px;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;color:var(--mut)}
+.notice{margin:8px 0 0;padding:12px 16px;border-radius:14px;border:1px dashed var(--gold);color:var(--gold);font-size:15px}
+</style>
+<main id="view"></main>
+
+<style>
+.sec{padding:clamp(28px,4vw,56px) 0}
+.sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.sec .sub{color:var(--mut);margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.step span{color:var(--mut);font-size:15px}
+.step i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--v));color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv{border-radius:18px;padding:18px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.lv::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.lv b{font-size:20px;display:block}
+.lv .g{color:var(--c);font-weight:700}
+.lv small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.trk{margin-top:26px}
+.trk h3{font-size:18px;margin:0 0 10px;color:var(--mut);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.course{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:transform .2s,border-color .2s}
+.course:hover{transform:translateY(-2px);border-color:var(--a)}
+.course b{font-size:17px;line-height:1.35}
+.course small{color:var(--mut);direction:ltr;text-align:right}
+.course .lv-dots{display:flex;gap:6px;margin-top:6px}
+.course .lv-dots span{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.soon{margin-top:22px}
+.soon summary{cursor:pointer;color:var(--mut);font-weight:500;min-height:44px;display:flex;align-items:center}
+.soon ul{columns:3 220px;padding:0 18px;color:var(--mut);font-size:14.5px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;color:var(--mut);font-size:15px}
+.rules li{margin:4px 0}
+</style>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;min-height:44px;margin-top:16px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+@media(max-width:760px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick label{border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;display:block}
+.pick input{position:absolute;opacity:0}
+.pick label:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.pick label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.pick b{display:block;font-size:18px;color:var(--c)}
+.pick small{display:block;color:var(--mut);font-size:13.5px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:640px){.fr{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:14px;color:var(--mut)}
+.f input,.f select{min-height:48px;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--mut);margin:6px 0 16px}
+.chk input{width:20px;height:20px;margin-top:4px;flex:none}
+.err{color:var(--bad);min-height:24px;font-size:15px;margin:6px 0}
+</style>
+
+<style>
+.exam-top{position:sticky;top:62px;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+.exam-top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.exam-top b{font-size:15px}
+.timer{margin-inline-start:auto;font:700 20px/1 "IBM Plex Sans Arabic";direction:ltr;padding:8px 14px;border-radius:12px;border:1px solid var(--line)}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;width:100%}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--v));transition:width .3s}
+.qcard{margin-top:20px}
+.qn{color:var(--mut);font-size:14px}
+.qt{font-size:clamp(19px,2.4vw,23px);line-height:1.6;margin:6px 0 18px;font-weight:700;unicode-bidi:plaintext}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:56px;background:var(--bg)}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--v)}
+.opt span{unicode-bidi:plaintext}
+.opt:has(input:checked){border-color:var(--v);background:color-mix(in srgb,var(--v) 12%,transparent)}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:22px}
+.map button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.map button.done{background:color-mix(in srgb,var(--v) 22%,transparent);border-color:var(--v)}
+.map button.cur{outline:2px solid var(--a)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}
+.dlg.on{display:grid}
+.dlg .panel{max-width:440px;width:100%}
+</style>
+
+<style>
+.res{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr);text-align:center}}
+.ring{width:200px;height:200px;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;direction:ltr}
+.res h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}
+.res p{color:var(--mut);margin:0 0 14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:700px){.acts{justify-content:center}}
+.certbox{margin-top:26px;background:#0006;border-radius:18px;padding:clamp(10px,2vw,22px)}
+.certbox .stage{position:relative;width:100%}
+.certbox .stage>.cert{position:absolute;top:0;right:0;transform-origin:top right}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.share a{font-size:14px;min-height:40px}
+#shot{position:fixed;left:-14000px;top:0;width:1123px;height:794px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<div id="shot" aria-hidden="true"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="panel" id="dlgBody"></div></div>
+<footer><div class="wrap"><span>© أكاديمية تكنو فاكت — عمّان / الأردن</span><span dir="ltr">Ahmedzouib065@gmail.com · +962 79 158 7603</span></div></footer>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="cert.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),V=$('#view'),{esc,LEVELS,TRACKS}=TFCert;
+const LC=[null,'#22c55e','#3b82f6','#f59e0b','#a855f7'];
+const CAT="البرمجة|Programming::أساسيات البرمجة|Programming Fundamentals;البرمجة بلغة بايثون|Python Programming;بايثون المتقدمة|Advanced Python;البرمجة بلغة جافاسكربت|JavaScript Programming;تايب سكربت|TypeScript;البرمجة بلغة جافا|Java Programming;البرمجة بلغة C++|C++ Programming;البرمجة بلغة C#|C# Programming;البرمجة بلغة PHP|PHP Programming;البرمجة بلغة Go|Go Programming;البرمجة بلغة Rust|Rust Programming;البرمجة بلغة Kotlin|Kotlin Programming;البرمجة بلغة Swift|Swift Programming;البرمجة بلغة Dart|Dart Programming;هياكل البيانات والخوارزميات|Data Structures and Algorithms;البرمجة كائنية التوجه|Object-Oriented Programming;أنماط التصميم البرمجي|Software Design Patterns;هندسة البرمجيات|Software Engineering;اختبار البرمجيات|Software Testing and QA;نظام إدارة النسخ Git و GitHub|Git and GitHub\nتطوير الويب|Web Development::تصميم المواقع HTML و CSS|Web Design with HTML and CSS;تطوير الواجهات الأمامية|Front-End Development;تطوير الواجهات الخلفية|Back-End Development;تطوير الويب المتكامل|Full-Stack Web Development;مكتبة React|React.js;إطار Next.js|Next.js;إطار Vue.js|Vue.js;إطار Angular|Angular;Node.js و Express|Node.js and Express;إطار Laravel|Laravel Framework;إطار Django|Django Framework;إطار Flask|Flask Framework;ASP.NET Core|ASP.NET Core;Tailwind CSS|Tailwind CSS;بناء واجهات REST API|Building REST APIs;GraphQL|GraphQL;إنشاء المواقع بووردبريس|WordPress Website Development;المتاجر الإلكترونية|E-Commerce Development\nتطبيقات الموبايل|Mobile Apps::تطوير تطبيقات Flutter|Flutter App Development;تطوير تطبيقات React Native|React Native Development;تطوير تطبيقات أندرويد|Android App Development;تطوير تطبيقات iOS|iOS App Development;تصميم تطبيقات الموبايل|Mobile App Design;Firebase للتطبيقات|Firebase for Apps\nالذكاء الاصطناعي|Artificial Intelligence::أساسيات الذكاء الاصطناعي|Artificial Intelligence Fundamentals;تعلّم الآلة|Machine Learning;التعلّم العميق|Deep Learning;الشبكات العصبية|Neural Networks;معالجة اللغات الطبيعية|Natural Language Processing;الرؤية الحاسوبية|Computer Vision;الذكاء الاصطناعي التوليدي|Generative AI;هندسة الأوامر|Prompt Engineering;بناء التطبيقات بالنماذج اللغوية الكبيرة|Building Apps with LLMs;وكلاء الذكاء الاصطناعي|AI Agents;TensorFlow|TensorFlow;PyTorch|PyTorch;التعلّم المعزّز|Reinforcement Learning;أخلاقيات الذكاء الاصطناعي|AI Ethics;الذكاء الاصطناعي في الأعمال|AI for Business;الذكاء الاصطناعي لصناعة المحتوى|AI for Content Creation\nعلوم البيانات|Data Science::علم البيانات|Data Science;تحليل البيانات|Data Analysis;تحليل البيانات ببايثون|Data Analysis with Python;قواعد البيانات و SQL|Databases and SQL;Power BI|Microsoft Power BI;Tableau|Tableau;إكسل المتقدم|Advanced Excel;الإحصاء لعلوم البيانات|Statistics for Data Science;البيانات الضخمة|Big Data;تصوير البيانات|Data Visualization;MongoDB و NoSQL|MongoDB and NoSQL\nالأمن السيبراني|Cybersecurity::أساسيات الأمن السيبراني|Cybersecurity Fundamentals;الاختراق الأخلاقي|Ethical Hacking;اختبار الاختراق|Penetration Testing;أمن الشبكات|Network Security;أمن تطبيقات الويب|Web Application Security;التحليل الجنائي الرقمي|Digital Forensics;إدارة أمن المعلومات|Information Security Management;الاستجابة للحوادث الأمنية|Incident Response\nالشبكات والسحابة|Networks and Cloud::أساسيات الشبكات|Networking Fundamentals;إدارة الشبكات|Network Administration;نظام لينكس|Linux Administration;إدارة ويندوز سيرفر|Windows Server Administration;الحوسبة السحابية|Cloud Computing;خدمات AWS السحابية|AWS Cloud Services;Microsoft Azure|Microsoft Azure;Google Cloud|Google Cloud Platform;Docker|Docker Containers;Kubernetes|Kubernetes;DevOps|DevOps Practices;إنترنت الأشياء|Internet of Things;الأنظمة المدمجة و Arduino|Embedded Systems and Arduino;صيانة الحاسوب|Computer Maintenance\nالتصميم والمونتاج|Design and Media::تصميم واجهات وتجربة المستخدم UI/UX|UI/UX Design;Figma|Figma;أدوبي فوتوشوب|Adobe Photoshop;أدوبي إليستريتور|Adobe Illustrator;أدوبي إن ديزاين|Adobe InDesign;أدوبي بريمير برو|Adobe Premiere Pro;أدوبي أفتر إفكتس|Adobe After Effects;دافنشي ريزولف|DaVinci Resolve;التصميم الجرافيكي|Graphic Design;الموشن جرافيك|Motion Graphics;Blender ثلاثي الأبعاد|3D Modeling with Blender;Canva للتصميم|Design with Canva;التصوير الفوتوغرافي|Photography;صناعة المحتوى المرئي|Visual Content Creation\nالبرامج الهندسية|Engineering Software::أوتوكاد|AutoCAD;أوتوكاد ثلاثي الأبعاد|AutoCAD 3D;ريفيت المعماري|Revit Architecture;ريفيت الإنشائي|Revit Structure;3ds Max|3ds Max;سكتش أب|SketchUp;سوليد ووركس|SolidWorks;Lumion|Lumion;ETABS|ETABS;SAP2000|SAP2000;Primavera P6|Primavera P6;MATLAB|MATLAB;نمذجة معلومات البناء BIM|Building Information Modeling\nالمكتبي والأعمال|Office and Business::الرخصة الدولية لقيادة الحاسوب|Computer Skills;مايكروسوفت أوفيس|Microsoft Office;مايكروسوفت وورد|Microsoft Word;مايكروسوفت إكسل|Microsoft Excel;مايكروسوفت باوربوينت|Microsoft PowerPoint;مايكروسوفت أكسس|Microsoft Access;التسويق الرقمي|Digital Marketing;إدارة وسائل التواصل الاجتماعي|Social Media Management;تحسين محركات البحث SEO|Search Engine Optimization;إدارة المشاريع|Project Management;منهجية Agile و Scrum|Agile and Scrum;التجارة الإلكترونية|E-Commerce;العمل الحر عبر الإنترنت|Freelancing Online;ريادة الأعمال التقنية|Tech Entrepreneurship";
+const ALL=CAT.split('\n').map(l=>{const[h,b]=l.split('::');const[ga]=h.split('|');return{ga,items:b.split(';').map(x=>x.split('|')[0])}});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let COURSES=[];
+
+const SAMPLE={id:'TF-26-SAMPLE01',name_ar:'محمد أحمد العلي',name_en:'Mohammad Ahmad Al-Ali',gender:'m',course_ar:'البرمجة بلغة بايثون',course_en:'Python Programming',track:'programming',level:3,score:88,issued_at:new Date().toISOString()};
+function mountCert(stage,c){stage.innerHTML=TFCert.certHtml(c);const el=stage.firstElementChild;const fit=()=>{const s=stage.clientWidth/1123;el.style.transform=`scale(${s})`;stage.style.height=794*s+'px'};fit();new ResizeObserver(fit).observe(stage)}
+
+function dialog(html){$('#dlgBody').innerHTML=html;$('#dlg').classList.add('on')}
+function closeDlg(){$('#dlg').classList.remove('on')}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.dataset.close!==undefined)closeDlg()});
+
+/* ---------- home ---------- */
+function home(){
+  const byTrack={};COURSES.forEach(c=>(byTrack[c.track]=byTrack[c.track]||[]).push(c));
+  const ready=new Set(COURSES.map(c=>c.name_ar));
+  V.innerHTML=`<div class="wrap">
+  <section class="hero">
+    <div><h1>اختبر خبرتك، وخذ <span>شهادة بتعبّر عنك</span></h1>
+      <p>عندك خبرة ببرنامج أو مجال تقني؟ اختار المستوى اللي بيناسبك من سهل لمحترف، وقدّم امتحان من 40 سؤال. إذا نجحت، بتطلعلك شهادة من أكاديمية تكنو فاكت باسمك بالعربي والإنجليزي، ومعها رمز QR يثبت صحتها.</p>
+      <div class="cta"><a class="btn pri" href="#courses">اختر امتحانك</a><a class="btn" href="verify.html">تحقق من شهادة</a></div>
+      ${TFA.ready?'':'<p class="notice">الامتحانات قيد التجهيز وستُفتح قريباً.</p>'}</div>
+    <div class="show"><div class="stage" id="heroCert"></div><span class="tag">نموذج شهادة</span></div>
+  </section>
+  <section class="sec"><h2>كيف بتشتغل؟</h2><p class="sub">ثلاث خطوات، والشهادة بتطلع فوراً بعد النجاح.</p>
+    <div class="steps"><div class="step"><i>1</i><b>اختر المجال والمستوى</b><span>سهل أو متوسط أو صعب أو محترف، حسب خبرتك.</span></div>
+    <div class="step"><i>2</i><b>قدّم الامتحان</b><span>40 سؤال اختيار من متعدد خلال 60 دقيقة. علامة النجاح 70%.</span></div>
+    <div class="step"><i>3</i><b>استلم شهادتك</b><span>PDF أو صورة، برقم خاص ورمز QR لأي حدا بدو يتحقق منها.</span></div></div></section>
+  <section class="sec"><h2>المستويات والتقديرات</h2><p class="sub">كل مستوى إله تقدير وعدد ساعات تدريبية معادِلة بتنكتب على الشهادة.</p>
+    <div class="lvls">${[1,2,3,4].map(l=>`<div class="lv" style="--c:${LC[l]}"><b>${LEVELS[l].ar}</b><span class="g">تقدير ${LEVELS[l].grade}</span><small>يعادل ${LEVELS[l].hours} ساعة تدريبية</small></div>`).join('')}</div></section>
+  <section class="sec" id="courses"><h2>المجالات المتاحة</h2><p class="sub">اكبس على المجال لتختار المستوى وتبدأ.</p>
+    ${COURSES.length?Object.keys(byTrack).map(k=>`<div class="trk"><h3>${esc((TRACKS[k]||[k])[0])}</h3><div class="grid">${byTrack[k].map(c=>`<button class="course" data-id="${esc(c.id)}"><b>${esc(c.name_ar)}</b><small>${esc(c.name_en)}</small><span class="lv-dots">${[1,2,3,4].map(l=>`<span style="${c.levels.includes(l)?`color:${LC[l]};border-color:${LC[l]}`:'opacity:.4'}">${LEVELS[l].ar}</span>`).join('')}</span></button>`).join('')}</div></div>`).join(''):(TFA.ready?'<p class="sub">جارٍ تحميل المجالات…</p>':'<p class="sub">المجالات ستظهر هنا عند افتتاح الامتحانات.</p>')}
+    <details class="soon"><summary>مجالات قادمة قريباً</summary>${ALL.map(g=>{const it=g.items.filter(n=>!ready.has(n));return it.length?`<h4>${esc(g.ga)}</h4><ul>${it.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}).join('')}</details></section>
+  <section class="sec"><h2>قواعد الامتحان</h2><ul class="rules">
+    <li>الأسئلة بتنسحب عشوائياً من بنك أسئلة أكبر، وترتيب الخيارات بيتغيّر كل مرة.</li>
+    <li>عندك 60 دقيقة. إذا خلص الوقت، بينسلّم الامتحان كما هو.</li>
+    <li>إذا ما نجحت، بتقدر تعيد نفس المستوى بعد 24 ساعة.</li>
+    <li>الشهادة بتنكتب بالاسم اللي بتدخله، فتأكد منه قبل ما تبدأ.</li>
+    <li>الشهادة بتثبت اجتيازك لامتحان مستوى، ومش حضور دورة. والساعات المكتوبة عليها ساعات معادِلة.</li></ul></section>
+  </div>`;
+  mountCert($('#heroCert'),SAMPLE);
+  V.querySelectorAll('.course').forEach(b=>b.addEventListener('click',()=>location.hash='#c-'+b.dataset.id));
+}
+
+/* ---------- course: pick level + details ---------- */
+function course(id){
+  const c=COURSES.find(x=>x.id===id);if(!c){location.hash='';return}
+  const saved=store.get('tfa-who')||{};
+  V.innerHTML=`<div class="wrap"><a class="back" href="#courses">→ كل المجالات</a>
+  <div class="panel" style="margin-top:6px"><h2 style="margin:0">${esc(c.name_ar)}</h2><p class="sub" style="direction:ltr;text-align:right;margin:0">${esc(c.name_en)}</p>
+  <form id="startF" novalidate>
+    <h3 style="margin:22px 0 0;font-size:18px">اختر المستوى</h3>
+    <div class="pick">${[1,2,3,4].map(l=>`<label style="--c:${LC[l]}"><input type="radio" name="lvl" value="${l}" ${c.levels.includes(l)?'':'disabled'}><b>${LEVELS[l].ar}</b><small>تقدير ${LEVELS[l].grade}</small><small>يعادل ${LEVELS[l].hours} ساعة</small>${c.levels.includes(l)?'':'<small>قريباً</small>'}</label>`).join('')}</div>
+    <h3 style="margin:0 0 10px;font-size:18px">بياناتك كما ستظهر على الشهادة</h3>
+    <div class="fr"><div class="f"><label for="na">الاسم الكامل بالعربي</label><input id="na" required minlength="3" value="${esc(saved.na||'')}" autocomplete="name"></div>
+    <div class="f"><label for="ne">الاسم الكامل بالإنجليزي</label><input id="ne" dir="ltr" required minlength="3" value="${esc(saved.ne||'')}"></div></div>
+    <div class="fr"><div class="f"><label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" required value="${esc(saved.em||'')}" autocomplete="email"></div>
+    <div class="f"><label for="gd">الصيغة على الشهادة</label><select id="gd"><option value="m">المتدرّب (مذكّر)</option><option value="f" ${saved.gd==='f'?'selected':''}>المتدرّبة (مؤنّث)</option></select></div></div>
+    <label class="chk"><input type="checkbox" id="ag"> <span>أتعهّد إني رح أقدّم الامتحان بنفسي وبدون مساعدة، وإن الاسم المكتوب هو اسمي الحقيقي.</span></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn pri" id="go" type="submit">ابدأ الامتحان (40 سؤال · 60 دقيقة)</button>
+  </form></div></div>`;
+  $('#startF').addEventListener('submit',async e=>{
+    e.preventDefault();const err=$('#err');err.textContent='';
+    const lvl=+(V.querySelector('input[name=lvl]:checked')||{}).value;
+    const na=$('#na').value.trim(),ne=$('#ne').value.trim(),em=$('#em').value.trim(),gd=$('#gd').value;
+    if(!lvl)return err.textContent='اختر المستوى أولاً.';
+    if(na.length<3||!/[؀-ۿ]/.test(na))return err.textContent='اكتب اسمك الكامل بالعربي.';
+    if(ne.length<3||!/^[A-Za-z][A-Za-z .'-]+$/.test(ne))return err.textContent='اكتب اسمك الكامل بالإنجليزي (حروف إنجليزية فقط).';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err.textContent='البريد الإلكتروني غير صحيح.';
+    if(!$('#ag').checked)return err.textContent='لازم توافق على التعهّد.';
+    if(!TFA.ready)return err.textContent='الامتحانات قيد التجهيز، جرّب لاحقاً.';
+    store.set('tfa-who',{na,ne,em,gd});
+    const b=$('#go');b.disabled=true;b.textContent='جارٍ تجهيز الأسئلة…';
+    try{const r=await TFA.start(c.id,lvl,na,ne,em,gd);
+      store.set('tfa-exam',{...r,course:c.id,course_ar:c.name_ar,level:lvl,answers:{},idx:0});location.hash='#exam'}
+    catch(x){b.disabled=false;b.textContent='ابدأ الامتحان (40 سؤال · 60 دقيقة)';err.innerHTML=errMsg(x.message)}
+  });
+}
+function errMsg(m){
+  if(m.startsWith('already_passed:')){const id=m.split(':')[1];return `اجتزت هذا المستوى سابقاً بنفس البريد. <a href="#cert-${esc(id)}">اعرض شهادتك</a>`}
+  if(m.startsWith('cooldown:')){const d=new Date(m.slice(9));return `بتقدر تعيد هذا المستوى بعد ${isNaN(d)?'24 ساعة':d.toLocaleString('ar-JO-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}.`}
+  return ({in_progress:'عندك امتحان جاري بنفس المستوى. كمّله من نفس الجهاز، أو استنى لحد ما يخلص وقته.',not_ready:'هذا المستوى قيد التجهيز.',bad_name:'تأكد من الاسمين.',bad_email:'البريد الإلكتروني غير صحيح.',bad_course:'المجال غير موجود.',not_configured:'الامتحانات قيد التجهيز.'})[m]||'صار خطأ بالاتصال، جرّب مرة ثانية.';
+}
+
+/* ---------- exam ---------- */
+let tick=null;
+function exam(){
+  const X=store.get('tfa-exam');if(!X){location.hash='';return}
+  const N=X.questions.length,end=new Date(X.expires_at).getTime();
+  V.innerHTML=`<div class="exam-top"><div class="wrap"><b>${esc(X.course_ar)} · مستوى ${LEVELS[X.level].ar}</b><span class="timer" id="tm">--:--</span><div class="prog"><i id="pg"></i></div></div></div>
+  <div class="wrap"><div class="panel qcard" id="qc"></div><div class="map" id="map"></div>
+  <div style="margin-top:20px"><button class="btn pri" id="fin">تسليم الامتحان</button></div></div>`;
+  const draw=()=>{const q=X.questions[X.idx],a=X.answers[q.id];
+    $('#qc').innerHTML=`<div class="qn">السؤال ${X.idx+1} من ${N}</div><div class="qt">${esc(q.q)}</div>
+    ${q.o.map(o=>`<label class="opt"><input type="radio" name="o" value="${o.k}" ${a===o.k?'checked':''}><span>${esc(o.t)}</span></label>`).join('')}
+    <div class="qnav"><button class="btn" id="pv" ${X.idx?'':'disabled'}>→ السابق</button><button class="btn" id="nx">${X.idx<N-1?'التالي ←':'مراجعة'}</button></div>`;
+    $('#qc').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{X.answers[q.id]=+i.value;save();marks()}));
+    $('#pv').onclick=()=>{X.idx--;save();draw();marks()};
+    $('#nx').onclick=()=>{if(X.idx<N-1){X.idx++;save();draw();marks();scrollTo({top:0,behavior:'smooth'})}else $('#fin').scrollIntoView({behavior:'smooth'})};
+  };
+  const marks=()=>{const done=Object.keys(X.answers).length;$('#pg').style.width=done/N*100+'%';
+    $('#map').innerHTML=X.questions.map((q,i)=>`<button class="${X.answers[q.id]!==undefined?'done':''} ${i===X.idx?'cur':''}" data-i="${i}" aria-label="السؤال ${i+1}">${i+1}</button>`).join('')};
+  $('#map').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;X.idx=+b.dataset.i;save();draw();marks()});
+  const save=()=>store.set('tfa-exam',X);
+  $('#fin').onclick=()=>{const left=N-Object.keys(X.answers).length;
+    dialog(`<h3 style="margin-top:0">تسليم الامتحان؟</h3><p>${left?`في ${left} سؤال بدون إجابة، وبينحسبوا غلط.`:'جاوبت على كل الأسئلة.'} بعد التسليم ما بتقدر تعدّل.</p><div class="acts"><button class="btn pri" id="ok">سلّم الآن</button><button class="btn" data-close>رجوع</button></div>`);
+    $('#ok').onclick=()=>{closeDlg();submit(X)}};
+  clearInterval(tick);
+  const t=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('#tm')&&($('#tm').textContent=pad(Math.floor(s/60))+':'+pad(s%60),$('#tm').classList.toggle('low',s<300));if(!s){clearInterval(tick);submit(X)}};
+  t();tick=setInterval(t,1000);draw();marks();
+}
+const pad=n=>String(n).padStart(2,'0');
+let sending=false;
+async function submit(X){
+  if(sending)return;sending=true;clearInterval(tick);
+  V.innerHTML='<div class="wrap"><div class="panel" style="margin-top:30px;text-align:center"><h2>جارٍ تصحيح الامتحان…</h2></div></div>';
+  try{const r=await TFA.submit(X.attempt,X.answers);store.del('tfa-exam');store.set('tfa-last',{...r,course_ar:X.course_ar,level:X.level,course:X.course});location.hash='#result'}
+  catch(e){V.innerHTML=`<div class="wrap"><div class="panel" style="margin-top:30px"><h2>ما قدرنا نسلّم الامتحان</h2><p>${esc(errMsg(e.message))}</p><button class="btn pri" id="re">جرّب مرة ثانية</button></div></div>`;$('#re').onclick=()=>submit(X)}
+  finally{sending=false}
+}
+
+/* ---------- result ---------- */
+async function result(){
+  const R=store.get('tfa-last');if(!R){location.hash='';return}
+  const pct=R.score||0,ok=R.passed,C=2*Math.PI*88;
+  V.innerHTML=`<div class="wrap"><div class="panel" style="margin-top:26px"><div class="res">
+    <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="100" cy="100" r="88" fill="none" stroke="${ok?'var(--ok)':'var(--bad)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/></svg><b>${pct}%</b></div>
+    <div><h2>${ok?'مبروك! نجحت 🎉':(R.expired?'خلص وقت الامتحان':'ما وصلت لعلامة النجاح هالمرة')}</h2>
+    <p>${esc(R.course_ar)} · مستوى ${LEVELS[R.level].ar}${R.total?` · ${R.correct} إجابة صحيحة من ${R.total}`:''}</p>
+    ${ok?`<p>تقديرك «${LEVELS[R.level].grade}». شهادتك جاهزة تحت.</p>`:'<p>علامة النجاح 70%. بتقدر تعيد نفس المستوى بعد 24 ساعة، أو تجرّب مستوى أسهل.</p><div class="acts"><a class="btn pri" href="#c-'+esc(R.course)+'">اختر مستوى آخر</a><a class="btn" href="#courses">كل المجالات</a></div>'}
+    </div></div></div>${ok?'<div id="certArea"></div>':''}</div>`;
+  if(ok)showCert(R.certificate,$('#certArea'));
+}
+
+/* ---------- certificate (also for #cert-ID) ---------- */
+async function showCert(id,host){
+  host.innerHTML='<p class="sub" style="margin-top:20px">جارٍ تحميل الشهادة…</p>';
+  let c;try{c=await TFA.verify(id)}catch(e){host.innerHTML='<p class="err">ما قدرنا نحمّل الشهادة. جرّب مرة ثانية.</p>';return}
+  if(!c){host.innerHTML='<p class="err">الشهادة غير موجودة.</p>';return}
+  const url=TFCert.verifyUrl(c.id),txt=encodeURIComponent(`حصلت على شهادة ${c.course_ar} من أكاديمية تكنو فاكت 🎓`);
+  host.innerHTML=`<div class="certbox"><div class="stage" id="cs"></div></div>
+  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button><a class="btn" href="verify.html?id=${encodeURIComponent(c.id)}">صفحة التحقق</a></div>
+  <div class="share"><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">شارك على لينكدإن</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">فيسبوك</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}%20${encodeURIComponent(url)}">واتساب</a></div>
+  <p class="sub" style="margin-top:10px">رقم شهادتك: <b dir="ltr">${esc(c.id)}</b> — احتفظ فيه. وبتقدر ترجع لشهادتك أي وقت من صفحة التحقق.</p>`;
+  mountCert($('#cs'),c);
+  const name=('Techno Fact Certificate - '+c.name_en).replace(/[^\w .-]/g,'');
+  const dl=async k=>{const b=k==='pdf'?$('#dPdf'):$('#dPng');b.disabled=true;try{const s=$('#shot');s.innerHTML=TFCert.certHtml(c);await TFAExport(s.firstElementChild,k,name);s.innerHTML=''}catch(e){alert('تعذّر التنزيل، جرّب مرة ثانية.')}b.disabled=false};
+  $('#dPdf').onclick=()=>dl('pdf');$('#dPng').onclick=()=>dl('png');
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1);clearInterval(tick);
+  if(h==='exam')return exam();
+  if(h==='result')return result();
+  if(h.startsWith('c-'))return course(decodeURIComponent(h.slice(2)));
+  if(h.startsWith('cert-')){V.innerHTML='<div class="wrap"><a class="back" href="./">→ الأكاديمية</a><div id="ca"></div></div>';return showCert(decodeURIComponent(h.slice(5)),$('#ca'))}
+  home();if(h==='courses')setTimeout(()=>$('#courses')&&$('#courses').scrollIntoView(),50);
+}
+addEventListener('hashchange',route);
+(async()=>{
+  const X=store.get('tfa-exam');
+  if(X&&new Date(X.expires_at)>Date.now()&&!location.hash)location.hash='#exam';
+  route();
+  if(TFA.ready){try{COURSES=await TFA.courses()||[]}catch(e){COURSES=[]}const h=location.hash.slice(1);if(!h||h==='courses'||h.startsWith('c-'))route()}
+})();
+}
+</script>
+</body>
+</html>
