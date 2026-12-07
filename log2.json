@@ -1,4 +1,36 @@
 [
- {"id":"101","date":"2026-12-06","slot":"12:19","format":"hook+ba+list+cta","topic":"قبل وبعد: موقع مطعم قديم مقابل جديد","file":"scheduler-data:media/reels/tf-101.mp4"},
- {"id":"102","date":"2026-12-06","slot":"20:30","format":"hook+code+phone+stat+cta","topic":"بناء موقع عيادة من الصفر","file":"scheduler-data:media/reels/tf-102.mp4"}
+ {
+  "id": "101",
+  "date": "2026-12-06",
+  "slot": "12:19",
+  "format": "hook+ba+list+cta",
+  "topic": "قبل وبعد: موقع مطعم قديم مقابل جديد",
+  "file": "scheduler-data:media/reels/tf-101.mp4"
+ },
+ {
+  "id": "102",
+  "date": "2026-12-06",
+  "slot": "20:30",
+  "format": "hook+code+phone+stat+cta",
+  "topic": "بناء موقع عيادة من الصفر",
+  "file": "scheduler-data:media/reels/tf-102.mp4"
+ },
+ {
+  "id": "103",
+  "date": "2026-12-07",
+  "slot": "12:00",
+  "format": "hook+phone x4+cta",
+  "topic": "من الامتحان للشهادة: مجالات، امتحان، شهادة، تحقق QR",
+  "file": "scheduler-data:media/reels/tf-103.mp4",
+  "academy": true
+ },
+ {
+  "id": "104",
+  "date": "2026-12-07",
+  "slot": "20:00",
+  "format": "hook+list+stat+phone x2+cta",
+  "topic": "أي مستوى إلك؟ المستويات الأربعة والساعات المعادلة",
+  "file": "scheduler-data:media/reels/tf-104.mp4",
+  "academy": true
+ }
 ]
