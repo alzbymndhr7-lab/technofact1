@@ -1,5 +1,28 @@
 [
   {
+    "slug": "lg-energy-solution-cyberattack",
+    "date": "2026-12-07",
+    "tags": [
+      "cybersecurity",
+      "ransomware",
+      "lg",
+      "news"
+    ],
+    "cover": "images/2026/cover-lg-energy-solution-cyberattack.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هجوم إلكتروني يوقف مصانع LG للبطاريات حول العالم",
+      "excerpt": "هجوم يُشتبه أنه ببرامج الفدية أوقف 15 مصنعًا لشركة LG Energy Solution. ماذا حدث، ولماذا يهمك، وكيف تحمي عملك من هجوم مشابه؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-07"
+  },
+  {
     "slug": "protect-steam-account",
     "date": "2026-12-06",
     "tags": [
