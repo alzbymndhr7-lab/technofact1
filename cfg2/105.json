@@ -1,0 +1,15 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 108,
+ "seed": 105,
+ "scenes": [
+  {"type": "hook", "kick": "أكاديمية تكنو فاكت", "lines": ["اختبر حالك", "<span class='hl2'>بـ3 أسئلة</span>"], "say": "جاوب على تلات أسئلة!"},
+  {"type": "list", "title": "Excel: أي دالة بتجمع<br>عمود <span class='hl'>أرقام</span>؟", "items": ["COUNT", "SUM", "AVERAGE"], "say": "بالإكسل، أي دالة بتجمع عمود أرقام؟ COUNT ولا SUM ولا AVERAGE؟"},
+  {"type": "list", "title": "HTML: أي وسم<br>بيعمل <span class='hl'>رابط</span>؟", "items": ["الوسم p", "الوسم a", "الوسم img"], "say": "بالـ HTML، أي وسم بيعمل رابط؟ الوسم p، الوسم a، ولا الوسم img؟"},
+  {"type": "list", "title": "Python: شو بتطبع<br><span class='hl'>print(2 ** 3)</span>؟", "items": ["ستة (6)", "تمانية (8)", "تسعة (9)"], "say": "ببايثون، شو بتطبع print اتنين أُس تلاتة؟ ستة، تمانية، ولا تسعة؟"},
+  {"type": "list", "title": "<span class='hl'>الأجوبة</span>", "items": ["الأول SUM", "التاني الوسم a", "التالت 8"], "say": "الأجوبة: الأول SUM، التاني الوسم a، والتالت تمانية. كم جبت؟"},
+  {"type": "phone", "img": "academy-exam.jpg", "label": "الامتحان <span class='hl'>الحقيقي</span>", "badges": ["40 سؤال", "60 دقيقة", "النجاح 70%"], "scroll": 0, "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."},
+  {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+ ]
+}

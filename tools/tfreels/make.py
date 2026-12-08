@@ -110,6 +110,7 @@ async def build(spec, out, preview=False):
         s = int(at * SR); e = min(len(mix), s + len(a)); mix[s:e] += a[:e - s] * g
         if g == 1.0 and len(a) > SR * 0.5: voice_mask[s:e] = 1
     duck = np.convolve(voice_mask, np.ones(int(SR * 0.25)) / int(SR * 0.25), "same")
+    bed = np.pad(bed, (0, max(0, len(mix) - len(bed))))
     mix += bed[:len(mix)] * (0.20 - 0.12 * duck)
     mix /= max(1e-6, np.abs(mix).max() / 0.92)
     with wave.open(f"{tmp}/mix.wav", "w") as w:

@@ -32,5 +32,23 @@
   "topic": "أي مستوى إلك؟ المستويات الأربعة والساعات المعادلة",
   "file": "scheduler-data:media/reels/tf-104.mp4",
   "academy": true
+ },
+ {
+  "id": "105",
+  "date": "2026-12-08",
+  "slot": "12:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: Excel SUM، HTML وسم a، Python 2**3",
+  "file": "scheduler-data:media/reels/tf-105.mp4",
+  "academy": true
+ },
+ {
+  "id": "106",
+  "date": "2026-12-08",
+  "slot": "20:00",
+  "format": "hook+list+phone x2+stat+cta",
+  "topic": "اطلب موقعك: كيف بنشتغل بـ3 خطوات + الباقات 90/180/350",
+  "file": "scheduler-data:media/reels/tf-106.mp4",
+  "academy": false
  }
 ]
