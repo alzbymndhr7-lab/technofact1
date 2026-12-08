@@ -309,10 +309,20 @@ function exam(){
 }
 const pad=n=>String(n).padStart(2,'0');
 let sending=false;
+function passMail(r,X){try{
+  const E=window.TFA_EMAIL,w=store.get('tfa-who')||{};
+  if(!E||!E.publicKey||!r||!r.passed||!r.certificate||!w.em)return;
+  const L=TFCert.LEVELS[X.level]||{},base=TFCert.verifyUrl('').replace(/verify\.html\?id=$/,'');
+  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    service_id:E.serviceId,template_id:E.templateId,user_id:E.publicKey,template_params:{
+      to_email:w.em,to_name:w.na||w.ne||'',course:X.course_ar||X.course,level:L.ar||X.level,grade:L.grade||'',hours:L.hours||'',
+      score:r.score,cert_id:r.certificate,verify_url:TFCert.verifyUrl(r.certificate),
+      profile_url:r.profile?base+'u.html?id='+encodeURIComponent(r.profile):TFCert.verifyUrl(r.certificate)}})}).catch(()=>{});
+}catch(e){}}
 async function submit(X){
   if(sending)return;sending=true;clearInterval(tick);
   V.innerHTML='<div class="wrap"><div class="panel" style="margin-top:30px;text-align:center"><h2>جارٍ تصحيح الامتحان…</h2></div></div>';
-  try{const r=await TFA.submit(X.attempt,X.answers);store.del('tfa-exam');store.set('tfa-last',{...r,course_ar:X.course_ar,level:X.level,course:X.course});location.hash='#result'}
+  try{const r=await TFA.submit(X.attempt,X.answers);passMail(r,X);store.del('tfa-exam');store.set('tfa-last',{...r,course_ar:X.course_ar,level:X.level,course:X.course});location.hash='#result'}
   catch(e){V.innerHTML=`<div class="wrap"><div class="panel" style="margin-top:30px"><h2>ما قدرنا نسلّم الامتحان</h2><p>${esc(errMsg(e.message))}</p><button class="btn pri" id="re">جرّب مرة ثانية</button></div></div>`;$('#re').onclick=()=>submit(X)}
   finally{sending=false}
 }
