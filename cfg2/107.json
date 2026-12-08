@@ -1,0 +1,57 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 100,
+ "seed": 107,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي Excel",
+   "lines": [
+    "سؤال Excel",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي دالة بتجيب<br><span class='hl'>أكبر رقم</span>؟",
+   "items": [
+    "MIN",
+    "MAX",
+    "SUM"
+   ],
+   "say": "أي دالة بتجيب أكبر رقم بالعمود؟ MIN ولا MAX ولا SUM؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "MAX",
+    "بتجيب أكبر قيمة",
+    "مثال: <span dir='ltr'>MAX(A1:A10)</span>"
+   ],
+   "say": "الجواب MAX، بتجيب أكبر قيمة، مثال: يساوي MAX من A1 لـ A10."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>Excel</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان Excel بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"accent": "#f5b86b", "accent2": "#5fd3a5", "bpm": 98, "seed": 901, "scenes": [
+ {"type": "desk", "focus": "wide", "screen": "desk-academy.jpg", "phone_img": "academy-home.jpg", "title": "شهادة بتنتحقق؟<br><span class='hl2'>خليني أوريك</span>", "say": "خليني أوريك إشي حلو!"},
+ {"type": "desk", "focus": "laptop", "screen": "desk-academy.jpg", "phone_img": "academy-home.jpg", "from": 0, "to": 0.12, "title": "أكاديمية <span class='hl'>تكنو فاكت</span>", "badges": ["12 مجال", "40 سؤال", "60 دقيقة"], "say": "هاي أكاديمية تكنو فاكت. بتختار مجالك، وبتقدم امتحان أربعين سؤال بساعة."},
+ {"type": "desk", "focus": "laptop", "screen": "desk-academy.jpg", "phone_img": "academy-home.jpg", "from": 0.12, "to": 0.5, "title": "4 <span class='hl'>مستويات</span>", "badges": ["سهل", "متوسط", "صعب", "محترف"], "say": "في أربع مستويات، من سهل لمحترف، وكل مستوى إله تقدير وساعات تدريبية معادلة."},
+ {"type": "desk", "focus": "phone", "screen": "desk-academy.jpg", "phone_img": "academy-verify.jpg", "scroll": 0.35, "title": "امسح الـ QR <span class='hl'>من تلفونك</span>", "say": "وإذا نجحت، بتاخد شهادة فيها رمز QR. أي حدا بيمسحه من تلفونه، بيشوف صفحة التحقق."},
+ {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+]}

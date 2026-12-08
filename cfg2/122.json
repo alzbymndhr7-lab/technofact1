@@ -1,0 +1,41 @@
+{
+ "accent": "#c084fc",
+ "accent2": "#5fd3a5",
+ "bpm": 109,
+ "seed": 122,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "من الكود للموقع",
+   "lines": [
+    "سطور كود",
+    "<span class='hl2'>صاروا موقع</span>"
+   ],
+   "say": "شوف الكود كيف بصير موقع!"
+  },
+  {
+   "type": "code",
+   "code": "<header>\n  <h1>Sindyan Kitchen</h1>\n  <a href=\"#menu\">Menu</a>\n</header>\n<section id=\"menu\">\n  <h2>Today's Menu</h2>\n  <button>Book a table</button>\n</section>",
+   "img": "demo-restaurant.jpg",
+   "say": "بنكتب الكود بإيدنا، وبصير موقع مطعم بيشتغل عالموبايل."
+  },
+  {
+   "type": "list",
+   "title": "شو <span class='hl'>بتاخد</span>؟",
+   "items": [
+    "تصميم خاص فيك",
+    "سرعة عالموبايل",
+    "تعديلاتك قبل الإطلاق"
+   ],
+   "say": "تصميم خاص فيك، سرعة عالموبايل، وتعديلاتك قبل الإطلاق."
+  },
+  {
+   "type": "cta",
+   "title": "اطلب<br><span class='hl2'>موقعك</span>",
+   "pill": "90 / 180 / 350 دينار",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "راسلنا هلأ واطلب موقعك."
+  }
+ ]
+}

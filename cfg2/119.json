@@ -1,0 +1,57 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 100,
+ "seed": 119,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي الشبكات",
+   "lines": [
+    "سؤال الشبكات",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "شو يعني<br><span class='hl'>IP</span>؟",
+   "items": [
+    "Internet Protocol",
+    "Internal Program",
+    "Input Port"
+   ],
+   "say": "بالشبكات، شو يعني IP؟ Internet Protocol، Internal Program، ولا Input Port؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "Internet Protocol",
+    "بروتوكول الإنترنت",
+    "عنوان جهازك عالشبكة"
+   ],
+   "say": "الجواب Internet Protocol، يعني بروتوكول الإنترنت، ومنه عنوان جهازك عالشبكة."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>الشبكات</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان الشبكات بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 100,
+ "seed": 125,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي Photoshop",
+   "lines": [
+    "سؤال Photoshop",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي اختصار بيعمل<br><span class='hl'>تراجع</span>؟",
+   "items": [
+    "Ctrl+Z",
+    "Ctrl+S",
+    "Ctrl+P"
+   ],
+   "say": "بالفوتوشوب، أي اختصار بيرجع آخر خطوة؟ كنترول زد، كنترول إس، ولا كنترول بي؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "Ctrl+Z",
+    "تراجع Undo",
+    "S حفظ و P طباعة"
+   ],
+   "say": "الجواب كنترول زد، يعني تراجع. والإس للحفظ، والبي للطباعة."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>Photoshop</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان Photoshop بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

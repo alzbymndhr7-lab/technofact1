@@ -1,0 +1,57 @@
+{
+ "accent": "#22d3ee",
+ "accent2": "#a3e635",
+ "bpm": 112,
+ "seed": 129,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي AutoCAD",
+   "lines": [
+    "سؤال AutoCAD",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي أمر بيرسم<br><span class='hl'>خط مستقيم</span>؟",
+   "items": [
+    "LINE",
+    "CIRCLE",
+    "TRIM"
+   ],
+   "say": "بالأوتوكاد، أي أمر بيرسم خط مستقيم؟ LINE ولا CIRCLE ولا TRIM؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "LINE",
+    "اختصاره L",
+    "CIRCLE دائرة و TRIM قص"
+   ],
+   "say": "الجواب LINE، واختصاره L. والـ CIRCLE دائرة، والـ TRIM قص."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>AutoCAD</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان AutoCAD بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "accent": "#22d3ee",
+ "accent2": "#a3e635",
+ "bpm": 112,
+ "seed": 111,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "أكاديمية تكنو فاكت",
+   "lines": [
+    "12 مجال",
+    "<span class='hl2'>إنت بأي واحد؟</span>"
+   ],
+   "say": "إنت بأي مجال شاطر؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>برمجة</span>",
+   "items": [
+    "Python",
+    "JavaScript",
+    "HTML & CSS",
+    "SQL"
+   ],
+   "say": "برمجة: Python، JavaScript، HTML و CSS، و SQL."
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>تقنية</span> وأمن",
+   "items": [
+    "الذكاء الاصطناعي",
+    "الأمن السيبراني",
+    "الشبكات",
+    "مهارات الحاسوب"
+   ],
+   "say": "الذكاء الاصطناعي وهندسة الأوامر، الأمن السيبراني، الشبكات، ومهارات الحاسوب وويندوز."
+  },
+  {
+   "type": "list",
+   "title": "برامج <span class='hl'>مكتبية وتصميم</span>",
+   "items": [
+    "Excel",
+    "Word",
+    "Photoshop",
+    "AutoCAD"
+   ],
+   "say": "وبرامج: Excel، Word، Photoshop، و AutoCAD."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "اختار <span class='hl'>مجالك</span>",
+   "badges": [
+    "4 مستويات",
+    "شهادة لكل مستوى",
+    "ومجالات جاية"
+   ],
+   "scroll": 0.3,
+   "say": "كل مجال فيه أربع مستويات، ومجالات جديدة جاية."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

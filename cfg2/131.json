@@ -1,0 +1,57 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 100,
+ "seed": 131,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي HTML & CSS",
+   "lines": [
+    "سؤال HTML & CSS",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي خاصية CSS بتغيّر<br><span class='hl'>لون النص</span>؟",
+   "items": [
+    "color",
+    "background",
+    "font-size"
+   ],
+   "say": "بالـ CSS، أي خاصية بتغيّر لون النص؟ color ولا background ولا font-size؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "color",
+    "مثال: <span dir='ltr'>color: red</span>",
+    "background للخلفية"
+   ],
+   "say": "الجواب color، مثال color red. والـ background للخلفية."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>HTML & CSS</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان HTML & CSS بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

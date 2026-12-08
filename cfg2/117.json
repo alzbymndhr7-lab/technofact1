@@ -1,0 +1,57 @@
+{
+ "accent": "#22d3ee",
+ "accent2": "#a3e635",
+ "bpm": 112,
+ "seed": 117,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي SQL",
+   "lines": [
+    "سؤال SQL",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي أمر بيجيب<br><span class='hl'>بيانات</span> من جدول؟",
+   "items": [
+    "SELECT",
+    "DELETE",
+    "DROP"
+   ],
+   "say": "بالـ SQL، أي أمر بيجيب بيانات من جدول؟ SELECT ولا DELETE ولا DROP؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "SELECT",
+    "بيقرأ البيانات",
+    "مثال: <span dir='ltr'>SELECT * FROM users</span>"
+   ],
+   "say": "الجواب SELECT، بيقرأ البيانات بدون ما يغيّرها."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>SQL</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان SQL بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

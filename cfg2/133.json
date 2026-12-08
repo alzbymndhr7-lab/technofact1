@@ -1,0 +1,57 @@
+{
+ "accent": "#ff8a65",
+ "accent2": "#f5d06b",
+ "bpm": 106,
+ "seed": 133,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي Windows",
+   "lines": [
+    "سؤال Windows",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "أي اختصار بيفتح<br><span class='hl'>مدير المهام</span>؟",
+   "items": [
+    "Ctrl+Shift+Esc",
+    "Alt+F4",
+    "Ctrl+C"
+   ],
+   "say": "بالويندوز، أي اختصار بيفتح مدير المهام مباشرة؟ كنترول شفت إسكيب، ألت إف فور، ولا كنترول سي؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "Ctrl+Shift+Esc",
+    "بيفتح Task Manager",
+    "Alt+F4 بيسكّر النافذة"
+   ],
+   "say": "الجواب كنترول شفت إسكيب، بيفتح Task Manager مباشرة. وألت إف فور بيسكّر النافذة."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>Windows</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان Windows بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

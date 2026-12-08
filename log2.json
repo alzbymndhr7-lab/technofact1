@@ -50,5 +50,257 @@
   "topic": "اطلب موقعك: كيف بنشتغل بـ3 خطوات + الباقات 90/180/350",
   "file": "scheduler-data:media/reels/tf-106.mp4",
   "academy": false
+ },
+ {
+  "id": "107",
+  "date": "2026-12-09",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Excel: MAX",
+  "file": "scheduler-data:media/reels/tf-107.mp4",
+  "academy": true
+ },
+ {
+  "id": "108",
+  "date": "2026-12-09",
+  "slot": "20:00",
+  "format": "hook+phone x2+list+cta",
+  "topic": "امسح الباركود: الشهادة بتنتحقق قدامك",
+  "file": "scheduler-data:media/reels/tf-108.mp4",
+  "academy": true
+ },
+ {
+  "id": "109",
+  "date": "2026-12-10",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Python: 3",
+  "file": "scheduler-data:media/reels/tf-109.mp4",
+  "academy": true
+ },
+ {
+  "id": "110",
+  "date": "2026-12-10",
+  "slot": "20:00",
+  "format": "hook+ba+list+cta",
+  "topic": "قبل وبعد: موقع صالون قديم مقابل جديد",
+  "file": "scheduler-data:media/reels/tf-110.mp4",
+  "academy": false
+ },
+ {
+  "id": "111",
+  "date": "2026-12-11",
+  "slot": "12:00",
+  "format": "hook+list x3+phone+cta",
+  "topic": "12 مجال بأكاديمية تكنو فاكت: إنت بأي واحد؟",
+  "file": "scheduler-data:media/reels/tf-111.mp4",
+  "academy": true
+ },
+ {
+  "id": "112",
+  "date": "2026-12-11",
+  "slot": "20:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي الأمن السيبراني: الكلمة المخلوطة",
+  "file": "scheduler-data:media/reels/tf-112.mp4",
+  "academy": true
+ },
+ {
+  "id": "113",
+  "date": "2026-12-12",
+  "slot": "12:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: JS length، SQL DELETE، CSS padding",
+  "file": "scheduler-data:media/reels/tf-113.mp4",
+  "academy": true
+ },
+ {
+  "id": "114",
+  "date": "2026-12-12",
+  "slot": "20:00",
+  "format": "hook+phone+list+cta",
+  "topic": "موقع عيادة: مواعيد وتواصل من الموبايل",
+  "file": "scheduler-data:media/reels/tf-114.mp4",
+  "academy": false
+ },
+ {
+  "id": "115",
+  "date": "2026-12-13",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Word: Ctrl+B",
+  "file": "scheduler-data:media/reels/tf-115.mp4",
+  "academy": true
+ },
+ {
+  "id": "116",
+  "date": "2026-12-13",
+  "slot": "20:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "ليش شهادة برمز تحقق أقوى من صورة شهادة",
+  "file": "scheduler-data:media/reels/tf-116.mp4",
+  "academy": true
+ },
+ {
+  "id": "117",
+  "date": "2026-12-14",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي SQL: SELECT",
+  "file": "scheduler-data:media/reels/tf-117.mp4",
+  "academy": true
+ },
+ {
+  "id": "118",
+  "date": "2026-12-14",
+  "slot": "20:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "صفحة فيسبوك لحالها بتكفي؟ ليش مشروعك بدّه موقع",
+  "file": "scheduler-data:media/reels/tf-118.mp4",
+  "academy": false
+ },
+ {
+  "id": "119",
+  "date": "2026-12-15",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي الشبكات: Internet Protocol",
+  "file": "scheduler-data:media/reels/tf-119.mp4",
+  "academy": true
+ },
+ {
+  "id": "120",
+  "date": "2026-12-15",
+  "slot": "20:00",
+  "format": "hook+list+stat+phone+cta",
+  "topic": "شو بصير إذا رسبت بالامتحان؟",
+  "file": "scheduler-data:media/reels/tf-120.mp4",
+  "academy": true
+ },
+ {
+  "id": "121",
+  "date": "2026-12-16",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي الذكاء الاصطناعي: البرومبت التالت",
+  "file": "scheduler-data:media/reels/tf-121.mp4",
+  "academy": true
+ },
+ {
+  "id": "122",
+  "date": "2026-12-16",
+  "slot": "20:00",
+  "format": "hook+code+list+cta",
+  "topic": "كود لموقع: من سطور HTML لموقع مطعم عالموبايل",
+  "file": "scheduler-data:media/reels/tf-122.mp4",
+  "academy": false
+ },
+ {
+  "id": "123",
+  "date": "2026-12-17",
+  "slot": "12:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: Word Ctrl+I، Photoshop PSD، Windows Win+D",
+  "file": "scheduler-data:media/reels/tf-123.mp4",
+  "academy": true
+ },
+ {
+  "id": "124",
+  "date": "2026-12-17",
+  "slot": "20:00",
+  "format": "hook+list+phone x2+cta",
+  "topic": "خبرتك بالبرنامج بدون شهادة؟ ثبّتها بامتحان",
+  "file": "scheduler-data:media/reels/tf-124.mp4",
+  "academy": true
+ },
+ {
+  "id": "125",
+  "date": "2026-12-18",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Photoshop: Ctrl+Z",
+  "file": "scheduler-data:media/reels/tf-125.mp4",
+  "academy": true
+ },
+ {
+  "id": "126",
+  "date": "2026-12-18",
+  "slot": "20:00",
+  "format": "hook+phone+list+cta",
+  "topic": "موقع مطعم عالموبايل: منيو وحجز وواتساب",
+  "file": "scheduler-data:media/reels/tf-126.mp4",
+  "academy": false
+ },
+ {
+  "id": "127",
+  "date": "2026-12-19",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي JavaScript: number",
+  "file": "scheduler-data:media/reels/tf-127.mp4",
+  "academy": true
+ },
+ {
+  "id": "128",
+  "date": "2026-12-19",
+  "slot": "20:00",
+  "format": "hook+phone+list+cta",
+  "topic": "شارك شهادتك: PDF وصورة ولينكدإن",
+  "file": "scheduler-data:media/reels/tf-128.mp4",
+  "academy": true
+ },
+ {
+  "id": "129",
+  "date": "2026-12-20",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي AutoCAD: LINE",
+  "file": "scheduler-data:media/reels/tf-129.mp4",
+  "academy": true
+ },
+ {
+  "id": "130",
+  "date": "2026-12-20",
+  "slot": "20:00",
+  "format": "hook+list+stat+cta",
+  "topic": "3 أسئلة قبل ما تطلب موقع",
+  "file": "scheduler-data:media/reels/tf-130.mp4",
+  "academy": false
+ },
+ {
+  "id": "131",
+  "date": "2026-12-21",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي HTML & CSS: color",
+  "file": "scheduler-data:media/reels/tf-131.mp4",
+  "academy": true
+ },
+ {
+  "id": "132",
+  "date": "2026-12-21",
+  "slot": "20:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: IPv4، Phishing، Prompt",
+  "file": "scheduler-data:media/reels/tf-132.mp4",
+  "academy": true
+ },
+ {
+  "id": "133",
+  "date": "2026-12-22",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Windows: Ctrl+Shift+Esc",
+  "file": "scheduler-data:media/reels/tf-133.mp4",
+  "academy": true
+ },
+ {
+  "id": "134",
+  "date": "2026-12-22",
+  "slot": "20:00",
+  "format": "hook+phone+list+stat+cta",
+  "topic": "صالون: خلّي الزبونة تصمم باقتها من الموبايل",
+  "file": "scheduler-data:media/reels/tf-134.mp4",
+  "academy": false
  }
 ]

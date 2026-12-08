@@ -1,0 +1,77 @@
+{
+ "accent": "#5fd3a5",
+ "accent2": "#f5d06b",
+ "bpm": 100,
+ "seed": 113,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "أكاديمية تكنو فاكت",
+   "lines": [
+    "اختبر حالك",
+    "<span class='hl2'>بـ3 أسئلة</span>"
+   ],
+   "say": "جاوب على تلات أسئلة!"
+  },
+  {
+   "type": "list",
+   "title": "JavaScript: شو قيمة<br><span class='hl' dir='ltr'>[1,2,3].length</span>؟",
+   "items": [
+    "2",
+    "3",
+    "4"
+   ],
+   "say": "بالجافاسكربت، شو قيمة length لمصفوفة واحد اتنين تلاتة؟ اتنين، تلاتة، ولا أربعة؟"
+  },
+  {
+   "type": "list",
+   "title": "SQL: أي أمر<br>بيحذف <span class='hl'>صفوف</span>؟",
+   "items": [
+    "SELECT",
+    "DELETE",
+    "INSERT"
+   ],
+   "say": "بالـ SQL، أي أمر بيحذف صفوف؟ SELECT ولا DELETE ولا INSERT؟"
+  },
+  {
+   "type": "list",
+   "title": "CSS: أي خاصية بتعمل<br><span class='hl'>مسافة داخلية</span>؟",
+   "items": [
+    "margin",
+    "padding",
+    "border"
+   ],
+   "say": "بالـ CSS، أي خاصية بتعمل مسافة داخلية؟ margin ولا padding ولا border؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الأجوبة</span>",
+   "items": [
+    "الأول 3",
+    "التاني DELETE",
+    "التالت padding"
+   ],
+   "say": "الأجوبة: الأول تلاتة، التاني DELETE، والتالت padding. كم جبت؟"
+  },
+  {
+   "type": "phone",
+   "img": "academy-exam.jpg",
+   "label": "الامتحان <span class='hl'>الحقيقي</span>",
+   "badges": [
+    "40 سؤال",
+    "60 دقيقة",
+    "النجاح 70%"
+   ],
+   "scroll": 0,
+   "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

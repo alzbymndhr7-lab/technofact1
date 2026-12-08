@@ -1,0 +1,57 @@
+{
+ "accent": "#ff8a65",
+ "accent2": "#f5d06b",
+ "bpm": 106,
+ "seed": 127,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي JavaScript",
+   "lines": [
+    "سؤال JavaScript",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "بتعرف جواب هالسؤال؟"
+  },
+  {
+   "type": "list",
+   "title": "شو بتطبع<br><span class='hl' dir='ltr'>typeof 5</span>؟",
+   "items": [
+    "number",
+    "string",
+    "int"
+   ],
+   "say": "بالجافاسكربت، شو بتطبع typeof خمسة؟ number، string، ولا int؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "number",
+    "كل الأرقام number",
+    "ما في int بالجافاسكربت"
+   ],
+   "say": "الجواب number، لأنه كل الأرقام بالجافاسكربت نوعها number، وما في int."
+  },
+  {
+   "type": "phone",
+   "img": "academy-courses.jpg",
+   "label": "امتحان <span class='hl'>JavaScript</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "شهادة برمز QR"
+   ],
+   "scroll": 0.3,
+   "say": "وبأكاديمية تكنو فاكت في امتحان JavaScript بأربع مستويات، من سهل لمحترف."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "accent": "#c084fc",
+ "accent2": "#5fd3a5",
+ "bpm": 109,
+ "seed": 110,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "قبل وبعد",
+   "lines": [
+    "موقعك هيك؟",
+    "<span class='hl2'>خلّينا نغيّره</span>"
+   ],
+   "say": "موقعك لسا هيك؟"
+  },
+  {
+   "type": "ba",
+   "img": "demo-salon.jpg",
+   "old_title": "Beauty Salon",
+   "old_marquee": "Welcome to our website!!!",
+   "old_p1": "Best salon in town",
+   "old_p2": "Call us for prices",
+   "old_box": "Under construction",
+   "say": "من موقع قديم وصعب عالموبايل، لموقع أنيق بيعرض خدماتك صح."
+  },
+  {
+   "type": "list",
+   "title": "شو <span class='hl'>بتاخد</span>؟",
+   "items": [
+    "تصميم عالموبايل",
+    "عرض الخدمات",
+    "تواصل سريع"
+   ],
+   "say": "تصميم مرتب عالموبايل، عرض للخدمات، وتواصل سريع مع الزبونة."
+  },
+  {
+   "type": "cta",
+   "title": "اطلب<br><span class='hl2'>موقعك</span>",
+   "pill": "90 / 180 / 350 دينار",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "راسلنا هلأ واطلب موقعك."
+  }
+ ]
+}

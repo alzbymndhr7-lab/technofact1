@@ -1,0 +1,77 @@
+{
+ "accent": "#7aa2ff",
+ "accent2": "#f5d06b",
+ "bpm": 103,
+ "seed": 132,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "أكاديمية تكنو فاكت",
+   "lines": [
+    "اختبر حالك",
+    "<span class='hl2'>بـ3 أسئلة</span>"
+   ],
+   "say": "جاوب على تلات أسئلة!"
+  },
+  {
+   "type": "list",
+   "title": "الشبكات: عنوان IPv4<br>من <span class='hl'>كم جزء</span>؟",
+   "items": [
+    "4 أجزاء",
+    "6 أجزاء",
+    "8 أجزاء"
+   ],
+   "say": "بالشبكات، عنوان IPv4 من كم جزء؟ أربع أجزاء، ست أجزاء، ولا تمان أجزاء؟"
+  },
+  {
+   "type": "list",
+   "title": "الأمن: شو اسم رسالة<br><span class='hl'>سرقة كلمة السر</span>؟",
+   "items": [
+    "Phishing",
+    "Firewall",
+    "Backup"
+   ],
+   "say": "بالأمن السيبراني، شو اسم الرسالة الوهمية اللي بتسرق كلمة السر؟ Phishing ولا Firewall ولا Backup؟"
+  },
+  {
+   "type": "list",
+   "title": "AI: شو اسم أوامر<br><span class='hl'>الذكاء الاصطناعي</span>؟",
+   "items": [
+    "Prompt",
+    "Pixel",
+    "Router"
+   ],
+   "say": "بالذكاء الاصطناعي، شو اسم التعليمات اللي بتكتبها؟ Prompt ولا Pixel ولا Router؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الأجوبة</span>",
+   "items": [
+    "الأول 4 أجزاء",
+    "التاني Phishing",
+    "التالت Prompt"
+   ],
+   "say": "الأجوبة: الأول أربع أجزاء، التاني Phishing، والتالت Prompt. كم جبت؟"
+  },
+  {
+   "type": "phone",
+   "img": "academy-exam.jpg",
+   "label": "الامتحان <span class='hl'>الحقيقي</span>",
+   "badges": [
+    "40 سؤال",
+    "60 دقيقة",
+    "النجاح 70%"
+   ],
+   "scroll": 0,
+   "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}
