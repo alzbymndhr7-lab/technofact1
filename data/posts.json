@@ -1,5 +1,28 @@
 [
   {
+    "slug": "review-app-permissions",
+    "date": "2026-12-08",
+    "tags": [
+      "privacy",
+      "android",
+      "iphone",
+      "apps"
+    ],
+    "cover": "images/2026/cover-review-app-permissions.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "من يتجسس عليك؟ راجع أذونات التطبيقات على هاتفك",
+      "excerpt": "دليل عملي لمراجعة أذونات الموقع والكاميرا والميكروفون والصور على أندرويد وآيفون وسحب ما لا تحتاجه."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-08"
+  },
+  {
     "slug": "bitcoin-quantum-scare-binance",
     "date": "2026-12-08",
     "tags": [
