@@ -277,6 +277,7 @@ aside.side{background:rgba(11,8,36,.7);backdrop-filter:blur(18px);-webkit-backdr
       <a data-v="projects"><span class="ic">◈</span>المشاريع</a>
       <a data-v="media"><span class="ic">▣</span>الوسائط</a>
       <a data-v="schedule"><span class="ic">⏱</span>الجدولة</a>
+      <a data-v="academy"><span class="ic">🎓</span>الأكاديمية</a>
       <div class="sep"></div>
       <a data-v="settings"><span class="ic">⚙</span>إعدادات الموقع</a>
       <a data-v="tools"><span class="ic">⚒</span>الأدوات</a>
@@ -418,7 +419,7 @@ async function boot(){
   $('#bname').textContent=S.settings.name_ar||'Techno Fact'; $('#brepo').textContent=GH.o+'/'+GH.r;
   $('#openSite').href=GH.pagesUrl;
   if(S.settings.accent) document.documentElement.style.setProperty('--a',S.settings.accent);
-  const h=location.hash.slice(1); go(['dash','posts','new','projects','media','schedule','settings','tools'].includes(h)?h:'dash');
+  const h=location.hash.slice(1); go(['dash','posts','new','projects','media','schedule','academy','settings','tools'].includes(h)?h:'dash');
 }
 
 /* ============ router ============ */
@@ -426,14 +427,81 @@ function go(v,arg){
   if(v!=='editor') S.dirty=false;
   S.view=v; $('#side').classList.remove('open');
   $$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='editor'&&a.dataset.v==='posts')));
-  if(['dash','posts','projects','media','schedule','settings','tools'].includes(v)) history.replaceState(null,'','#'+v);
+  if(['dash','posts','projects','media','schedule','academy','settings','tools'].includes(v)) history.replaceState(null,'','#'+v);
   window.scrollTo(0,0);
   if(S.needsSetup && v!=='tools') return viewSetup();
-  ({dash:viewDash,posts:viewPosts,new:()=>openEditor(null),editor:()=>openEditor(arg),projects:viewProjects,media:viewMedia,schedule:viewSchedule,settings:viewSettings,tools:viewTools})[v]();
+  ({dash:viewDash,posts:viewPosts,new:()=>openEditor(null),editor:()=>openEditor(arg),projects:viewProjects,media:viewMedia,schedule:viewSchedule,academy:viewAcademy,settings:viewSettings,tools:viewTools})[v]();
 }
 $$('[data-v]').forEach(a=>a.onclick=()=>go(a.dataset.v));
 $('#bmore').onclick=()=>$('#side').classList.toggle('open');
 $('#side').addEventListener('click',e=>{ if(e.target.id==='side') $('#side').classList.remove('open'); });
+
+
+/* ============ academy (exams & certificates) ============ */
+const TFA={url:'https://hzctuklsxhvciaxipptd.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6Y3R1a2xzeGh2Y2lheGlwcHRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTk5OTAsImV4cCI6MjExMjE3NTk5MH0.wXU5aY1gnHQSVcwMH2J_gbA_l7B-3jeTehpp29rZTmE'};
+const TFA_LV=['','سهل','متوسط','صعب','محترف'];
+async function tfaRpc(fn,args){
+  const r=await fetch(TFA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:TFA.key,Authorization:'Bearer '+TFA.key},body:JSON.stringify(args||{})});
+  const t=await r.text(); let d=null; try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok) throw new Error((d&&d.message)||('HTTP '+r.status));
+  if(d&&d.error==='bad_key') throw new Error('bad_key');
+  return d;
+}
+function tfaKey(){ try{return sessionStorage.getItem('tfa-admin')||''}catch(e){return ''} }
+function tfaSetKey(k){ try{k?sessionStorage.setItem('tfa-admin',k):sessionStorage.removeItem('tfa-admin')}catch(e){} }
+async function viewAcademy(){
+  const key=tfaKey();
+  if(!key){
+    $('#view').innerHTML=`<div class="vh"><div><h1>الأكاديمية</h1><p>إحصائيات الامتحانات وإيميلات المتدرّبين وإدارة الشهادات.</p></div><div class="acts"><a class="btn" href="${GH.pagesUrl}academy/" target="_blank" rel="noopener">↗ صفحة الأكاديمية</a></div></div>
+    <div class="panel" style="max-width:520px"><h3>مفتاح الإدارة</h3>
+      <form id="tfaF"><div class="f"><label for="tfaK">اكتب مفتاح إدارة الأكاديمية</label><input class="inp ltr" type="password" id="tfaK" autocomplete="current-password"></div>
+      <div class="err" id="tfaE"></div><button class="btn pri block">دخول</button></form>
+      <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">المفتاح بيضل محفوظ بهذا التبويب بس لحد ما تسكّره. إذا ما عملت مفتاح لسا: افتح Supabase ← مشروع technofact-academy ← SQL Editor، واكتب<br><code dir="ltr">select public.set_admin_key('مفتاحك الطويل هون');</code><br>(12 حرف على الأقل) واكبس Run.</p></div>`;
+    $('#tfaF').onsubmit=async e=>{e.preventDefault();const k=$('#tfaK').value.trim();if(!k)return;
+      try{await tfaRpc('admin_stats',{p_key:k});tfaSetKey(k);viewAcademy()}
+      catch(x){$('#tfaE').textContent=x.message==='bad_key'?'المفتاح غير صحيح.':(x.message==='too_many_attempts'?'محاولات كثيرة خاطئة، جرّب بعد ساعة.':'تعذّر الاتصال: '+x.message)}};
+    return;
+  }
+  $('#view').innerHTML=`<div class="vh"><div><h1>الأكاديمية</h1><p>جاري التحميل…</p></div></div>`;
+  let d; try{ d=await tfaRpc('admin_stats',{p_key:key}); }
+  catch(x){ if(x.message==='bad_key'){tfaSetKey('');return viewAcademy();} $('#view').innerHTML=`<div class="empty">تعذّر التحميل: ${esc(x.message)}</div>`; return; }
+  const t=d.totals||{}, pct=(a,b)=>b?Math.round(a*100/b)+'%':'—';
+  const loc=s=>{try{return new Date(s).toLocaleString('ar-JO-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}catch(e){return s}};
+  const maxD=Math.max(1,...(d.days||[]).map(x=>x.attempts));
+  const days=[]; for(let i=29;i>=0;i--){const dt=new Date(Date.now()-i*864e5);const k=dt.toLocaleDateString('en-CA',{timeZone:'Asia/Amman'});const f=(d.days||[]).find(x=>x.day===k);days.push({k,n:f?f.attempts:0});}
+  $('#view').innerHTML=`<div class="vh"><div><h1>الأكاديمية</h1><p>${t.people||0} متدرّب · ${t.certificates||0} شهادة · اليوم ${t.today||0} محاولة</p></div>
+    <div class="acts"><button class="btn" id="tfaR">↻ تحديث</button><button class="btn" id="tfaCsv">⬇ الإيميلات CSV</button><a class="btn" href="${GH.pagesUrl}academy/" target="_blank" rel="noopener">↗ الأكاديمية</a><button class="btn sm" id="tfaOut">قفل</button></div></div>
+  <div class="cards">
+    <div class="kpi a"><i>✎</i><b>${t.attempts||0}</b><span>محاولة امتحان</span></div>
+    <div class="kpi"><i>☺</i><b>${t.people||0}</b><span>متدرّب (إيميل)</span></div>
+    <div class="kpi g"><i>✓</i><b>${pct(t.passed||0,t.submitted||0)}</b><span>نسبة النجاح</span></div>
+    <div class="kpi w"><i>🎓</i><b>${t.certificates||0}</b><span>شهادة${t.revoked?` (${t.revoked} ملغاة)`:''}</span></div>
+  </div>
+  <div class="panel"><h3>المحاولات آخر 30 يوم</h3>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:120px;direction:ltr">${days.map(x=>`<div title="${x.k}: ${x.n}" style="flex:1;min-width:0;background:${x.n?'var(--a)':'var(--line)'};border-radius:4px 4px 0 0;height:${Math.max(3,x.n/maxD*100)}%"></div>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;color:var(--mut);font-size:12px;direction:ltr;margin-top:6px"><span>${days[0].k}</span><span>${days[29].k}</span></div></div>
+  <div class="two"><div class="panel"><h3>حسب المجال</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
+    <tr style="color:var(--mut);text-align:start"><th style="text-align:start;padding:6px">المجال</th><th>محاولات</th><th>نجاح</th><th>المعدّل</th></tr>
+    ${(d.courses||[]).map(c=>`<tr style="border-top:1px solid var(--line)"><td style="padding:7px 6px">${esc(c.name)}</td><td style="text-align:center">${c.attempts}</td><td style="text-align:center">${pct(c.passed,c.attempts)}</td><td style="text-align:center">${c.avg==null?'—':c.avg+'%'}</td></tr>`).join('')}</table></div></div>
+    <div class="panel"><h3>حسب المستوى</h3>${(d.levels||[]).map(l=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>${TFA_LV[l.level]}</span><span style="color:var(--mut)">${l.attempts} محاولة · نجاح ${pct(l.passed,l.attempts)}</span></div>`).join('')||'<p style="color:var(--mut)">لا يوجد بيانات بعد.</p>'}
+      <h3 style="margin-top:18px">إلغاء شهادة برقمها</h3><div style="display:flex;gap:8px"><input class="inp ltr" id="tfaC" placeholder="TF-26-XXXXXXXX"><button class="btn bad" id="tfaRv">إلغاء</button></div><div class="err" id="tfaRe"></div></div></div>
+  <div class="panel"><h3>آخر المحاولات</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px">
+    <tr style="color:var(--mut)"><th style="text-align:start;padding:6px">الوقت</th><th style="text-align:start">الاسم</th><th style="text-align:start">الإيميل</th><th style="text-align:start">المجال</th><th>المستوى</th><th>النتيجة</th><th>الشهادة</th></tr>
+    ${(d.recent||[]).map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:7px 6px;white-space:nowrap">${esc(loc(r.at))}</td><td>${esc(r.name_ar)}<br><small style="color:var(--mut)" dir="ltr">${esc(r.name_en)}</small></td><td dir="ltr" style="text-align:start">${esc(r.email)}</td><td>${esc(r.course)}</td><td style="text-align:center">${TFA_LV[r.level]}</td>
+      <td style="text-align:center">${r.submitted?`<span class="pill ${r.passed?'pub':'dr'}">${r.score}%</span>`:'<span class="pill sch">جاري</span>'}</td>
+      <td style="text-align:center;white-space:nowrap">${r.certificate?`<a href="${GH.pagesUrl}academy/verify.html?id=${encodeURIComponent(r.certificate)}" target="_blank" rel="noopener" dir="ltr">${esc(r.certificate)}</a> <button class="btn sm ${r.revoked?'':'bad'}" data-rv="${esc(r.certificate)}" data-to="${r.revoked?'0':'1'}">${r.revoked?'استرجاع':'إلغاء'}</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" style="padding:14px;color:var(--mut)">لا يوجد محاولات بعد.</td></tr>'}</table></div></div>`;
+  $('#tfaR').onclick=viewAcademy;
+  $('#tfaOut').onclick=()=>{tfaSetKey('');viewAcademy()};
+  $('#tfaCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const rows=[['email','name_ar','name_en','attempts','certificates','last_exam'],...(d.people||[]).map(p=>[p.email,p.name_ar,p.name_en,p.attempts,p.certificates,p.last])];
+    const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='academy-emails.csv';document.body.appendChild(a);a.click();a.remove();};
+  const revoke=async(id,on)=>{ if(on&&!confirm(`إلغاء الشهادة ${id}؟ صفحة التحقق رح تقول إنها ملغاة.`))return;
+    try{await tfaRpc('admin_revoke',{p_key:key,p_cert:id,p_revoked:on});toast(on?'تم إلغاء الشهادة':'تم استرجاع الشهادة');viewAcademy()}
+    catch(x){toast(x.message==='not_found'?'رقم الشهادة غير موجود':'تعذّر: '+x.message)} };
+  $$('[data-rv]').forEach(b=>b.onclick=()=>revoke(b.dataset.rv,b.dataset.to==='1'));
+  $('#tfaRv').onclick=()=>{const v=$('#tfaC').value.trim();if(!v){$('#tfaRe').textContent='اكتب رقم الشهادة';return}revoke(v,true)};
+}
 
 /* ============ setup ============ */
 function viewSetup(){

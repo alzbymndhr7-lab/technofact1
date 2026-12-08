@@ -90,7 +90,7 @@ async function check(id){
   <tr><td>نوع الشهادة</td><td>اجتياز امتحان مستوى عبر موقع تكنو فاكت</td></tr>
   </tbody></table>
   <div class="certbox"><div class="stage" id="cs"></div></div>
-  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button></div>`;
+  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button>${c.profile?`<a class="btn" href="u.html?id=${encodeURIComponent(c.profile)}">كل شهادات ${c.gender==='f'?'المتدرّبة':'المتدرّب'}</a>`:''}</div>`;
   const st=$('#cs');st.innerHTML=TFCert.certHtml(c);const el=st.firstElementChild;const fit=()=>{const s=st.clientWidth/1123;el.style.transform=`scale(${s})`;st.style.height=794*s+'px'};fit();new ResizeObserver(fit).observe(st);
   const name=('Techno Fact Certificate - '+c.name_en).replace(/[^\w .-]/g,'');
   const dl=async k=>{try{const s=$('#shot');s.innerHTML=TFCert.certHtml(c);await TFAExport(s.firstElementChild,k,name);s.innerHTML=''}catch(e){}};

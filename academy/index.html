@@ -163,10 +163,22 @@ button,input,select{font:inherit;color:inherit}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .share a{font-size:14px;min-height:40px}
 #shot{position:fixed;left:-14000px;top:0;width:1123px;height:794px}
+#cardShot{position:fixed;left:-14000px;top:0}
+.try{display:flex;flex-wrap:wrap;gap:8px}
+.try a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14.5px}
+.try a:hover{border-color:var(--a)}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no,.opt.no:has(input:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt.lock{cursor:default}
+.expl{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.review{margin-top:18px}
+.review li{margin:6px 0;color:var(--mut);unicode-bidi:plaintext}
+.practice-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px dashed var(--a)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
 </style>
 <div id="shot" aria-hidden="true"></div>
+<div id="cardShot" aria-hidden="true"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="panel" id="dlgBody"></div></div>
 <footer><div class="wrap"><span>© أكاديمية تكنو فاكت — عمّان / الأردن</span><span dir="ltr">Ahmedzouib065@gmail.com · +962 79 158 7603</span></div></footer>
 
@@ -200,10 +212,12 @@ function home(){
   <section class="hero">
     <div><h1>اختبر خبرتك، وخذ <span>شهادة بتعبّر عنك</span></h1>
       <p>عندك خبرة ببرنامج أو مجال تقني؟ اختار المستوى اللي بيناسبك من سهل لمحترف، وقدّم امتحان من 40 سؤال. إذا نجحت، بتطلعلك شهادة من أكاديمية تكنو فاكت باسمك بالعربي والإنجليزي، ومعها رمز QR يثبت صحتها.</p>
-      <div class="cta"><a class="btn pri" href="#courses">اختر امتحانك</a><a class="btn" href="verify.html">تحقق من شهادة</a></div>
+      <div class="cta"><a class="btn pri" href="#courses">اختر امتحانك</a><a class="btn" href="#try">جرّب مجاناً بدون تسجيل</a><a class="btn" href="verify.html">تحقق من شهادة</a></div>
       ${TFA.ready?'':'<p class="notice">الامتحانات قيد التجهيز وستُفتح قريباً.</p>'}</div>
     <div class="show"><div class="stage" id="heroCert"></div><span class="tag">نموذج شهادة</span></div>
   </section>
+  ${PRACTICE?`<section class="sec" id="try"><h2>جرّب قبل ما تقدّم</h2><p class="sub">امتحان تجريبي من 10 أسئلة، بدون تسجيل، وبتشوف الجواب الصح والشرح بعد كل سؤال.</p>
+    <div class="try">${Object.keys(PRACTICE).map(k=>{const c=COURSES.find(x=>x.id===k);return c?`<a href="#p-${esc(k)}">${esc(c.name_ar)}</a>`:''}).join('')}</div></section>`:''}
   <section class="sec"><h2>كيف بتشتغل؟</h2><p class="sub">ثلاث خطوات، والشهادة بتطلع فوراً بعد النجاح.</p>
     <div class="steps"><div class="step"><i>1</i><b>اختر المجال والمستوى</b><span>سهل أو متوسط أو صعب أو محترف، حسب خبرتك.</span></div>
     <div class="step"><i>2</i><b>قدّم الامتحان</b><span>40 سؤال اختيار من متعدد خلال 60 دقيقة. علامة النجاح 70%.</span></div>
@@ -230,6 +244,7 @@ function course(id){
   const saved=store.get('tfa-who')||{};
   V.innerHTML=`<div class="wrap"><a class="back" href="#courses">→ كل المجالات</a>
   <div class="panel" style="margin-top:6px"><h2 style="margin:0">${esc(c.name_ar)}</h2><p class="sub" style="direction:ltr;text-align:right;margin:0">${esc(c.name_en)}</p>
+  ${PRACTICE&&PRACTICE[c.id]?`<div class="practice-cta"><span>مش متأكد من مستواك؟</span><a class="btn" href="#p-${esc(c.id)}">جرّب امتحان تجريبي مجاني (10 أسئلة)</a></div>`:''}
   <form id="startF" novalidate>
     <h3 style="margin:22px 0 0;font-size:18px">اختر المستوى</h3>
     <div class="pick">${[1,2,3,4].map(l=>`<label style="--c:${LC[l]}"><input type="radio" name="lvl" value="${l}" ${c.levels.includes(l)?'':'disabled'}><b>${LEVELS[l].ar}</b><small>تقدير ${LEVELS[l].grade}</small><small>يعادل ${LEVELS[l].hours} ${LEVELS[l].hours<=10?'ساعات':'ساعة'}</small>${c.levels.includes(l)?'':'<small>قريباً</small>'}</label>`).join('')}</div>
@@ -311,8 +326,11 @@ async function result(){
     <div><h2>${ok?'مبروك! نجحت 🎉':(R.expired?'خلص وقت الامتحان':'ما وصلت لعلامة النجاح هالمرة')}</h2>
     <p>${esc(R.course_ar)} · مستوى ${LEVELS[R.level].ar}${R.total?` · ${R.correct} إجابة صحيحة من ${R.total}`:''}</p>
     ${ok?`<p>تقديرك «${LEVELS[R.level].grade}». شهادتك جاهزة تحت.</p>`:'<p>علامة النجاح 70%. بتقدر تعيد نفس المستوى بعد 24 ساعة، أو تجرّب مستوى أسهل.</p><div class="acts"><a class="btn pri" href="#c-'+esc(R.course)+'">اختر مستوى آخر</a><a class="btn" href="#courses">كل المجالات</a></div>'}
-    </div></div></div>${ok?'<div id="certArea"></div>':''}</div>`;
-  if(ok)showCert(R.certificate,$('#certArea'));
+    ${ok?'<div class="acts"><button class="btn pri" id="story">بطاقة نتيجتك للستوري</button></div>':''}
+    </div></div>
+    ${R.review&&R.review.length?`<div class="review"><h3 style="margin:0 0 6px;font-size:18px">راجع هالأسئلة (${R.review.length})</h3><p class="sub" style="margin:0">هدول الأسئلة اللي ما جاوبتها صح. راجع مواضيعها قبل ما تعيد أو تجرّب مستوى أعلى.</p><ol>${R.review.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`:''}
+    </div>${ok?'<div id="certArea"></div>':''}</div>`;
+  if(ok){showCert(R.certificate,$('#certArea'));$('#story').onclick=()=>storyCard(R)}
 }
 
 /* ---------- certificate (also for #cert-ID) ---------- */
@@ -322,13 +340,83 @@ async function showCert(id,host){
   if(!c){host.innerHTML='<p class="err">الشهادة غير موجودة.</p>';return}
   const url=TFCert.verifyUrl(c.id),txt=encodeURIComponent(`حصلت على شهادة ${c.course_ar} من أكاديمية تكنو فاكت 🎓`);
   host.innerHTML=`<div class="certbox"><div class="stage" id="cs"></div></div>
-  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button><a class="btn" href="verify.html?id=${encodeURIComponent(c.id)}">صفحة التحقق</a></div>
-  <div class="share"><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">شارك على لينكدإن</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">فيسبوك</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}%20${encodeURIComponent(url)}">واتساب</a></div>
+  <div class="acts"><button class="btn pri" id="dPdf">تنزيل PDF</button><button class="btn" id="dPng">تنزيل صورة</button><a class="btn" href="verify.html?id=${encodeURIComponent(c.id)}">صفحة التحقق</a>${c.profile?`<a class="btn" href="u.html?id=${encodeURIComponent(c.profile)}">ملفي وكل شهاداتي</a>`:''}</div>
+  <div class="share"><a class="btn pri" target="_blank" rel="noopener" href="${linkedinAdd(c)}">أضفها لملفك على LinkedIn</a><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">شارك على لينكدإن</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">فيسبوك</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}%20${encodeURIComponent(url)}">واتساب</a></div>
   <p class="sub" style="margin-top:10px">رقم شهادتك: <b dir="ltr">${esc(c.id)}</b> — احتفظ فيه. وبتقدر ترجع لشهادتك أي وقت من صفحة التحقق.</p>`;
   mountCert($('#cs'),c);
   const name=('Techno Fact Certificate - '+c.name_en).replace(/[^\w .-]/g,'');
   const dl=async k=>{const b=k==='pdf'?$('#dPdf'):$('#dPng');b.disabled=true;try{const s=$('#shot');s.innerHTML=TFCert.certHtml(c);await TFAExport(s.firstElementChild,k,name);s.innerHTML=''}catch(e){alert('تعذّر التنزيل، جرّب مرة ثانية.')}b.disabled=false};
   $('#dPdf').onclick=()=>dl('pdf');$('#dPng').onclick=()=>dl('png');
+}
+
+function linkedinAdd(c){const d=new Date(c.issued_at),L=LEVELS[c.level];
+  const p=new URLSearchParams({startTask:'CERTIFICATION_NAME',name:`${c.course_en} — ${L.en} Level`,organizationName:'Techno Fact Academy',issueYear:String(d.getFullYear()),issueMonth:String(d.getMonth()+1),certUrl:TFCert.verifyUrl(c.id),certId:c.id});
+  return 'https://www.linkedin.com/profile/add?'+p.toString()}
+
+/* ---------- story card (1080x1920) ---------- */
+async function storyCard(R){
+  const b=$('#story');b.disabled=true;b.textContent='جارٍ التجهيز…';
+  try{
+    const c=await TFA.verify(R.certificate);const L=LEVELS[c.level],C=2*Math.PI*150,qr=(()=>{try{const q=qrcode(0,'M');q.addData(TFCert.verifyUrl(c.id));q.make();return q.createDataURL(8,0)}catch(e){return ''}})();
+    const host=document.getElementById('cardShot');
+    host.innerHTML=`<div style="width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'IBM Plex Sans Arabic',Tajawal,sans-serif;color:#fff;direction:rtl;background:radial-gradient(1200px 900px at 80% 0%,#3b2a8f 0%,transparent 60%),radial-gradient(1000px 900px at 0% 100%,#0e5f73 0%,transparent 60%),#0a0f22">
+      <div style="position:absolute;top:120px;left:0;right:0;text-align:center">
+        <svg width="140" height="140" viewBox="0 0 120 120"><defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="10" y1="5" x2="110" y2="115"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs><polygon points="60,5 107.6,32.5 107.6,87.5 60,115 12.4,87.5 12.4,32.5" fill="none" stroke="url(#sg)" stroke-width="5"/><path d="M33 33h54v10H65v44H55V43H33z M65 55h19v9H65z" fill="url(#sg)"/></svg>
+        <div style="font-size:44px;font-weight:700;margin-top:18px">أكاديمية تكنو فاكت</div>
+        <div style="font-size:30px;opacity:.75;letter-spacing:4px;direction:ltr">TECHNO FACT ACADEMY</div></div>
+      <div style="position:absolute;top:520px;left:0;right:0;text-align:center">
+        <div style="font-size:52px;opacity:.85">نجحت بامتحان مستوى</div>
+        <div style="font-size:96px;font-weight:700;line-height:1.15;margin:14px 60px 0">${esc(c.course_ar)}</div>
+        <div style="font-size:40px;opacity:.75;direction:ltr;margin-top:8px">${esc(c.course_en)}</div></div>
+      <div style="position:absolute;top:900px;left:50%;transform:translateX(-50%);width:360px;height:360px">
+        <svg width="360" height="360" viewBox="0 0 360 360" style="transform:rotate(-90deg)"><circle cx="180" cy="180" r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="26"/><circle cx="180" cy="180" r="150" fill="none" stroke="#22e4a0" stroke-width="26" stroke-linecap="round" stroke-dasharray="${C*c.score/100} ${C}"/></svg>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:700;direction:ltr">${c.score}%</div></div>
+      <div style="position:absolute;top:1310px;left:0;right:0;text-align:center">
+        <div style="display:inline-block;font-size:46px;padding:14px 44px;border-radius:999px;background:linear-gradient(90deg,#22e4ff,#8b5cff);font-weight:700">مستوى ${L.ar} · تقدير ${L.grade}</div>
+        <div style="font-size:54px;font-weight:700;margin-top:44px">${esc(c.name_ar)}</div></div>
+      <div style="position:absolute;bottom:110px;left:90px;right:90px;display:flex;align-items:center;justify-content:space-between;gap:30px">
+        <div style="font-size:34px;line-height:1.5"><b>اختبر خبرتك وخذ شهادتك</b><br><span style="opacity:.8;direction:ltr;unicode-bidi:plaintext">alzbymndhr7-lab.github.io/technofact1/academy</span></div>
+        ${qr?`<img src="${qr}" style="width:200px;height:200px;background:#fff;padding:12px;border-radius:18px">`:''}</div>
+    </div>`;
+    await document.fonts.ready;
+    const canvas=await html2canvas(host.firstElementChild,{scale:1,backgroundColor:'#0a0f22',logging:false});
+    host.innerHTML='';
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    const file=new File([blob],'techno-fact-result.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:`نجحت بامتحان ${c.course_ar} على أكاديمية تكنو فاكت 🎓`});b.disabled=false;b.textContent='بطاقة نتيجتك للستوري';return}catch(e){}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='techno-fact-result.png';document.body.appendChild(a);a.click();a.remove();
+  }catch(e){alert('تعذّر تجهيز البطاقة، جرّب مرة ثانية.')}
+  b.disabled=false;b.textContent='بطاقة نتيجتك للستوري';
+}
+
+/* ---------- practice (public questions, separate from the exam bank) ---------- */
+let PRACTICE=null;
+async function loadPractice(){if(PRACTICE)return PRACTICE;try{PRACTICE=await (await fetch('practice.json')).json()}catch(e){PRACTICE=null}return PRACTICE}
+async function practice(id){
+  await loadPractice();const qs=PRACTICE&&PRACTICE[id],c=COURSES.find(x=>x.id===id);
+  if(!qs){location.hash='#courses';return}
+  const name=c?c.name_ar:id;let i=0,right=0;
+  const order=qs.map(q=>{const idx=q.o.map((_,k)=>k).sort(()=>Math.random()-.5);return{q:q.q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a),x:q.x}}).sort(()=>Math.random()-.5);
+  const draw=()=>{
+    if(i>=order.length){
+      const lv=right>=9?'صعب أو محترف':right>=7?'متوسط':right>=5?'سهل':'';
+      V.innerHTML=`<div class="wrap"><a class="back" href="#courses">→ كل المجالات</a><div class="panel" style="margin-top:6px;text-align:center">
+        <h2 style="margin:0 0 6px">نتيجتك التجريبية: ${right} من ${order.length}</h2>
+        <p class="sub">${lv?`بناءً على نتيجتك، المستوى «${lv}» ممكن يناسبك بالامتحان الحقيقي.`:'راجع المواضيع اللي غلطت فيها، وبعدها جرّب مستوى «سهل».'} الامتحان الحقيقي فيه 40 سؤال مختلف، وعلامة النجاح 70%.</p>
+        <div class="acts" style="justify-content:center"><a class="btn pri" href="#c-${esc(id)}">قدّم الامتحان الكامل وخذ شهادة</a><button class="btn" id="again">جرّب مرة ثانية</button></div></div></div>`;
+      $('#again').onclick=()=>practice(id);return}
+    const q=order[i];
+    V.innerHTML=`<div class="wrap"><a class="back" href="#c-${esc(id)}">→ ${esc(name)}</a>
+      <div class="panel qcard" style="margin-top:6px"><div class="qn">امتحان تجريبي · ${esc(name)} · السؤال ${i+1} من ${order.length}</div><div class="qt">${esc(q.q)}</div>
+      <div id="opts">${q.o.map((t,k)=>`<label class="opt"><input type="radio" name="o" value="${k}"><span>${esc(t)}</span></label>`).join('')}</div>
+      <div id="ex"></div><div class="qnav"><span></span><button class="btn pri" id="nx" disabled>${i<order.length-1?'التالي ←':'النتيجة'}</button></div></div></div>`;
+    V.querySelectorAll('#opts input').forEach(inp=>inp.addEventListener('change',()=>{
+      const k=+inp.value;if(k===q.a)right++;
+      V.querySelectorAll('#opts .opt').forEach((l,j)=>{l.classList.add('lock');l.querySelector('input').disabled=true;if(j===q.a)l.classList.add('ok');else if(j===k)l.classList.add('no')});
+      $('#ex').innerHTML=`<div class="expl"><b>${k===q.a?'صح ✓':'الجواب الصح: '+esc(q.o[q.a])}</b><br>${esc(q.x)}</div>`;$('#nx').disabled=false}));
+    $('#nx').onclick=()=>{i++;draw();scrollTo({top:0,behavior:'smooth'})};
+  };
+  draw();
 }
 
 /* ---------- router ---------- */
@@ -337,15 +425,18 @@ function route(){
   if(h==='exam')return exam();
   if(h==='result')return result();
   if(h.startsWith('c-'))return course(decodeURIComponent(h.slice(2)));
+  if(h.startsWith('p-'))return practice(decodeURIComponent(h.slice(2)));
   if(h.startsWith('cert-')){V.innerHTML='<div class="wrap"><a class="back" href="./">→ الأكاديمية</a><div id="ca"></div></div>';return showCert(decodeURIComponent(h.slice(5)),$('#ca'))}
-  home();if(h==='courses')setTimeout(()=>$('#courses')&&$('#courses').scrollIntoView(),50);
+  home();if(h==='courses'||h==='try')setTimeout(()=>{const t=document.getElementById(h);t&&t.scrollIntoView()},50);
 }
 addEventListener('hashchange',route);
 (async()=>{
   const X=store.get('tfa-exam');
   if(X&&new Date(X.expires_at)>Date.now()&&!location.hash)location.hash='#exam';
   route();
-  if(TFA.ready){try{COURSES=await TFA.courses()||[]}catch(e){COURSES=[]}const h=location.hash.slice(1);if(!h||h==='courses'||h.startsWith('c-'))route()}
+  const pp=loadPractice();
+  if(TFA.ready){try{COURSES=await TFA.courses()||[]}catch(e){COURSES=[]}}
+  await pp;{const h=location.hash.slice(1);if(!h||h==='courses'||h==='try'||h.startsWith('c-')||h.startsWith('p-'))route()}
 })();
 }
 </script>
