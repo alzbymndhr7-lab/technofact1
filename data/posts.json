@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-threads-account",
+    "date": "2026-12-08",
+    "tags": [
+      "threads",
+      "security",
+      "meta"
+    ],
+    "cover": "images/2026/cover-protect-threads-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حسابك على ثريدز من الاختراق: دليل خطوة بخطوة",
+      "excerpt": "دليل عملي لتأمين حساب ثريدز: المصادقة الثنائية، كلمة السر، الأجهزة المتصلة، الخصوصية، وأشهر حيل المحتالين."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-08"
+  },
+  {
     "slug": "review-app-permissions",
     "date": "2026-12-08",
     "tags": [
