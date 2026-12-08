@@ -457,7 +457,7 @@ async function viewAcademy(){
       <form id="tfaF" autocomplete="off"><div class="f"><label for="tfaK">اكتب مفتاح إدارة الأكاديمية</label><input class="inp ltr" type="password" id="tfaK" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true"><label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)"><input type="checkbox" onchange="tfaK.type=this.checked?'text':'password'"> أظهر المفتاح</label></div>
       <div class="err" id="tfaE"></div><button class="btn pri block">دخول</button></form>
       <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">المفتاح بيضل محفوظ بهذا التبويب بس لحد ما تسكّره. إذا ما عملت مفتاح لسا: افتح Supabase ← مشروع technofact-academy ← SQL Editor، واكتب<br><code dir="ltr">select public.set_admin_key('مفتاحك الطويل هون');</code><br>(12 حرف على الأقل) واكبس Run.</p></div>`;
-    $('#tfaF').onsubmit=async e=>{e.preventDefault();const k=$('#tfaK').value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,'');if(!k)return;
+    $('#tfaF').onsubmit=async e=>{e.preventDefault();const k=(v=>{const m=v.match(/set_admin_key\s*\(\s*['"‘’]([^'"‘’]+)['"‘’]/);return m?m[1]:v})($('#tfaK').value).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,'');if(!k)return;
       try{await tfaRpc('admin_stats',{p_key:k});tfaSetKey(k);viewAcademy()}
       catch(x){$('#tfaE').textContent=x.message==='bad_key'?'المفتاح غير صحيح.':(x.message==='too_many_attempts'?'محاولات كثيرة خاطئة، جرّب بعد ساعة.':'تعذّر الاتصال: '+x.message)}};
     return;
