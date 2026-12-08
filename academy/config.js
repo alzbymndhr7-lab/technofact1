@@ -10,5 +10,5 @@ window.TFA_CONFIG = {
 window.TFA_EMAIL = {
   serviceId: "service_1m4vqm4",
   templateId: "template_egzr3bm",
-  publicKey: ""
+  publicKey: "OG-0oQppvz2QWa64K"
 };
