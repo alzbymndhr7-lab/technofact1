@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,25 +11,26 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Monsieur+La+Doulaise&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Monsieur+La+Doulaise&display=swap">
 <link rel="stylesheet" href="cert.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('tf-theme')||'dark'}catch(e){}</script>
 <style>
 /* VOICE: confident exam hall — serious, calm, a little ceremonial
    IDEA: an examination board: a wall of subject plaques, a timed paper, then the sealed diploma
    PICTURE: the real certificate, live, in the hero; later the exam paper itself
    COLOUR and TYPE: the site's night-blue with its blue→violet neon; IBM Plex Sans Arabic; gold only for the seal
    LAYOUT: hero (text + certificate), how it works, levels, subjects grid, then exam/result views */
-:root{--bg:#0b1120;--bg2:#0f172a;--card:#121b2e;--line:#22304a;--ink:#e8edf5;--mut:#94a3b8;--a:#3b82f6;--v:#8b5cff;--ok:#22c55e;--bad:#ef4444;--gold:#d6b25e}
-[data-theme=light]{--bg:#f5f7fb;--bg2:#eef2f8;--card:#fff;--line:#dfe5ef;--ink:#0f172a;--mut:#5b6b82}
+:root{--bg:#f6f8fb;--bg2:#eef2f7;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--mut:#5b6678;--a:#2457e6;--a-soft:#e8efff;--v:#2457e6;--ok:#16a34a;--bad:#dc2626;--gold:#b8892d;--h:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.pri{border:0;background:linear-gradient(135deg,var(--a),var(--v));color:#fff;box-shadow:0 10px 30px -12px var(--v)}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:background .15s,border-color .15s,transform .15s;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{border:0;background:var(--a);color:#fff;box-shadow:0 8px 20px -10px var(--a)}
+.btn.pri:hover{background:#1c47c4}.btn:hover{border-color:#c7d2e3}
+h1,h2,h3,.h{font-family:var(--h);letter-spacing:0}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--a) 55%,transparent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -37,7 +38,7 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar .wrap{display:flex;align-items:center;gap:12px;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
 .logo svg{width:36px;height:36px}
@@ -54,55 +55,93 @@ button,input,select{font:inherit;color:inherit}
 </div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0 24px}
+.hero-wrap{background:radial-gradient(900px 380px at 85% -10%,#e3ecff 0%,transparent 60%),radial-gradient(600px 300px at 0% 0%,#f1f5ff 0%,transparent 60%),#fff;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,72px) 0 clamp(28px,4vw,52px)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
-.hero h1 span{background:linear-gradient(135deg,#22e4ff,var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);margin:0 0 22px;font-size:17px;max-width:56ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--a);background:var(--a-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.2;margin:0 0 14px;text-wrap:balance;font-weight:700}
+.hero h1 span{color:var(--a);background:linear-gradient(transparent 68%,#dbe6ff 68%)}
+.hero p{color:var(--mut);margin:0 0 24px;font-size:17.5px;max-width:54ch}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.show{position:relative}
+.ticks{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:20px;color:var(--mut);font-size:14.5px;padding:0;list-style:none}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:700;margin-inline-end:6px}
+.show{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(10px,1.6vw,18px);box-shadow:0 30px 60px -30px rgba(36,87,230,.35),var(--sh)}
 .show .stage{position:relative;width:100%}
-.show .stage>.cert{position:absolute;top:0;right:0;transform-origin:top right;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);border-radius:4px}
-.show .tag{position:absolute;bottom:-12px;left:16px;font-size:13px;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;color:var(--mut)}
-.notice{margin:8px 0 0;padding:12px 16px;border-radius:14px;border:1px dashed var(--gold);color:var(--gold);font-size:15px}
+.show .stage>.cert{position:absolute;top:0;right:0;transform-origin:top right;border-radius:4px}
+.show .tag{position:absolute;top:-12px;left:18px;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);padding:3px 12px;border-radius:999px;color:var(--mut)}
+.notice{margin:14px 0 0;padding:12px 16px;border-radius:12px;border:1px dashed var(--gold);color:var(--gold);font-size:15px;background:#fffaf0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:-1px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:#fff;padding:16px 18px}
+.stats b{display:block;font:700 26px/1.2 var(--h);color:var(--ink)}
+.stats span{color:var(--mut);font-size:14px}
 </style>
 <main id="view"></main>
 
 <style>
-.sec{padding:clamp(28px,4vw,56px) 0}
-.sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
-.sec .sub{color:var(--mut);margin:0 0 22px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sec{padding:clamp(32px,4.5vw,64px) 0 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 4px;font-weight:700}
+.sec .sub{color:var(--mut);margin:0}
+.search{position:relative;width:min(100%,340px)}
+.search input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 42px 0 14px;font-size:15.5px}
+.search svg{position:absolute;right:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut)}
+.acc{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;min-height:68px;user-select:none}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{background:#fafbfd}
+.acc .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none;background:var(--tint,#eef2ff)}
+.acc .tt{flex:1}
+.acc .tt b{display:block;font:600 17.5px/1.35 var(--h)}
+.acc .tt small{color:var(--mut);font-size:13.5px}
+.acc .cnt{font-size:13px;font-weight:700;color:var(--a);background:var(--a-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.acc .cnt.z{color:var(--mut);background:var(--bg2)}
+.acc .chev{width:20px;height:20px;color:var(--mut);transition:transform .2s;flex:none}
+.acc[open] .chev{transform:rotate(180deg)}
+.acc .body{border-top:1px solid var(--line);padding:6px 10px 12px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 10px;border-radius:12px}
+.crow+.crow{border-top:1px solid var(--bg2)}
+.crow:hover{background:#fafbfd}
+.crow b{display:block;font-size:16.5px;line-height:1.4}
+.crow small{color:var(--mut);font-size:13.5px;direction:ltr;display:block;text-align:right}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chips span{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff)}
+.chips span.off{color:#94a3b8;background:var(--bg2)}
+.crow .go{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.crow .go .btn{min-height:40px;padding:0 14px;font-size:14.5px}
+@media(max-width:620px){.crow{grid-template-columns:minmax(0,1fr)}.crow .go{justify-content:flex-start}.crow .go .btn{flex:1}}
+.soonl{padding:10px 10px 2px}
+.soonl p{margin:0 0 8px;font-size:13.5px;color:var(--mut);font-weight:600}
+.soonl span{display:inline-block;font-size:13px;color:var(--mut);background:var(--bg2);border-radius:8px;padding:3px 9px;margin:0 0 6px 4px}
+.empty{color:var(--mut);padding:18px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.step b{display:block;font-size:18px;margin-bottom:4px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.step b{display:block;font:600 18px/1.4 var(--h);margin-bottom:4px}
 .step span{color:var(--mut);font-size:15px}
-.step i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--v));color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.step i{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--a-soft);color:var(--a);font-style:normal;font-weight:700;margin-bottom:12px}
 .lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lv{border-radius:18px;padding:18px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
-.lv::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
-.lv b{font-size:20px;display:block}
-.lv .g{color:var(--c);font-weight:700}
-.lv small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
-.trk{margin-top:26px}
-.trk h3{font-size:18px;margin:0 0 10px;color:var(--mut);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.course{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:transform .2s,border-color .2s}
-.course:hover{transform:translateY(-2px);border-color:var(--a)}
-.course b{font-size:17px;line-height:1.35}
-.course small{color:var(--mut);direction:ltr;text-align:right}
-.course .lv-dots{display:flex;gap:6px;margin-top:6px}
-.course .lv-dots span{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.soon{margin-top:22px}
-.soon summary{cursor:pointer;color:var(--mut);font-weight:500;min-height:44px;display:flex;align-items:center}
-.soon ul{columns:3 220px;padding:0 18px;color:var(--mut);font-size:14.5px}
-.rules{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;color:var(--mut);font-size:15px}
+.lv{border-radius:16px;padding:18px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);border-top:4px solid var(--c)}
+.lv b{font:700 20px/1.3 var(--h);display:block}
+.lv .g{color:var(--c);font-weight:700;font-size:15px}
+.lv .hrs{display:block;font:700 30px/1.1 var(--h);margin-top:10px}
+.lv small{display:block;color:var(--mut);font-size:13.5px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--mut);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 18px 16px;color:var(--mut);font-size:15.5px}
+.cta-band{margin-top:clamp(36px,5vw,64px);background:var(--ink);color:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cta-band h3{margin:0;font-size:clamp(20px,2.4vw,26px)}
+.cta-band p{margin:4px 0 0;color:#cbd5e1}
+.rules{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;color:var(--mut);font-size:15px}
 .rules li{margin:4px 0}
 </style>
 
 <style>
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.panel{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:20px;padding:clamp(18px,3vw,30px)}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;min-height:44px;margin-top:16px}
 .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
 @media(max-width:760px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -116,14 +155,14 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:640px){.fr{grid-template-columns:minmax(0,1fr)}}
 .f{display:grid;gap:4px;margin-bottom:12px}
 .f label{font-size:14px;color:var(--mut)}
-.f input,.f select{min-height:48px;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.f input,.f select{min-height:48px;font-size:16px;padding:8px 14px;border:1px solid #d5dce8;border-radius:12px;background:#fff}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--mut);margin:6px 0 16px}
 .chk input{width:20px;height:20px;margin-top:4px;flex:none}
 .err{color:var(--bad);min-height:24px;font-size:15px;margin:6px 0}
 </style>
 
 <style>
-.exam-top{position:sticky;top:62px;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+.exam-top{position:sticky;top:62px;z-index:15;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
 .exam-top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .exam-top b{font-size:15px}
 .timer{margin-inline-start:auto;font:700 20px/1 "IBM Plex Sans Arabic";direction:ltr;padding:8px 14px;border-radius:12px;border:1px solid var(--line)}
@@ -133,7 +172,7 @@ button,input,select{font:inherit;color:inherit}
 .qcard{margin-top:20px}
 .qn{color:var(--mut);font-size:14px}
 .qt{font-size:clamp(19px,2.4vw,23px);line-height:1.6;margin:6px 0 18px;font-weight:700;unicode-bidi:plaintext}
-.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:56px;background:var(--bg)}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-height:56px;background:#fff}
 .opt input{width:20px;height:20px;flex:none;accent-color:var(--v)}
 .opt span{unicode-bidi:plaintext}
 .opt:has(input:checked){border-color:var(--v);background:color-mix(in srgb,var(--v) 12%,transparent)}
@@ -157,7 +196,7 @@ button,input,select{font:inherit;color:inherit}
 .res p{color:var(--mut);margin:0 0 14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:700px){.acts{justify-content:center}}
-.certbox{margin-top:26px;background:#0006;border-radius:18px;padding:clamp(10px,2vw,22px)}
+.certbox{margin-top:26px;background:var(--bg2);border-radius:18px;padding:clamp(10px,2vw,22px)}
 .certbox .stage{position:relative;width:100%}
 .certbox .stage>.cert{position:absolute;top:0;right:0;transform-origin:top right}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -174,7 +213,7 @@ button,input,select{font:inherit;color:inherit}
 .review{margin-top:18px}
 .review li{margin:6px 0;color:var(--mut);unicode-bidi:plaintext}
 .practice-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px dashed var(--a)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);background:#fff;margin-top:56px;padding:22px 0;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
 </style>
 <div id="shot" aria-hidden="true"></div>
@@ -205,37 +244,70 @@ function closeDlg(){$('#dlg').classList.remove('on')}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.dataset.close!==undefined)closeDlg()});
 
 /* ---------- home ---------- */
+const ICON={'البرمجة':['💻','#eef2ff'],'تطوير الويب':['🌐','#e8f6ff'],'تطبيقات الموبايل':['📱','#f3eeff'],'الذكاء الاصطناعي':['🤖','#ecfdf5'],'علوم البيانات':['📊','#fff7e6'],'الأمن السيبراني':['🛡️','#fef2f2'],'الشبكات والسحابة':['☁️','#eef6ff'],'التصميم والمونتاج':['🎨','#fdf2f8'],'البرامج الهندسية':['📐','#f0fdfa'],'المكتبي والأعمال':['💼','#f5f5f4']};
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function groups(){
+  const ready=new Set(COURSES.map(c=>c.name_ar)),G=ALL.map(g=>({name:g.ga,courses:[],soon:g.items.filter(n=>!ready.has(n))}));
+  COURSES.forEach(c=>{const tn=(TRACKS[c.track]||[c.track])[0];let g=G.find(x=>x.name===tn);if(!g){g={name:tn,courses:[],soon:[]};G.push(g)}g.courses.push(c)});
+  return G.sort((x,y)=>(y.courses.length>0)-(x.courses.length>0));
+}
+function hrsWord(h){return h<=10?'ساعات':'ساعة'}
 function home(){
-  const byTrack={};COURSES.forEach(c=>(byTrack[c.track]=byTrack[c.track]||[]).push(c));
-  const ready=new Set(COURSES.map(c=>c.name_ar));
-  V.innerHTML=`<div class="wrap">
+  const G=groups(),n=COURSES.length,firstOpen=G.findIndex(g=>g.courses.length);
+  V.innerHTML=`<div class="hero-wrap"><div class="wrap">
   <section class="hero">
-    <div><h1>اختبر خبرتك، وخذ <span>شهادة بتعبّر عنك</span></h1>
-      <p>عندك خبرة ببرنامج أو مجال تقني؟ اختار المستوى اللي بيناسبك من سهل لمحترف، وقدّم امتحان من 40 سؤال. إذا نجحت، بتطلعلك شهادة من أكاديمية تكنو فاكت باسمك بالعربي والإنجليزي، ومعها رمز QR يثبت صحتها.</p>
-      <div class="cta"><a class="btn pri" href="#courses">اختر امتحانك</a><a class="btn" href="#try">جرّب مجاناً بدون تسجيل</a><a class="btn" href="verify.html">تحقق من شهادة</a></div>
+    <div><span class="eyebrow">🎓 امتحانات مستوى وشهادات موثّقة</span>
+      <h1>اختبر خبرتك، وخذ <span>شهادة بتعبّر عنك</span></h1>
+      <p>اختار مجالك والمستوى اللي بيناسبك من سهل لمحترف، وقدّم امتحان من 40 سؤال. إذا نجحت، بتطلعلك فوراً شهادة باسمك بالعربي والإنجليزي، ومعها رمز QR يثبت صحتها.</p>
+      <div class="cta"><a class="btn pri" href="#courses">اختر امتحانك</a><a class="btn" href="#try">جرّب مجاناً بدون تسجيل</a></div>
+      <ul class="ticks"><li>شهادة فورية PDF</li><li>رمز QR للتحقق</li><li>إيميل تأكيد بعد النجاح</li></ul>
       ${TFA.ready?'':'<p class="notice">الامتحانات قيد التجهيز وستُفتح قريباً.</p>'}</div>
-    <div class="show"><div class="stage" id="heroCert"></div><span class="tag">نموذج شهادة</span></div>
+    <div class="show"><span class="tag">نموذج شهادة</span><div class="stage" id="heroCert"></div></div>
+  </section></div></div>
+  <div class="wrap">
+  <div class="stats"><div><b>${n||'—'}</b><span>مجال متاح الآن</span></div><div><b>4</b><span>مستويات من سهل لمحترف</span></div><div><b>40</b><span>سؤال خلال 60 دقيقة</span></div><div><b>70%</b><span>علامة النجاح</span></div></div>
+
+  <section class="sec" id="courses"><span id="try"></span>
+    <div class="sec-h"><div><h2>المجالات</h2><p class="sub">افتح المجال، واختار الامتحان أو جرّب امتحان تجريبي مجاني من 10 أسئلة.</p></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث عن مجال… مثلاً إكسل أو Python" aria-label="ابحث عن مجال"></label></div>
+    <div id="accs">${n||!TFA.ready?G.map((g,i)=>{const [ic,tint]=ICON[g.name]||['📘','#eef2ff'];return `<details class="acc" data-g="${i}" ${i===firstOpen?'open':''}><summary><span class="ic" style="--tint:${tint}">${ic}</span><span class="tt"><b>${esc(g.name)}</b><small>${g.courses.length?(g.courses.length===1?'امتحان واحد جاهز':g.courses.length+' امتحانات جاهزة')+(g.soon.length?' · '+g.soon.length+' قريباً':''):g.soon.length+' مجال قريباً'}</small></span>${g.courses.length?`<span class="cnt">${g.courses.length} متاح</span>`:'<span class="cnt z">قريباً</span>'}${CHEV}</summary><div class="body">
+      ${g.courses.map(c=>`<div class="crow" data-s="${esc((c.name_ar+' '+c.name_en).toLowerCase())}"><div><b>${esc(c.name_ar)}</b><small>${esc(c.name_en)}</small><span class="chips">${[1,2,3,4].map(l=>`<span style="--c:${LC[l]}" class="${c.levels.includes(l)?'':'off'}">${LEVELS[l].ar}</span>`).join('')}</span></div>
+        <div class="go">${PRACTICE&&PRACTICE[c.id]?`<a class="btn" href="#p-${esc(c.id)}">جرّب مجاناً</a>`:''}<a class="btn pri" href="#c-${esc(c.id)}">ابدأ الامتحان</a></div></div>`).join('')}
+      ${g.soon.length?`<div class="soonl" data-s="${esc(g.soon.join(' ').toLowerCase())}"><p>قريباً في ${esc(g.name)}</p>${g.soon.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+    </div></details>`}).join(''):'<p class="empty">جارٍ تحميل المجالات…</p>'}</div>
+    <p class="empty" id="none" hidden>ما لقينا مجال بهالاسم. جرّب كلمة ثانية.</p>
   </section>
-  ${PRACTICE?`<section class="sec" id="try"><h2>جرّب قبل ما تقدّم</h2><p class="sub">امتحان تجريبي من 10 أسئلة، بدون تسجيل، وبتشوف الجواب الصح والشرح بعد كل سؤال.</p>
-    <div class="try">${Object.keys(PRACTICE).map(k=>{const c=COURSES.find(x=>x.id===k);return c?`<a href="#p-${esc(k)}">${esc(c.name_ar)}</a>`:''}).join('')}</div></section>`:''}
-  <section class="sec"><h2>كيف بتشتغل؟</h2><p class="sub">ثلاث خطوات، والشهادة بتطلع فوراً بعد النجاح.</p>
+
+  <section class="sec"><div class="sec-h"><div><h2>كيف بتشتغل؟</h2><p class="sub">ثلاث خطوات، والشهادة بتطلع فوراً بعد النجاح.</p></div></div>
     <div class="steps"><div class="step"><i>1</i><b>اختر المجال والمستوى</b><span>سهل أو متوسط أو صعب أو محترف، حسب خبرتك.</span></div>
     <div class="step"><i>2</i><b>قدّم الامتحان</b><span>40 سؤال اختيار من متعدد خلال 60 دقيقة. علامة النجاح 70%.</span></div>
-    <div class="step"><i>3</i><b>استلم شهادتك</b><span>PDF أو صورة، برقم خاص ورمز QR لأي حدا بدو يتحقق منها.</span></div></div></section>
-  <section class="sec"><h2>المستويات والتقديرات</h2><p class="sub">كل مستوى إله تقدير وعدد ساعات تدريبية معادِلة بتنكتب على الشهادة.</p>
-    <div class="lvls">${[1,2,3,4].map(l=>`<div class="lv" style="--c:${LC[l]}"><b>${LEVELS[l].ar}</b><span class="g">تقدير ${LEVELS[l].grade}</span><small>يعادل ${LEVELS[l].hours} ${LEVELS[l].hours<=10?'ساعات':'ساعة'} تدريبية</small></div>`).join('')}</div></section>
-  <section class="sec" id="courses"><h2>المجالات المتاحة</h2><p class="sub">اكبس على المجال لتختار المستوى وتبدأ.</p>
-    ${COURSES.length?Object.keys(byTrack).map(k=>`<div class="trk"><h3>${esc((TRACKS[k]||[k])[0])}</h3><div class="grid">${byTrack[k].map(c=>`<button class="course" data-id="${esc(c.id)}"><b>${esc(c.name_ar)}</b><small>${esc(c.name_en)}</small><span class="lv-dots">${[1,2,3,4].map(l=>`<span style="${c.levels.includes(l)?`color:${LC[l]};border-color:${LC[l]}`:'opacity:.4'}">${LEVELS[l].ar}</span>`).join('')}</span></button>`).join('')}</div></div>`).join(''):(TFA.ready?'<p class="sub">جارٍ تحميل المجالات…</p>':'<p class="sub">المجالات ستظهر هنا عند افتتاح الامتحانات.</p>')}
-    <details class="soon"><summary>مجالات قادمة قريباً</summary>${ALL.map(g=>{const it=g.items.filter(n=>!ready.has(n));return it.length?`<h4>${esc(g.ga)}</h4><ul>${it.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}).join('')}</details></section>
-  <section class="sec"><h2>قواعد الامتحان</h2><ul class="rules">
-    <li>الأسئلة بتنسحب عشوائياً من بنك أسئلة أكبر، وترتيب الخيارات بيتغيّر كل مرة.</li>
-    <li>عندك 60 دقيقة. إذا خلص الوقت، بينسلّم الامتحان كما هو.</li>
-    <li>إذا ما نجحت، بتقدر تعيد نفس المستوى بعد 24 ساعة.</li>
-    <li>الشهادة بتنكتب بالاسم اللي بتدخله، فتأكد منه قبل ما تبدأ.</li>
-    <li>الشهادة بتثبت اجتيازك لامتحان مستوى، ومش حضور دورة. والساعات المكتوبة عليها ساعات معادِلة.</li></ul></section>
+    <div class="step"><i>3</i><b>استلم شهادتك</b><span>PDF أو صورة، برقم خاص ورمز QR، وبتوصلك على إيميلك.</span></div></div></section>
+
+  <section class="sec"><div class="sec-h"><div><h2>المستويات والتقديرات</h2><p class="sub">كل مستوى إله تقدير وساعات تدريبية معادِلة بتنكتب على الشهادة.</p></div></div>
+    <div class="lvls">${[1,2,3,4].map(l=>`<div class="lv" style="--c:${LC[l]}"><b>${LEVELS[l].ar}</b><span class="g">تقدير ${LEVELS[l].grade}</span><span class="hrs">${LEVELS[l].hours}</span><small>${hrsWord(LEVELS[l].hours)} تدريبية معادِلة</small></div>`).join('')}</div></section>
+
+  <section class="sec faq"><div class="sec-h"><div><h2>أسئلة وقواعد</h2></div></div>
+    <details><summary>كيف بتنختار الأسئلة؟</summary><p>الأسئلة بتنسحب عشوائياً من بنك أسئلة أكبر، وترتيب الخيارات بيتغيّر كل مرة.</p></details>
+    <details><summary>شو بصير إذا خلص الوقت؟</summary><p>عندك 60 دقيقة. إذا خلص الوقت، بينسلّم الامتحان بالإجابات اللي حليتها.</p></details>
+    <details><summary>إذا ما نجحت، بقدر أعيد؟</summary><p>أكيد، بتقدر تعيد نفس المستوى بعد 24 ساعة، وبتشوف بعد كل امتحان الأسئلة اللي غلطت فيها لتراجعها.</p></details>
+    <details><summary>الاسم على الشهادة بتغيّر بعدين؟</summary><p>الشهادة بتنكتب بالاسم اللي بتدخله قبل الامتحان، فتأكد منه بالعربي والإنجليزي قبل ما تبدأ.</p></details>
+    <details><summary>شو بتثبت الشهادة؟</summary><p>الشهادة بتثبت اجتيازك لامتحان مستوى، ومش حضور دورة. والساعات المكتوبة عليها ساعات معادِلة. أي حدا بيقدر يتحقق منها بالرقم أو برمز QR.</p></details>
+  </section>
+
+  <div class="cta-band"><div><h3>عندك شهادة وبدك تتأكد منها؟</h3><p>اكتب رقم الشهادة أو امسح رمز QR اللي عليها.</p></div><a class="btn" href="verify.html">تحقق من شهادة</a></div>
   </div>`;
   mountCert($('#heroCert'),SAMPLE);
-  V.querySelectorAll('.course').forEach(b=>b.addEventListener('click',()=>location.hash='#c-'+b.dataset.id));
+  const q=$('#q');q&&q.addEventListener('input',()=>{
+    const t=q.value.trim().toLowerCase();let any=false;
+    V.querySelectorAll('.acc').forEach(d=>{let hit=0;
+      d.querySelectorAll('.crow').forEach(r=>{const m=!t||r.dataset.s.includes(t);r.hidden=!m;hit+=m});
+      const sl=d.querySelector('.soonl');if(sl){const ms=sl.querySelectorAll('span');let sh=0;ms.forEach(x=>{const m=!t||x.textContent.toLowerCase().includes(t);x.hidden=!m;sh+=m});sl.hidden=!sh;hit+=sh}
+      const nameHit=t&&d.querySelector('.tt b').textContent.toLowerCase().includes(t);
+      if(nameHit){d.querySelectorAll('[hidden]').forEach(x=>x.hidden=false);hit=1}
+      d.hidden=!hit;if(t)d.open=!!hit;any=any||hit});
+    $('#none').hidden=any;
+    if(!t)V.querySelectorAll('.acc').forEach((d,i)=>d.open=+d.dataset.g===firstOpen);
+  });
 }
 
 /* ---------- course: pick level + details ---------- */
@@ -432,6 +504,7 @@ async function practice(id){
 /* ---------- router ---------- */
 function route(){
   const h=location.hash.slice(1);clearInterval(tick);
+  if(h&&h!=='courses'&&h!=='try')scrollTo(0,0);
   if(h==='exam')return exam();
   if(h==='result')return result();
   if(h.startsWith('c-'))return course(decodeURIComponent(h.slice(2)));
