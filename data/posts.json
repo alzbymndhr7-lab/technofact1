@@ -1,5 +1,28 @@
 [
   {
+    "slug": "microsoft-december-2026-patch-tuesday",
+    "date": "2026-12-09",
+    "tags": [
+      "microsoft",
+      "windows",
+      "exchange",
+      "security"
+    ],
+    "cover": "images/2026/cover-microsoft-december-2026-patch-tuesday.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تحديث مايكروسوفت القياسي: 1300 ثغرة وخطر يهدد Exchange",
+      "excerpt": "مايكروسوفت تصلح أكثر من 1300 ثغرة في ديسمبر، لكن ثغرة مستغلة في Exchange بلا إصلاح. ماذا تفعل الآن؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-09"
+  },
+  {
     "slug": "protect-signal-account",
     "date": "2026-12-09",
     "tags": [

@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-09",
+    "at": "2026-12-09T11:50:49.945Z",
+    "slug": "microsoft-december-2026-patch-tuesday",
+    "category": "news",
+    "topic": "microsoft-dec-2026-patch-tuesday",
+    "title": "تحديث مايكروسوفت القياسي: 1300 ثغرة وخطر يهدد Exchange"
+  },
+  {
+    "date": "2026-12-09",
     "at": "2026-12-09T07:24:21.366Z",
     "slug": "protect-signal-account",
     "category": "security",
