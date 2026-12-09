@@ -1,5 +1,27 @@
 [
   {
+    "slug": "transfer-data-to-new-phone",
+    "date": "2026-12-09",
+    "tags": [
+      "android",
+      "iphone",
+      "phone-tips"
+    ],
+    "cover": "images/2026/cover-transfer-data-to-new-phone.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هاتف جديد؟ انقل صورك ومحادثاتك وجهات اتصالك دون أن تفقد شيئًا",
+      "excerpt": "دليل عملي لنقل بياناتك من هاتفك القديم إلى الجديد: آيفون وأندرويد وبين النظامين، مع ما ينتقل وما لا ينتقل."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-09"
+  },
+  {
     "slug": "microsoft-december-2026-patch-tuesday",
     "date": "2026-12-09",
     "tags": [
