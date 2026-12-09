@@ -1,5 +1,27 @@
 [
   {
+    "slug": "protect-signal-account",
+    "date": "2026-12-09",
+    "tags": [
+      "signal",
+      "security",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-protect-signal-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي حسابك في سيجنال: قفل التسجيل وخطوات أخرى",
+      "excerpt": "دليل عملي لتأمين حسابك في سيجنال: قفل التسجيل ورمز PIN، مراجعة الأجهزة المرتبطة، قفل الشاشة، وإخفاء رقمك عن الغرباء."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-09"
+  },
+  {
     "slug": "protect-threads-account",
     "date": "2026-12-08",
     "tags": [
