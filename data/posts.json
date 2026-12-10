@@ -1,5 +1,28 @@
 [
   {
+    "slug": "google-maps-offline",
+    "date": "2026-12-10",
+    "tags": [
+      "google-maps",
+      "travel",
+      "android",
+      "iphone"
+    ],
+    "cover": "images/2026/cover-google-maps-offline.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "خرائط جوجل بدون إنترنت: دليلك الكامل قبل السفر",
+      "excerpt": "تعلّم كيف تنزّل خرائط جوجل على هاتفك وتستخدمها في التنقل دون إنترنت، وما الذي يعمل وما لا يعمل بدون اتصال."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-10"
+  },
+  {
     "slug": "tidal-deletes-ai-songs",
     "date": "2026-12-10",
     "tags": [
