@@ -1,5 +1,27 @@
 [
   {
+    "slug": "tidal-deletes-ai-songs",
+    "date": "2026-12-10",
+    "tags": [
+      "ai",
+      "music",
+      "streaming"
+    ],
+    "cover": "images/2026/cover-tidal-deletes-ai-songs.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "TIDAL تحذف 29 مليون أغنية مصنوعة بالذكاء الاصطناعي",
+      "excerpt": "بدأت TIDAL حذف الأغاني المولّدة بالكامل بالذكاء الاصطناعي بعد قرار مشابه من يوتيوب. ما الذي يتغير للمستمع وصانع المحتوى؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-10"
+  },
+  {
     "slug": "transfer-data-to-new-phone",
     "date": "2026-12-09",
     "tags": [
