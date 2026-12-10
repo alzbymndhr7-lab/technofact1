@@ -1510,7 +1510,7 @@ function opsRender(){
   const K=$('#opsK'); if(K) K.innerHTML=[[ps.length,LL('مقال منشور','articles published')],[`${todayN}<small>/3</small>`,LL('مقالات اليوم','published today')],[last?ago(now-last.t):'—',LL('آخر نشر','last publish')],[tags.size,LL('موضوع مغطّى','topics covered')]]
     .map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const T=$('#opsT'); if(T) T.innerHTML=H.slice(0,7).map(h=>{ const c=CATL[h.cat]||CATL.pick, d=dayKey(h.t)===today?LL('اليوم','Today'):dayKey(h.t)===dayKey(now-864e5)?LL('أمس','Yesterday'):new Date(h.t+AMMAN).toISOString().slice(5,10);
-    return `<li><span class="tl-t mono">${d} ${hm(h.t)}</span><span class="chip-c" style="--c:${c[2]}">${LL(c[0],c[1])}</span><a href="#post-${esc(h.slug)}">${esc(h.title)}</a></li>`; }).join('')||`<li>${t('no_posts')}</li>`;
+    return `<li><span class="tl-t mono">${d} ${hm(h.t)}</span><span class="chip-c" style="--c:${c[2]}">${LL(c[0],c[1])}</span><a href="p/${esc(h.slug)}/">${esc(h.title)}</a></li>`; }).join('')||`<li>${t('no_posts')}</li>`;
   opsTick();
 }
 function opsTick(){
@@ -1738,7 +1738,7 @@ const CATS=[[['ai','ai-agents','gemini','chatgpt','openai'],'ذكاء اصطنا
 function catOf(p){ if(p.category==='news') return S.lang==='ar'?'أخبار':'News'; const tg=p.tags||[]; for(const [keys,ar,en] of CATS) if(tg.some(x=>keys.includes(x))) return S.lang==='ar'?ar:en; return tg[0]?'#'+tg[0]:''; }
 function postCard(p){
   const title=tr(p,'title'), ex=tr(p,'excerpt'), c=catOf(p);
-  return `<a class="card fade" href="#post-${esc(p.slug)}"><div class="cover">${coverHTML(p)}${c?`<span class="cat">${esc(c)}</span>`:''}</div><div class="cbody">
+  return `<a class="card fade" href="p/${esc(p.slug)}/"><div class="cover">${coverHTML(p)}${c?`<span class="cat">${esc(c)}</span>`:''}</div><div class="cbody">
     <h3>${esc(title)}</h3><p>${esc(ex)}</p>
     <div class="cmeta"><span>${fmtDate(p.date)}</span>${p.readMin?`<i></i><span>${p.readMin} ${t('min')}</span>`:''}<span class="go">${t('read')} ${S.lang==='ar'?'←':'→'}</span></div></div></a>`;
 }
@@ -1770,7 +1770,7 @@ function home(){
         <ul class="hpoints hx-in" style="--d:.7s"><li>${t('hp1')}</li><li>${t('hp2')}</li><li>${t('hp3')}</li></ul>
         <div class="cta hx-in" style="--d:.85s"><a class="btn pri" href="#blog">${t('explore')} ${arr}</a><a class="btn" href="#office">${t('nav_office')}</a></div>
       </div>
-      ${feat?`<a class="lead-card hx-in" style="--d:1s" href="#post-${esc(feat.slug)}"><div class="cover">${coverHTML(feat)}<span class="cat new">${t('latest_badge')}</span></div><div class="cbody">
+      ${feat?`<a class="lead-card hx-in" style="--d:1s" href="p/${esc(feat.slug)}/"><div class="cover">${coverHTML(feat)}<span class="cat new">${t('latest_badge')}</span></div><div class="cbody">
         <h3>${esc(tr(feat,'title'))}</h3>
         <div class="cmeta"><span>${fmtDate(feat.date)}</span>${feat.readMin?`<i></i><span>${feat.readMin} ${t('min')}</span>`:''}<span class="go">${t('read')} ${arr}</span></div></div></a>`:''}
     </div>

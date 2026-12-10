@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeCover } from './cover.mjs';
+import { articlePageHTML } from './article-page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = (p) => path.join(root, p);
@@ -55,32 +56,9 @@ mkdirSync(R('content'), { recursive: true });
 writeFileSync(R(`content/${slug}.ar.md`), body + '\n');
 writeFileSync(R('data/posts.json'), J(list));
 
-// share page (same template as admin.html sharePageHTML)
-const site = settings.name_ar || 'Techno Fact', url = BASE + `p/${slug}/`, img = BASE + cover, target = `../../#post-${slug}`;
+// full article page (real HTML with the whole article, so search engines can index it)
 mkdirSync(R(`p/${slug}`), { recursive: true });
-writeFileSync(R(`p/${slug}/index.html`), `<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${xesc(spec.title)} | ${xesc(site)}</title>
-<meta name="description" content="${xesc(excerpt)}">
-<link rel="canonical" href="${xesc(url)}">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="${xesc(site)}">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="${xesc(spec.title)}">
-<meta property="og:description" content="${xesc(excerpt)}">
-<meta property="og:url" content="${xesc(url)}">
-<meta property="og:image" content="${xesc(img)}">
-
-<meta property="article:published_time" content="${xesc(date)}">
-${post.tags.map((t) => `<meta property="article:tag" content="${xesc(t)}">`).join('\n')}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${xesc(spec.title)}">
-<meta name="twitter:description" content="${xesc(excerpt)}">
-<meta name="twitter:image" content="${xesc(img)}">
-<style>body{background:#070b14;color:#e6edf7;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#22d3ee}</style>
-<script>location.replace(${JSON.stringify(target)});</script>
-</head><body><p><a href="${xesc(target)}">${xesc(spec.title)}</a></p></body></html>
-`);
+writeFileSync(R(`p/${slug}/index.html`), articlePageHTML(post, body, settings, list.filter((p) => p.status !== 'draft' && p.date <= date)));
 
 // static pages always listed in the sitemap (keep in sync with admin.html)
 const EXTRA_PAGES = ['order/','order/pricing.html','order/demos/restaurant.html','order/demos/clinic.html','order/demos/salon.html','tools/scam-message-checker/','tools/link-checker/','tools/password-leak-checker/','tools/password-checker/','tools/password-generator/','tools/qr-generator/','tools/prompt-generator/','academy/'];

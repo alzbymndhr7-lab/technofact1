@@ -1,0 +1,43 @@
+name: article-pages
+# Builds the full HTML page of every article (p/<slug>/index.html) so search engines can index them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/posts.json
+      - content/**
+      - p/**
+      - automation/article-page.mjs
+      - automation/build-articles.mjs
+  schedule:
+    - cron: "17 0 * * *"   # daily, publishes pages of posts scheduled for a later date
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: article-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build article pages
+        run: node automation/build-articles.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "technofact-bot"
+          git config user.email "technofact-bot@users.noreply.github.com"
+          git add -A p
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -qm "Rebuild article pages"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            echo "push rejected, retrying ($i)"; sleep $((i*4))
+            git pull -q --rebase origin main
+          done
+          exit 1
