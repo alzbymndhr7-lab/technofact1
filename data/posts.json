@@ -1,5 +1,28 @@
 [
   {
+    "slug": "protect-outlook-email",
+    "date": "2026-12-10",
+    "tags": [
+      "outlook",
+      "email",
+      "security",
+      "phishing"
+    ],
+    "cover": "images/2026/cover-protect-outlook-email.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف تحمي بريد Outlook من الاختراق وتكشف المتطفلين",
+      "excerpt": "دليل عملي لحماية بريد Outlook: افحص إعادة التوجيه والقواعد والردود التلقائية، واكشف رسائل التصيد، واستعد حسابك إن اختُرق."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-10"
+  },
+  {
     "slug": "google-maps-offline",
     "date": "2026-12-10",
     "tags": [
