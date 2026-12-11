@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-facebook-account",
+    "date": "2026-12-11",
+    "tags": [
+      "facebook",
+      "security",
+      "hacked-account"
+    ],
+    "cover": "images/2026/cover-recover-hacked-facebook-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اختُرق حسابك على فيسبوك؟ هكذا تستعيده وتطرد المخترق",
+      "excerpt": "دليل عملي لاستعادة حساب فيسبوك المخترق، سواء كنت ما زلت داخله أو طُردت منه، وكيف تؤمّنه بعد استعادته."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-11"
+  },
+  {
     "slug": "protect-outlook-email",
     "date": "2026-12-10",
     "tags": [
