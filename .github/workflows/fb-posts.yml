@@ -1,0 +1,58 @@
+name: fb-posts
+# Facebook text posts for articles (a few lines + link). See automation/fb-posts.mjs.
+on:
+  push:
+    branches: [main]
+    paths: [data/posts.json]
+  schedule:
+    - cron: "37 5 * * *"   # daily: retries failed posts
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Max posts this run (empty = all)
+        default: ""
+      dry:
+        description: Only print, do not post
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: fb-posts
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get record from scheduler-data
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+        run: |
+          git config --global user.name "technofact-bot"
+          git config --global user.email "technofact-bot@users.noreply.github.com"
+          git clone -q --depth 1 --branch scheduler-data "$REMOTE" /tmp/sd
+      - name: Post / schedule
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.limit }}" ] && ARGS="$ARGS --limit ${{ inputs.limit }}"
+          [ "${{ inputs.dry }}" = "true" ] && ARGS="$ARGS --dry"
+          node automation/fb-posts.mjs /tmp/sd/fb-posts.json $ARGS
+      - name: Save record
+        if: always()
+        run: |
+          cd /tmp/sd
+          [ -f fb-posts.json ] || exit 0
+          cp fb-posts.json /tmp/fb.json
+          for i in 1 2 3; do
+            git add fb-posts.json && git commit -qm "Facebook article posts" || exit 0
+            git push -q origin HEAD:scheduler-data && exit 0
+            sleep $((i*3)); git fetch -q --depth 1 origin scheduler-data && git reset -q --hard FETCH_HEAD && cp /tmp/fb.json fb-posts.json
+          done
