@@ -158,7 +158,7 @@ ${renderBody(md)}
     <a target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${enc(title)}&amp;url=${enc(url)}">X</a>
   </div>
 </article>
-${rel.length ? `<section class="rel"><h2>مقالات ذات صلة</h2><ul>${rel.map((x) => `<li><a href="../${xesc(x.slug)}/"><b>${xesc(x.ar?.title || x.en?.title || x.slug)}</b><small>${xesc(fmtDate(x.date))}</small></a></li>`).join('')}</ul></section>` : ''}
+${rel.length ? `<section class="rel"><h2>مقالات ذات صلة</h2><ul>${rel.map((x) => `<li><a href="../${xesc(x.slug)}/"><b>${xesc(x.ar?.title || x.en?.title || x.slug)}</b> <small> — ${xesc(fmtDate(x.date))}</small></a></li>`).join('')}</ul></section>` : ''}
 </main>
 <footer><div class="wrap"><span>© ${String(p.date).slice(0, 4)} ${xesc(site)}</span><span><a href="../../">الرئيسية</a> · <a href="../../order/">اطلب موقعك</a> · <a href="../../privacy/">الخصوصية</a></span></div></footer>
 </body></html>
