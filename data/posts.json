@@ -1,5 +1,28 @@
 [
   {
+    "slug": "uk-probes-meta-whatsapp-ai-agents",
+    "date": "2026-12-11",
+    "tags": [
+      "whatsapp",
+      "meta",
+      "ai",
+      "regulation"
+    ],
+    "cover": "images/2026/cover-uk-probes-meta-whatsapp-ai-agents.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "بريطانيا تحقق مع ميتا: لماذا طُردت المساعدات الذكية من واتساب؟",
+      "excerpt": "هيئة المنافسة البريطانية تفتح تحقيقًا مع ميتا بشأن منع مساعدات الذكاء الاصطناعي المنافسة من واتساب بعد إطلاق Muse. ماذا يعني ذلك لك؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-11"
+  },
+  {
     "slug": "recover-hacked-facebook-account",
     "date": "2026-12-11",
     "tags": [
