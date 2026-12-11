@@ -157,7 +157,6 @@ ${renderBody(md)}
     <a target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(url)}&amp;text=${enc(title)}">تيليغرام</a>
     <a target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${enc(title)}&amp;url=${enc(url)}">X</a>
   </div>
-  <div class="more"><p>عندك سؤال أو تعليق على المقال؟</p><a class="btn" href="../../#post-${xesc(p.slug)}">التعليقات على الموقع</a></div>
 </article>
 ${rel.length ? `<section class="rel"><h2>مقالات ذات صلة</h2><ul>${rel.map((x) => `<li><a href="../${xesc(x.slug)}/"><b>${xesc(x.ar?.title || x.en?.title || x.slug)}</b><small>${xesc(fmtDate(x.date))}</small></a></li>`).join('')}</ul></section>` : ''}
 </main>

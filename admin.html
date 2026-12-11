@@ -1084,7 +1084,7 @@ async function makeIcon(size){ const c=document.createElement('canvas'); c.width
 function postOgImage(p){ return p.cover? absUrl(p.cover) : absUrl(`images/og/${p.slug}.jpg`); }
 function sharePageHTML(p){
   const title=p.ar?.title||p.en?.title||p.slug, desc=p.ar?.excerpt||p.en?.excerpt||S.settings.tagline_ar||'', site=S.settings.name_ar||'Techno Fact';
-  const url=absUrl(`p/${p.slug}/`), img=postOgImage(p), target=`../../#post-${p.slug}`;
+  const url=absUrl(`p/${p.slug}/`), img=postOgImage(p), target=`../../`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${xesc(title)} | ${xesc(site)}</title>
@@ -1105,7 +1105,6 @@ ${(p.tags||[]).map(t=>`<meta property="article:tag" content="${xesc(t)}">`).join
 <meta name="twitter:description" content="${xesc(desc)}">
 <meta name="twitter:image" content="${xesc(img)}">
 <style>body{background:#070b14;color:#e6edf7;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#22d3ee}</style>
-<script>location.replace(${JSON.stringify(target)});<\/script>
 </head><body><p><a href="${xesc(target)}">${xesc(title)}</a></p></body></html>
 `;
 }

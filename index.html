@@ -1937,7 +1937,7 @@ function route(){
   document.title=S.settings['name_'+S.lang]? S.settings['name_'+S.lang]+' | '+(S.lang==='ar'?'مقالات تقنية وبرمجة':'Tech & programming'):'Techno Fact';
   const app=$('#app');
   if(window.TFX) TFX.unmount();
-  if(h.startsWith('post-')){ r='blog'; post(h.slice(5)); }
+  if(h.startsWith('post-')){ location.replace('p/'+encodeURIComponent(h.slice(5))+'/'); return; }
   else if(h.startsWith('tag-')){ r='blog'; S.tag=h.slice(4); S.q=''; app.innerHTML=blog(); bindBlog(); }
   else if(h==='blog'){ app.innerHTML=blog(); bindBlog(); }
   else if(h==='projects') app.innerHTML=projects();

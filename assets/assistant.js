@@ -129,7 +129,7 @@
   /* ---------- built-in answers about the site ---------- */
   function has(q, words) { var n = ' ' + norm(q) + ' '; return words.some(function (w) { return n.indexOf(norm(w)) >= 0; }); }
   function siteName() { return st.settings['name_' + lang()] || L('تكنو فاكت', 'Techno Fact'); }
-  function postLink(p, label) { return '<a class="as-link" href="#post-' + esc(p.slug) + '">' + esc(label || tr(p, 'title')) + '</a>'; }
+  function postLink(p, label) { return '<a class="as-link" href="p/' + esc(p.slug) + '/">' + esc(label || tr(p, 'title')) + '</a>'; }
   function intent(q) {
     var s = st.settings, words = tokens(q).length;
     if (words <= 2 && has(q, ['مرحبا', 'السلام', 'اهلا', 'هلا', 'مساء', 'صباح', 'hi', 'hello', 'hey'])) {
