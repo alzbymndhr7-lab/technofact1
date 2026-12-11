@@ -61,7 +61,7 @@ mkdirSync(R(`p/${slug}`), { recursive: true });
 writeFileSync(R(`p/${slug}/index.html`), articlePageHTML(post, body, settings, list.filter((p) => p.status !== 'draft' && p.date <= date)));
 
 // static pages always listed in the sitemap (keep in sync with admin.html)
-const EXTRA_PAGES = ['order/','order/pricing.html','order/demos/restaurant.html','order/demos/clinic.html','order/demos/salon.html','tools/scam-message-checker/','tools/link-checker/','tools/password-leak-checker/','tools/password-checker/','tools/password-generator/','tools/qr-generator/','tools/prompt-generator/','academy/'];
+const EXTRA_PAGES = ['p/','order/','order/pricing.html','order/demos/restaurant.html','order/demos/clinic.html','order/demos/salon.html','tools/scam-message-checker/','tools/link-checker/','tools/password-leak-checker/','tools/password-checker/','tools/password-generator/','tools/qr-generator/','tools/prompt-generator/','academy/'];
 // feeds (same as admin.html siteFeeds)
 const pubs = list.filter((p) => p.status !== 'draft' && p.date <= date).sort((a, b) => b.date.localeCompare(a.date));
 const items = pubs.slice(0, 30).map((p) => `  <item><title>${xesc(p.ar?.title || p.en?.title)}</title><link>${BASE}p/${p.slug}/</link><guid>${BASE}p/${p.slug}/</guid><pubDate>${new Date(p.date + 'T09:00:00Z').toUTCString()}</pubDate><description>${xesc(p.ar?.excerpt || p.en?.excerpt)}</description></item>`).join('\n');

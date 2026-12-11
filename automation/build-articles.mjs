@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articlePageHTML } from './article-page.mjs';
+import { articlePageHTML, articlesIndexHTML } from './article-page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const R = (p) => path.join(root, p);
@@ -26,6 +26,7 @@ for (const p of live) {
 }
 // remove pages of posts that were deleted or turned back into drafts
 const keep = new Set(live.map((p) => p.slug));
-if (existsSync(R('p'))) for (const d of readdirSync(R('p'))) if (!keep.has(d)) rmSync(R(`p/${d}`), { recursive: true, force: true });
+if (existsSync(R('p'))) for (const d of readdirSync(R('p'))) if (d !== 'index.html' && !keep.has(d)) rmSync(R(`p/${d}`), { recursive: true, force: true });
 
+writeFileSync(R('p/index.html'), articlesIndexHTML(live.filter((p) => !missing.includes(p.slug)), settings));
 console.log(`article pages: ${built} built, ${changed} changed${missing.length ? `, no content for: ${missing.join(', ')}` : ''}`);

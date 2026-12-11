@@ -141,10 +141,10 @@ ${tags.map((t) => `<meta property="article:tag" content="${xesc(t)}">`).join('\n
 </head><body>
 <header><div class="wrap nav">
   <a class="logo" href="../../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
-  <nav><a href="../../#blog">المقالات</a><a class="hide-s" href="../../academy/">الدورات</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
+  <nav><a href="../">المقالات</a><a class="hide-s" href="../../academy/">الدورات</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
 </div></header>
 <main class="wrap"><article>
-  <div class="crumbs"><a href="../../">الرئيسية</a> / <a href="../../#blog">المقالات</a></div>
+  <div class="crumbs"><a href="../../">الرئيسية</a> / <a href="../">المقالات</a></div>
   <h1>${xesc(title)}</h1>
   <div class="meta"><time datetime="${xesc(p.date)}">${xesc(fmtDate(p.date))}</time><span>${mins} دقائق قراءة</span>${tags.length ? `<span class="tags">${tags.map((t) => `<a href="../../#tag-${xesc(enc(t))}">#${xesc(t)}</a>`).join('')}</span>` : ''}</div>
   ${p.cover ? `<figure class="cover" style="margin:0 0 30px"><img src="../../${xesc(p.cover)}" alt="${xesc(title)}" width="1200" height="675"></figure>` : ''}
@@ -161,6 +161,55 @@ ${renderBody(md)}
 ${rel.length ? `<section class="rel"><h2>مقالات ذات صلة</h2><ul>${rel.map((x) => `<li><a href="../${xesc(x.slug)}/"><b>${xesc(x.ar?.title || x.en?.title || x.slug)}</b> <small> — ${xesc(fmtDate(x.date))}</small></a></li>`).join('')}</ul></section>` : ''}
 </main>
 <footer><div class="wrap"><span>© ${String(p.date).slice(0, 4)} ${xesc(site)}</span><span><a href="../../">الرئيسية</a> · <a href="../../order/">اطلب موقعك</a> · <a href="../../privacy/">الخصوصية</a></span></div></footer>
+</body></html>
+`;
+}
+
+/** "All articles" page at p/index.html: one crawlable list linking every article. */
+export function articlesIndexHTML(posts, settings = {}) {
+  const site = settings.name_ar || 'تكنو فاكت';
+  const url = BASE + 'p/';
+  const title = `كل المقالات | ${site}`;
+  const desc = `جميع مقالات ${site}: شروحات تقنية، حماية الحسابات، وأخبار التقنية بالعربي.`;
+  const list = [...posts].sort((a, b) => String(b.date).localeCompare(a.date));
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, inLanguage: 'ar',
+    hasPart: list.map((p) => ({ '@type': 'BlogPosting', headline: p.ar?.title || p.en?.title || p.slug, url: BASE + `p/${p.slug}/`, datePublished: p.date })) };
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${xesc(title)}</title>
+<meta name="description" content="${xesc(desc)}">
+<link rel="canonical" href="${xesc(url)}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${xesc(site)}">
+<meta property="og:title" content="${xesc(title)}"><meta property="og:description" content="${xesc(desc)}"><meta property="og:url" content="${xesc(url)}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="${xesc(site)}" href="../rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script>try{if(localStorage.getItem('tf-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>${CSS}
+.idx-h{padding:34px 0 6px}.idx-h p{color:var(--mut);margin:0}
+.idx{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:block;padding:15px 2px;text-decoration:none}
+.idx a:hover b{color:var(--a)}
+.idx b{display:block;font-weight:500;font-size:17.5px;line-height:1.6}
+.idx span{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
+.idx small{color:var(--mut);font-size:13px}
+</style>
+</head><body>
+<header><div class="wrap nav">
+  <a class="logo" href="../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
+  <nav><a href="./">المقالات</a><a class="hide-s" href="../academy/">الدورات</a><a class="cta" href="../order/">اطلب موقعك</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="idx-h"><div class="crumbs"><a href="../">الرئيسية</a> / المقالات</div><h1>كل المقالات</h1><p>${list.length} مقالة، من الأحدث إلى الأقدم.</p></div>
+  <ul class="idx">
+${list.map((p) => `    <li><a href="${xesc(p.slug)}/"><b>${xesc(p.ar?.title || p.en?.title || p.slug)}</b>${(p.ar?.excerpt || p.en?.excerpt) ? `<span>${xesc(p.ar?.excerpt || p.en?.excerpt)}</span>` : ''}<small>${xesc(fmtDate(p.date))}</small></a></li>`).join('\n')}
+  </ul>
+</main>
+<footer><div class="wrap"><span>© ${new Date().getUTCFullYear()} ${xesc(site)}</span><span><a href="../">الرئيسية</a> · <a href="../order/">اطلب موقعك</a> · <a href="../privacy/">الخصوصية</a></span></div></footer>
 </body></html>
 `;
 }
