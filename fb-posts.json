@@ -7,6 +7,426 @@
       "id": "1519337334591628_122110836033560357",
       "at": "2026-12-11T07:00:00.000Z",
       "attempts": 1
+    },
+    "google-maps-offline": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836483560357",
+      "at": "2026-12-11T08:30:00.000Z",
+      "attempts": 1
+    },
+    "tidal-deletes-ai-songs": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836531560357",
+      "at": "2026-12-11T10:00:00.000Z",
+      "attempts": 1
+    },
+    "transfer-data-to-new-phone": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836567560357",
+      "at": "2026-12-11T11:30:00.000Z",
+      "attempts": 1
+    },
+    "microsoft-december-2026-patch-tuesday": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836603560357",
+      "at": "2026-12-11T13:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-signal-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836789560357",
+      "at": "2026-12-11T14:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-threads-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836825560357",
+      "at": "2026-12-11T16:00:00.000Z",
+      "attempts": 1
+    },
+    "review-app-permissions": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836957560357",
+      "at": "2026-12-11T17:30:00.000Z",
+      "attempts": 1
+    },
+    "bitcoin-quantum-scare-binance": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110836993560357",
+      "at": "2026-12-11T19:00:00.000Z",
+      "attempts": 1
+    },
+    "free-up-google-storage": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837065560357",
+      "at": "2026-12-11T20:00:00.000Z",
+      "attempts": 1
+    },
+    "lg-energy-solution-cyberattack": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837161560357",
+      "at": "2026-12-12T07:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-steam-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837191560357",
+      "at": "2026-12-12T08:30:00.000Z",
+      "attempts": 1
+    },
+    "screenshot-screen-record-guide": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837221560357",
+      "at": "2026-12-12T10:00:00.000Z",
+      "attempts": 1
+    },
+    "alibaba-qwen4-open-model": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837359560357",
+      "at": "2026-12-12T11:30:00.000Z",
+      "attempts": 1
+    },
+    "scan-documents-with-phone": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837437560357",
+      "at": "2026-12-12T13:00:00.000Z",
+      "attempts": 1
+    },
+    "artex-ai-hacking-tool-cia-fbi": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837485560357",
+      "at": "2026-12-12T14:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-paypal-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837551560357",
+      "at": "2026-12-12T16:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-google-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837719560357",
+      "at": "2026-12-12T17:30:00.000Z",
+      "attempts": 1
+    },
+    "windows-11-keyboard-shortcuts": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837773560357",
+      "at": "2026-12-12T19:00:00.000Z",
+      "attempts": 1
+    },
+    "nvidia-huang-admits-chip-smuggling": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837935560357",
+      "at": "2026-12-12T20:00:00.000Z",
+      "attempts": 1
+    },
+    "parental-controls-kids-phone": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110837989560357",
+      "at": "2026-12-13T07:00:00.000Z",
+      "attempts": 1
+    },
+    "nsa-post-quantum-encryption-warning": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838151560357",
+      "at": "2026-12-13T08:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-microsoft-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838199560357",
+      "at": "2026-12-13T10:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-apple-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838379560357",
+      "at": "2026-12-13T11:30:00.000Z",
+      "attempts": 1
+    },
+    "phone-translation-guide": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838439560357",
+      "at": "2026-12-13T13:00:00.000Z",
+      "attempts": 1
+    },
+    "character-ai-chats-auction": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838601560357",
+      "at": "2026-12-13T14:30:00.000Z",
+      "attempts": 1
+    },
+    "speed-up-windows-pc": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838661560357",
+      "at": "2026-12-13T16:00:00.000Z",
+      "attempts": 1
+    },
+    "anthropic-lattice-quantum-attack": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838703560357",
+      "at": "2026-12-13T17:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-discord-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838865560357",
+      "at": "2026-12-13T19:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-messenger-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838937560357",
+      "at": "2026-12-13T20:00:00.000Z",
+      "attempts": 1
+    },
+    "public-wifi-safety": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110838979560357",
+      "at": "2026-12-14T07:00:00.000Z",
+      "attempts": 1
+    },
+    "2-billion-credentials-leak": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839117560357",
+      "at": "2026-12-14T08:30:00.000Z",
+      "attempts": 1
+    },
+    "ai-chatbot-prompts-guide": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839153560357",
+      "at": "2026-12-14T10:00:00.000Z",
+      "attempts": 1
+    },
+    "durov-iphone-ios-update-warning": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839309560357",
+      "at": "2026-12-14T11:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-linkedin-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839381560357",
+      "at": "2026-12-14T13:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-gmail-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839465560357",
+      "at": "2026-12-14T14:30:00.000Z",
+      "attempts": 1
+    },
+    "find-lost-phone": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839537560357",
+      "at": "2026-12-14T16:00:00.000Z",
+      "attempts": 1
+    },
+    "fifa-cyberattack-data-breach": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839615560357",
+      "at": "2026-12-14T17:30:00.000Z",
+      "attempts": 1
+    },
+    "passkeys-guide": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839675560357",
+      "at": "2026-12-14T19:00:00.000Z",
+      "attempts": 1
+    },
+    "nvidia-halts-southeast-asia-shipments": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839837560357",
+      "at": "2026-12-14T20:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-youtube-channel": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110839897560357",
+      "at": "2026-12-15T07:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-telegram-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840077560357",
+      "at": "2026-12-15T08:30:00.000Z",
+      "attempts": 1
+    },
+    "extend-phone-battery-life": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840137560357",
+      "at": "2026-12-15T10:00:00.000Z",
+      "attempts": 1
+    },
+    "1password-breach-github": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840197560357",
+      "at": "2026-12-15T11:30:00.000Z",
+      "attempts": 1
+    },
+    "password-manager-guide": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840353560357",
+      "at": "2026-12-15T13:00:00.000Z",
+      "attempts": 1
+    },
+    "huawei-convicted-us-trial": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840407560357",
+      "at": "2026-12-15T14:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-x-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840455560357",
+      "at": "2026-12-15T16:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-snapchat-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840503560357",
+      "at": "2026-12-15T17:30:00.000Z",
+      "attempts": 1
+    },
+    "speed-up-home-wifi": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840683560357",
+      "at": "2026-12-15T19:00:00.000Z",
+      "attempts": 1
+    },
+    "nvidia-jensen-huang-reinstated": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840737560357",
+      "at": "2026-12-15T20:00:00.000Z",
+      "attempts": 1
+    },
+    "backup-your-phone": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840803560357",
+      "at": "2026-12-16T07:00:00.000Z",
+      "attempts": 1
+    },
+    "optimizely-supply-chain-attack": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840911560357",
+      "at": "2026-12-16T08:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-tiktok-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110840971560357",
+      "at": "2026-12-16T10:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-whatsapp-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841145560357",
+      "at": "2026-12-16T11:30:00.000Z",
+      "attempts": 1
+    },
+    "spot-phishing-links": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841199560357",
+      "at": "2026-12-16T13:00:00.000Z",
+      "attempts": 1
+    },
+    "meta-muse-privacy-issues": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841355560357",
+      "at": "2026-12-16T14:30:00.000Z",
+      "attempts": 1
+    },
+    "free-up-phone-storage": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841415560357",
+      "at": "2026-12-16T16:00:00.000Z",
+      "attempts": 1
+    },
+    "gemini-mac-computer-use": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841445560357",
+      "at": "2026-12-16T17:30:00.000Z",
+      "attempts": 1
+    },
+    "protect-instagram-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841565560357",
+      "at": "2026-12-16T19:00:00.000Z",
+      "attempts": 1
+    },
+    "protect-facebook-account": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841607560357",
+      "at": "2026-12-16T20:00:00.000Z",
+      "attempts": 1
+    },
+    "post-mwp90b7l": {
+      "state": "scheduled",
+      "kind": "backlog",
+      "id": "1519337334591628_122110841661560357",
+      "at": "2026-12-16T20:30:00.000Z",
+      "attempts": 1
     }
   }
 }
