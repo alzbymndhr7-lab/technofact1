@@ -1,5 +1,27 @@
 [
   {
+    "slug": "reverse-image-search",
+    "date": "2026-12-12",
+    "tags": [
+      "fact-checking",
+      "google-lens",
+      "images"
+    ],
+    "cover": "images/2026/cover-reverse-image-search.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هل هذه الصورة حقيقية؟ اكشف أصل أي صورة في دقيقة",
+      "excerpt": "تعلّم البحث العكسي عن الصور بعدسة جوجل وTinEye على الحاسوب والهاتف، واكشف الصور القديمة والمضللة قبل أن تشاركها."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-12"
+  },
+  {
     "slug": "arabic-voice-typing",
     "date": "2026-12-12",
     "tags": [
