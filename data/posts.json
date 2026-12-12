@@ -1,5 +1,27 @@
 [
   {
+    "slug": "openai-gpt-6-3-astra",
+    "date": "2026-12-12",
+    "tags": [
+      "openai",
+      "chatgpt",
+      "ai"
+    ],
+    "cover": "images/2026/cover-openai-gpt-6-3-astra.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "GPT-6.3 Astra: نموذج OpenAI الجديد يرى ويسمع ويعمل يومًا كاملًا",
+      "excerpt": "أطلقت OpenAI نموذج GPT-6.3 Astra بفهم مباشر للصوت والفيديو ووضع يعمل لساعات؛ إليك ما تغيّر ومن يستطيع استخدامه."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-12"
+  },
+  {
     "slug": "reverse-image-search",
     "date": "2026-12-12",
     "tags": [
