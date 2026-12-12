@@ -1,5 +1,27 @@
 [
   {
+    "slug": "spot-fake-online-stores",
+    "date": "2026-12-12",
+    "tags": [
+      "online-shopping",
+      "scams",
+      "security"
+    ],
+    "cover": "images/2026/cover-spot-fake-online-stores.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "متجر حقيقي أم فخ؟ كيف تكشف المتاجر الوهمية قبل أن تدفع",
+      "excerpt": "علامات تكشف المتجر الإلكتروني الوهمي، وخطوات فحصه قبل الشراء، وطرق دفع تحمي مالك، وما تفعله إن وقعت في الفخ."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-12"
+  },
+  {
     "slug": "openai-gpt-6-3-astra",
     "date": "2026-12-12",
     "tags": [
