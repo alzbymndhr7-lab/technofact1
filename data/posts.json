@@ -1,5 +1,28 @@
 [
   {
+    "slug": "arabic-voice-typing",
+    "date": "2026-12-12",
+    "tags": [
+      "voice-typing",
+      "android",
+      "iphone",
+      "productivity"
+    ],
+    "cover": "images/2026/cover-arabic-voice-typing.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اكتب بصوتك بالعربية: دليل الإملاء الصوتي على الهاتف والحاسوب",
+      "excerpt": "فعّل الكتابة بالصوت بالعربية على أندرويد وآيفون والحاسوب، وتعلّم نصائح تجعل النص أدق وأسرع من الكتابة بإصبعك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-12"
+  },
+  {
     "slug": "uk-probes-meta-whatsapp-ai-agents",
     "date": "2026-12-11",
     "tags": [
