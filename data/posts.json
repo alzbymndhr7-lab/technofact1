@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ai-attacks-us-unemployment-systems",
+    "date": "2026-12-13",
+    "tags": [
+      "ai",
+      "cybersecurity",
+      "fraud"
+    ],
+    "cover": "images/2026/cover-ai-attacks-us-unemployment-systems.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هجمات بالذكاء الاصطناعي تضرب أنظمة البطالة في 17 ولاية أمريكية",
+      "excerpt": "موجة هجمات تستعين بالذكاء الاصطناعي تضرب أنظمة إعانات البطالة الأمريكية، وماريلاند تعلن الطوارئ. ماذا حدث وكيف تحمي حساباتك؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-13"
+  },
+  {
     "slug": "recover-hacked-whatsapp-account",
     "date": "2026-12-13",
     "tags": [
