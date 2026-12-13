@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-whatsapp-account",
+    "date": "2026-12-13",
+    "tags": [
+      "whatsapp",
+      "security",
+      "hacked-account"
+    ],
+    "cover": "images/2026/cover-recover-hacked-whatsapp-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اختُرق حسابك على واتساب؟ هكذا تستعيده وتطرد المخترق",
+      "excerpt": "خطوات عملية لاستعادة حساب واتساب المسروق: إعادة تسجيل الرقم، ورمز التحقق بخطوتين، والأجهزة المرتبطة، ومنع تكرار الاختراق."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-13"
+  },
+  {
     "slug": "recover-hacked-instagram-account",
     "date": "2026-12-12",
     "tags": [
