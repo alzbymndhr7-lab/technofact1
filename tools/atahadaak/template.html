@@ -20,7 +20,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Cairo','Noto C
 .opt .ic{position:absolute;right:auto;left:30px;font-size:130px;line-height:1;font-family:'Noto Color Emoji'}
 .opt .tx{flex:1;text-align:center}
 .opt.ok{background:#22d36b;color:#fff;box-shadow:0 14px 0 #128a43;transform:scale(1.04)}
-.opt.ok .tx:after{content:" ✅";font-family:'Noto Color Emoji'}
+.opt.ok:after{content:"✅";position:absolute;right:34px;font-size:70px;font-family:'Noto Color Emoji'}
+.opt.ok{padding-right:130px}
+.opt .tx{white-space:nowrap}
 .opt.no{opacity:.35}
 .cta{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:54px;text-shadow:0 5px 0 rgba(0,0,0,.3)}
 .cta span{font-family:'Noto Color Emoji'}
@@ -47,7 +49,8 @@ function render(s){
   } else timer=`<div class="timer" style="visibility:hidden"><div class="bar"></div><div class="num">0</div></div>`;
   const opts=s.opts.map((o,i)=>{
     let c='opt'; if(s.reveal){c+= i===s.ans?' ok':' no';}
-    return `<div class="${c}"><div class="ic">${o[1]}</div><div class="tx">${o[0]}</div></div>`}).join('');
+    const L=[...o[0]].length, fs=L>15?52:L>12?60:L>10?68:76;
+    return `<div class="${c}"><div class="ic">${o[1]}</div><div class="tx" style="font-size:${fs}px">${o[0]}</div></div>`}).join('');
   r.innerHTML=`<div class="wrap"><div class="brand">قناة اتحداك</div><div class="count">${s.count||''}</div>
   <div class="qbox"><div>${E(s.q)}</div></div>${timer}<div class="opts">${opts}</div>
   ${s.fact&&s.reveal?`<div class="fact">💡 ${s.fact}</div>`:''}</div>
