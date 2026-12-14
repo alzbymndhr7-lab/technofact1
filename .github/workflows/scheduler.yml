@@ -1,7 +1,16 @@
 name: social-scheduler
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # GitHub skips most "every 10 minutes" runs, so wake up right after each
+    # posting slot (12:00, 17:00, 20:00 Amman = 09:00, 14:00, 17:00 UTC),
+    # off the busy top of the hour, plus a fallback every 3 hours.
+    - cron: "4 9 * * *"
+    - cron: "19 9 * * *"
+    - cron: "4 14 * * *"
+    - cron: "19 14 * * *"
+    - cron: "4 17 * * *"
+    - cron: "19 17 * * *"
+    - cron: "41 */3 * * *"
   workflow_dispatch:
     inputs:
       check:
