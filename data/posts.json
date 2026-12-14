@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-tiktok-account",
+    "date": "2026-12-14",
+    "tags": [
+      "tiktok",
+      "security",
+      "hacked-account"
+    ],
+    "cover": "images/2026/cover-recover-hacked-tiktok-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حسابك على تيك توك مخترق؟ هكذا تستعيده وتحميه",
+      "excerpt": "خطوات عملية لاستعادة حساب تيك توك المخترق وطرد المخترق من كل الأجهزة، ثم تفعيل الحماية حتى لا يتكرر الأمر."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-14"
+  },
+  {
     "slug": "wipe-phone-before-selling",
     "date": "2026-12-14",
     "tags": [
