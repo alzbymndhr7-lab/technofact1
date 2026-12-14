@@ -1,5 +1,27 @@
 [
   {
+    "slug": "wipe-phone-before-selling",
+    "date": "2026-12-14",
+    "tags": [
+      "android",
+      "iphone",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-wipe-phone-before-selling.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "قبل أن تبيع هاتفك القديم: امسح بياناتك بالطريقة الصحيحة",
+      "excerpt": "خطوات مرتبة لآيفون وأندرويد: انسخ بياناتك، اخرج من حساباتك، ثم امسح الهاتف ليصل إلى المشتري نظيفًا وجاهزًا للعمل."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-14"
+  },
+  {
     "slug": "azure-meta-outages-dec-14",
     "date": "2026-12-14",
     "tags": [
