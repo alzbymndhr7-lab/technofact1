@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟ | تكنو فاكت</title>
+<meta name="description" content="عطل في سحابة مايكروسوفت أوقف خدمات ورحلات طيران، ثم تعطلت تطبيقات ميتا. ما الذي نعرفه، وهل بينهما صلة، وكيف تتصرف؟">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/p/azure-meta-outages-dec-14/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="تكنو فاكت">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟">
+<meta property="og:description" content="عطل في سحابة مايكروسوفت أوقف خدمات ورحلات طيران، ثم تعطلت تطبيقات ميتا. ما الذي نعرفه، وهل بينهما صلة، وكيف تتصرف؟">
+<meta property="og:url" content="https://alzbymndhr7-lab.github.io/technofact1/p/azure-meta-outages-dec-14/">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/2026/cover-azure-meta-outages-dec-14.webp">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="article:tag" content="outage">
+<meta property="article:tag" content="azure">
+<meta property="article:tag" content="meta">
+<meta property="article:tag" content="whatsapp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟">
+<meta name="twitter:description" content="عطل في سحابة مايكروسوفت أوقف خدمات ورحلات طيران، ثم تعطلت تطبيقات ميتا. ما الذي نعرفه، وهل بينهما صلة، وكيف تتصرف؟">
+<meta name="twitter:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/2026/cover-azure-meta-outages-dec-14.webp">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="تكنو فاكت" href="../../rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟","description":"عطل في سحابة مايكروسوفت أوقف خدمات ورحلات طيران، ثم تعطلت تطبيقات ميتا. ما الذي نعرفه، وهل بينهما صلة، وكيف تتصرف؟","image":["https://alzbymndhr7-lab.github.io/technofact1/images/2026/cover-azure-meta-outages-dec-14.webp"],"datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"ar","mainEntityOfPage":"https://alzbymndhr7-lab.github.io/technofact1/p/azure-meta-outages-dec-14/","keywords":"outage, azure, meta, whatsapp","author":{"@type":"Organization","name":"تكنو فاكت","url":"https://alzbymndhr7-lab.github.io/technofact1/"},"publisher":{"@type":"Organization","name":"تكنو فاكت","url":"https://alzbymndhr7-lab.github.io/technofact1/","logo":{"@type":"ImageObject","url":"https://alzbymndhr7-lab.github.io/technofact1/favicon.png"}}}</script>
+<script>try{if(localStorage.getItem('tf-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>
+:root{--bg:#07051a;--card:#0e0b2c;--line:#211c55;--ink:#eef0ff;--mut:#a3a0d6;--a:#19f0ff;--aink:#05031a;
+  --ff:'IBM Plex Sans Arabic',system-ui,sans-serif;--ffd:'Reem Kufi','IBM Plex Sans Arabic',system-ui,sans-serif;--ffm:'JetBrains Mono',ui-monospace,monospace}
+html[data-theme=light]{--bg:#f4f2ff;--card:#fff;--line:#ddd8f7;--ink:#140f3a;--mut:#5d5891;--a:#007a99;--aink:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:17px;line-height:1.85}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--ffd);font-weight:700;font-size:19px}
+.logo .mk{direction:ltr;unicode-bidi:isolate;font-family:var(--ffm);font-size:13px;color:var(--a);border:1px solid var(--line);border-radius:8px;padding:3px 7px}
+.nav nav{display:flex;gap:18px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mut)}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.cta{color:var(--a)}
+@media (max-width:560px){.nav nav a.hide-s{display:none}}
+article{padding:34px 0 10px}
+.crumbs{font-size:14px;color:var(--mut);margin-bottom:14px}
+.crumbs a{text-decoration:none;color:var(--mut)}
+.crumbs a:hover{color:var(--a)}
+h1{font-family:var(--ffd);font-size:clamp(28px,5.4vw,40px);line-height:1.35;margin:0 0 14px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14.5px;margin-bottom:24px}
+.meta .tags a{direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--a);text-decoration:none;margin-inline-end:8px;font-family:var(--ffm);font-size:13px}
+.cover{margin:0 0 30px;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--card)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.prose{font-size:18px;line-height:1.95}
+.prose h2{font-family:var(--ffd);font-size:26px;line-height:1.4;margin:42px 0 12px}
+.prose h3{font-size:21px;margin:30px 0 10px}
+.prose p{margin:0 0 18px}
+.prose a{color:var(--a);text-underline-offset:4px;text-decoration-thickness:1px}
+.prose ul,.prose ol{padding-inline-start:24px;margin:0 0 18px}
+.prose li{margin:6px 0}
+.prose li::marker{color:var(--a)}
+.prose blockquote{margin:24px 0;padding:12px 18px;border-inline-start:3px solid var(--a);background:var(--card);border-radius:10px}
+.prose blockquote p:last-child{margin:0}
+.prose img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.prose code{font-family:var(--ffm);font-size:.86em;background:var(--card);border:1px solid var(--line);padding:2px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+.prose pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;direction:ltr;text-align:left}
+.prose pre code{border:0;padding:0;background:none}
+.prose table{width:100%;border-collapse:collapse;margin:22px 0;font-size:16px;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid var(--line);padding:9px 13px;text-align:start}
+.prose th{background:var(--card)}
+.prose hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px}
+.share span{color:var(--mut);margin-inline-end:4px}
+.share a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.share a:hover{border-color:var(--a);color:var(--a)}
+.more{margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.more p{margin:0;color:var(--mut);font-size:15.5px}
+.btn{display:inline-block;background:var(--a);color:var(--aink);text-decoration:none;font-weight:700;border-radius:10px;padding:9px 18px;font-size:15px}
+.rel{margin:44px 0 0}
+.rel h2{font-family:var(--ffd);font-size:22px;margin:0 0 14px}
+.rel ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rel li{border-bottom:1px solid var(--line)}
+.rel a{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;text-decoration:none}
+.rel a:hover b{color:var(--a)}
+.rel b{font-weight:500}
+.rel small{color:var(--mut);white-space:nowrap;font-size:13.5px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--a)}
+</style>
+</head><body>
+<header><div class="wrap nav">
+  <a class="logo" href="../../"><span class="mk">&lt;TF/&gt;</span>تكنو فاكت</a>
+  <nav><a href="../">المقالات</a><a class="hide-s" href="../../academy/">الدورات</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
+</div></header>
+<main class="wrap"><article>
+  <div class="crumbs"><a href="../../">الرئيسية</a> / <a href="../">المقالات</a></div>
+  <h1>ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟</h1>
+  <div class="meta"><time datetime="2026-12-14">14 كانون الأول 2026</time><span>6 دقائق قراءة</span><span class="tags"><a href="../../#tag-outage">#outage</a><a href="../../#tag-azure">#azure</a><a href="../../#tag-meta">#meta</a><a href="../../#tag-whatsapp">#whatsapp</a></span></div>
+  <figure class="cover" style="margin:0 0 30px"><img src="../../images/2026/cover-azure-meta-outages-dec-14.webp" alt="ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟" width="1200" height="675"></figure>
+  <div class="prose">
+<p>في ليلة واحدة، بين 13 و14 ديسمبر 2026، تعطّلت خدمتان يعتمد عليهما مئات الملايين حول العالم: سحابة مايكروسوفت <strong>Azure</strong> أولًا، ثم تطبيقات ميتا <strong>واتساب وإنستغرام وفيسبوك</strong>. كثيرون ربطوا الحادثين ببعضهما، لكن الصورة أدق من ذلك. في هذا المقال نشرح ما حدث في كل منهما، وما الذي أكّدته الشركتان وما لم تؤكداه، ولماذا يهمك ذلك حتى لو لم تكن مبرمجًا.</p>
+<h2>ماذا حدث في سحابة مايكروسوفت Azure؟</h2>
+<p>بدأت المشكلة نحو الساعة <strong>17:30 بتوقيت غرينتش يوم 13 ديسمبر</strong>، بحسب صفحة حالة Azure الرسمية. أصاب العطل جزءًا من البنية التي تشغّل خدمة <strong>Azure Storage</strong>، أي التخزين السحابي الذي تحفظ فيه الشركات ملفاتها وبياناتها، وذلك في مناطق متعددة حول العالم، وإن لم تتأثر كل حسابات التخزين في تلك المناطق.</p>
+<p>المشكلة لم تبقَ في التخزين وحده. فكثير من خدمات Azure الأخرى مبنية فوقه، لذلك تأثرت معه قائمة طويلة، منها:</p>
+<ul>
+<li><strong>الأجهزة الافتراضية</strong> (Virtual Machines) التي تشغّل مواقع وتطبيقات الشركات.</li>
+<li><strong>قواعد البيانات</strong> مثل Azure SQL Database وCosmos DB.</li>
+<li><strong>خزنة المفاتيح</strong> Key Vault التي تحفظ كلمات السر والشهادات الرقمية للتطبيقات.</li>
+<li>خدمات أخرى مثل النسخ الاحتياطي Azure Backup وتطبيقات الويب Web Apps وناقلات الرسائل Service Bus وEvent Hubs.</li>
+</ul>
+<h3>ما السبب بحسب مايكروسوفت؟</h3>
+<p>قالت مايكروسوفت إن الأعطال بدأت في مكوّن برمجي يُسمّى <strong>Host Agent</strong> (ويُعرف أيضًا باسم RDAgent)، وهو برنامج صغير يعمل على الخوادم ويدير صحتها. كان هذا البرنامج يتوقف فجأة أو يفشل في الإقلاع، فتُعلَّم الخوادم بأنها غير سليمة وتخرج من الخدمة. وأشارت التحقيقات الأولية إلى <strong>تلف في الذاكرة</strong> داخل هذا المكوّن، مع الاشتباه في تغيير برمجي أو إعدادي حديث، لكن الشركة أوضحت أنها لم تحدد بعد التغيير المسؤول بدقة.</p>
+<p>والأهم للمستخدمين: قالت مايكروسوفت إنها <strong>لم تجد أي دليل على هجوم إلكتروني</strong>. أي أن ما حدث خلل تقني داخلي، لا اختراق.</p>
+<h3>كيف عادت الخدمة؟</h3>
+<p>أوقفت مايكروسوفت عمليات النشر الجديدة لمنع سقوط خوادم إضافية، ثم طبّقت إجراء استعادة يعيد تشغيل هذا المكوّن ويصفّر حالة الخادم دون إعادة تشغيله بالكامل. وبحسب ما نقله موقع Business Standard عن تحديثات مايكروسوفت، استُعيد نحو <strong>97.8%</strong> من خوادم التخزين المتأثرة في الساعات الأولى من صباح 14 ديسمبر، ثم أعلنت الشركة لاحقًا أن معدلات الفشل عادت إلى طبيعتها. واستمر العطل إجمالًا أكثر من 11 ساعة. وتعهدت مايكروسوفت بنشر مراجعة أولية للحادث خلال 72 ساعة من الحل الكامل، ثم تقرير نهائي.</p>
+<h3>أثر ملموس خارج عالم التقنية</h3>
+<p>لم يكن العطل مشكلة للمهندسين وحدهم. في الهند مثلًا، أعلنت شركة الطيران <strong>إنديغو</strong> إلغاء أكثر من <strong>270 رحلة</strong> يوم 14 ديسمبر، واضطر موظفون في بعض المطارات إلى إصدار بطاقات الصعود يدويًا. هذا مثال واضح على أن عطلًا في سحابة واحدة قد يوقف أعمالًا لا علاقة ظاهرة لها بالتقنية.</p>
+<h2>ثم سقط واتساب وإنستغرام وفيسبوك</h2>
+<p>بعد ساعات، وتحديدًا قرابة منتصف ليل الأحد بتوقيت شرق الولايات المتحدة (صباح الاثنين 14 ديسمبر في آسيا والشرق الأوسط)، بدأت بلاغات المستخدمين تتصاعد عن مشكلات في تطبيقات ميتا. صفحة حالة ميتا للأعمال حدّدت بداية المشكلات عند <strong>9:20 صباحًا بتوقيت الهند</strong>، أي نحو 03:50 بتوقيت غرينتش.</p>
+<p>أبرز ما اشتكى منه المستخدمون:</p>
+<ol>
+<li><strong>واتساب:</strong> تعذّر إرسال الصور والفيديو والملصقات، وأحيانًا الرسائل نفسها، ومشكلات في اتصال واتساب ويب والأجهزة المرتبطة.</li>
+<li><strong>إنستغرام:</strong> رسالة &quot;حدث خطأ ما&quot; عند فتح الصفحة الرئيسية، وتعذّر نشر المنشورات.</li>
+<li><strong>فيسبوك وماسنجر:</strong> صفحة أخبار لا تُحمَّل ومشكلات في النشر.</li>
+<li><strong>أدوات الأعمال:</strong> أقرّت ميتا على صفحة حالتها باضطرابات كبيرة في <strong>واجهة WhatsApp Business API</strong> وفي <strong>مدير الإعلانات</strong> Ads Manager، مع تأكيدها أن عرض الإعلانات نفسه لم يتأثر.</li>
+</ol>
+<p>على موقع Downdetector الذي يجمع بلاغات المستخدمين، تجاوزت بلاغات إنستغرام في الولايات المتحدة <strong>32,900 بلاغ</strong> بحسب ما نقلته رويترز، فيما تجاوزت بلاغات واتساب في الهند 11 ألفًا. وتذكّر هذه الأرقام بأنها عدد البلاغات لا عدد المتأثرين الفعلي، فالمتأثرون عادة أكثر بكثير.</p>
+<h3>هل كان السبب عطل Azure؟</h3>
+<p>هذا هو السؤال الذي انتشر على مواقع التواصل، والإجابة الصادقة: <strong>لا يوجد دليل على ذلك</strong>. ميتا تعتمد أساسًا على مراكز بياناتها الخاصة، ولم تربط أي من الشركتين بين الحادثين، والتقارير التقنية التي تابعت الحادثين أكدت غياب أي صلة مثبتة بينهما. كما لم تظهر أي أدلة علنية على هجوم إلكتروني ضد ميتا.</p>
+<p>وحتى وقت كتابة هذه السطور، لم تنشر ميتا شرحًا رسميًا مفصلًا لسبب العطل، رغم أن بعض التقارير تحدثت عن عودة الخدمات تدريجيًا. لذلك ننصح بالحذر من أي منشور يدّعي معرفة &quot;السبب الحقيقي&quot; قبل صدور بيان رسمي.</p>
+<h2>لماذا يهمك هذا كقارئ عربي؟</h2>
+<p>واتساب في كثير من الدول العربية ليس مجرد تطبيق دردشة؛ إنه وسيلة تواصل العائلة، وقناة خدمة العملاء للمتاجر والعيادات، وأداة عمل يومية لكثير من المشاريع الصغيرة. وكثير من الشركات والجهات في المنطقة تستضيف أنظمتها على سحابات عالمية مثل Azure. ما حدث يذكّرنا بثلاث حقائق:</p>
+<ul>
+<li><strong>الإنترنت أكثر مركزية مما نظن.</strong> عطل في مكوّن برمجي صغير داخل شركة واحدة قد يوقف رحلات طيران في بلد آخر.</li>
+<li><strong>الأعطال لا تعني بالضرورة اختراقًا.</strong> معظم الانقطاعات الكبيرة سببها أخطاء تقنية أو تحديثات خاطئة.</li>
+<li><strong>فترات الأعطال موسم للمحتالين.</strong> عند كل انقطاع كبير تنتشر رسائل مزيفة تَعِد بـ&quot;إصلاح الحساب&quot; أو &quot;تفعيل النسخة الجديدة&quot;.</li>
+</ul>
+<h2>ماذا تفعل عندما يتعطل تطبيق تعتمد عليه؟</h2>
+<ol>
+<li><strong>تأكد أن المشكلة عامة لا عندك.</strong> راجع مواقع رصد الأعطال أو الحسابات الرسمية للخدمة قبل أن تحذف التطبيق أو تعيد ضبط هاتفك.</li>
+<li><strong>لا تحذف التطبيق ولا تسجّل خروجك أثناء العطل.</strong> قد تجد صعوبة في الدخول مجددًا ما دامت خوادم التحقق مضطربة، وقد تخسر محادثات لم تُنسخ احتياطيًا.</li>
+<li><strong>تجاهل أي رسالة تطلب رمز التحقق أو بياناتك</strong> بحجة إصلاح العطل. لا واتساب ولا ميتا ترسلان مثل هذه الطلبات.</li>
+<li><strong>لا تحمّل &quot;نسخًا معدّلة&quot;</strong> من واتساب أو إنستغرام يُروَّج لها على أنها تعمل رغم العطل؛ فهي باب شائع لسرقة الحسابات.</li>
+<li><strong>جهّز بديلًا للتواصل المهم:</strong> رسائل SMS العادية، أو الاتصال الهاتفي، أو تطبيق مراسلة آخر للحالات العاجلة.</li>
+</ol>
+<h3>إن كنت صاحب عمل</h3>
+<ul>
+<li>لا تجعل كل تواصلك مع العملاء عبر قناة واحدة؛ احتفظ برقم هاتف وبريد إلكتروني ظاهرَين.</li>
+<li>إن كانت أنظمتك على السحابة، راجع مع فريقك التقني خطة النسخ الاحتياطي والتوزيع على أكثر من منطقة جغرافية، فمايكروسوفت نفسها نصحت عملاءها بمراجعة خيارات التخزين المكرر جغرافيًا والتحقق من سلامة المنطقة البديلة قبل الانتقال إليها.</li>
+</ul>
+<h2>الخلاصة</h2>
+<p>ليلة 13 إلى 14 ديسمبر شهدت عطلين كبيرين منفصلين على الأرجح: الأول في سحابة Azure بسبب خلل برمجي أكدت مايكروسوفت أنه ليس هجومًا، والثاني في تطبيقات ميتا دون سبب رسمي معلن حتى الآن. الدرس العملي بسيط: تحقق قبل أن تقلق، لا تثق في الرسائل التي تستغل الأعطال، واحتفظ دائمًا بطريقة بديلة للتواصل.</p>
+<h2>أدوات مجانية تساعدك</h2>
+<ul>
+<li><a href="https://alzbymndhr7-lab.github.io/technofact1/tools/scam-message-checker/">فاحص رسائل الاحتيال</a> — اكشف علامات النصب في أي رسالة وصلتك.</li>
+<li><a href="https://alzbymndhr7-lab.github.io/technofact1/tools/link-checker/">هل هذا الرابط مشبوه؟</a> — افحص أي رابط قبل أن تضغط عليه.</li>
+</ul>
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://azure.status.microsoft/en-us/status?service=storage" target="_blank" rel="noopener">صفحة حالة Microsoft Azure (خدمة التخزين)</a></li>
+<li><a href="https://www.business-standard.com/technology/tech-news/microsoft-azure-outage-meta-apps-down-what-happened-what-s-working-now-126121400332_1.html" target="_blank" rel="noopener">Business Standard: عطل Azure وتطبيقات ميتا، ما الذي حدث</a></li>
+<li><a href="https://www.businesstoday.in/technology/news/story/meta-outage-hits-whatsapp-instagram-and-facebook-thousands-of-users-report-global-disruption-573026-2026-12-14" target="_blank" rel="noopener">Business Today: عطل ميتا يضرب واتساب وإنستغرام وفيسبوك</a></li>
+<li><a href="https://www.talkandroid.com/539392-whatsapp-instagram-facebook-down-meta-outage/" target="_blank" rel="noopener">Talk Android: تعطل واتساب وإنستغرام وفيسبوك عالميًا</a></li>
+<li><a href="https://cybersecuritynews.com/meta-outage/" target="_blank" rel="noopener">Cyber Security News: عطل خدمات ميتا</a></li>
+<li><a href="https://thecybersecguru.com/news/meta-outage-december-14-2026-instagram-whatsapp-facebook/" target="_blank" rel="noopener">The Cyber Sec Guru: تحليل عطل ميتا في 14 ديسمبر</a></li>
+</ul>
+
+  </div>
+  <div class="share"><span>شارك المقال:</span>
+    <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Falzbymndhr7-lab.github.io%2Ftechnofact1%2Fp%2Fazure-meta-outages-dec-14%2F">فيسبوك</a>
+    <a target="_blank" rel="noopener" href="https://wa.me/?text=%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%3A%20%D8%AA%D9%88%D9%82%D9%81%20Azure%20%D8%AB%D9%85%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%88%D8%A5%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%D8%8C%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AD%D8%AF%D8%AB%D8%9F%20https%3A%2F%2Falzbymndhr7-lab.github.io%2Ftechnofact1%2Fp%2Fazure-meta-outages-dec-14%2F">واتساب</a>
+    <a target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Falzbymndhr7-lab.github.io%2Ftechnofact1%2Fp%2Fazure-meta-outages-dec-14%2F&amp;text=%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%3A%20%D8%AA%D9%88%D9%82%D9%81%20Azure%20%D8%AB%D9%85%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%88%D8%A5%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%D8%8C%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AD%D8%AF%D8%AB%D8%9F">تيليغرام</a>
+    <a target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B7%D8%A7%D9%84%3A%20%D8%AA%D9%88%D9%82%D9%81%20Azure%20%D8%AB%D9%85%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D9%88%D8%A5%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85%D8%8C%20%D9%85%D8%A7%D8%B0%D8%A7%20%D8%AD%D8%AF%D8%AB%D8%9F&amp;url=https%3A%2F%2Falzbymndhr7-lab.github.io%2Ftechnofact1%2Fp%2Fazure-meta-outages-dec-14%2F">X</a>
+  </div>
+</article>
+<section class="rel"><h2>مقالات ذات صلة</h2><ul><li><a href="../uk-probes-meta-whatsapp-ai-agents/"><b>بريطانيا تحقق مع ميتا: لماذا طُردت المساعدات الذكية من واتساب؟</b> <small> — 11 كانون الأول 2026</small></a></li><li><a href="../recover-hacked-whatsapp-account/"><b>اختُرق حسابك على واتساب؟ هكذا تستعيده وتطرد المخترق</b> <small> — 13 كانون الأول 2026</small></a></li><li><a href="../protect-threads-account/"><b>كيف تحمي حسابك على ثريدز من الاختراق: دليل خطوة بخطوة</b> <small> — 8 كانون الأول 2026</small></a></li><li><a href="../protect-whatsapp-account/"><b>كيف تحمي حسابك على واتساب من السرقة؟ دليل خطوة بخطوة</b> <small> — 22 تشرين الثاني 2026</small></a></li></ul></section>
+</main>
+<footer><div class="wrap"><span>© 2026 تكنو فاكت</span><span><a href="../../">الرئيسية</a> · <a href="../../order/">اطلب موقعك</a> · <a href="../../privacy/">الخصوصية</a></span></div></footer>
+</body></html>

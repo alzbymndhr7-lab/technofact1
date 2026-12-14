@@ -1,5 +1,28 @@
 [
   {
+    "slug": "azure-meta-outages-dec-14",
+    "date": "2026-12-14",
+    "tags": [
+      "outage",
+      "azure",
+      "meta",
+      "whatsapp"
+    ],
+    "cover": "images/2026/cover-azure-meta-outages-dec-14.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ليلة الأعطال: توقف Azure ثم واتساب وإنستغرام، ماذا حدث؟",
+      "excerpt": "عطل في سحابة مايكروسوفت أوقف خدمات ورحلات طيران، ثم تعطلت تطبيقات ميتا. ما الذي نعرفه، وهل بينهما صلة، وكيف تتصرف؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-14"
+  },
+  {
     "slug": "ai-attacks-us-unemployment-systems",
     "date": "2026-12-13",
     "tags": [
