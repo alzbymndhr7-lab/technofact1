@@ -11,6 +11,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 button,input{font-family:inherit}
+input{user-select:text;-webkit-user-select:text;touch-action:auto}
 #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
 #cam.mirror{transform:scaleX(-1)}
 #env{position:fixed;inset:0;width:100%;height:100%;display:none}
@@ -394,7 +395,13 @@ launch.querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.app));
 let ytP=null;
 function loadYT(){ if(!ytP) ytP=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}); return ytP }
 function ytId(s){s=(s||'').trim();const m=s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(s)?s:null)}
-async function paste(inp){try{inp.value=await navigator.clipboard.readText()}catch{toast('اضغط «لصق» بإصبعك مش بالقرص');inp.focus()}}
+async function paste(inp){
+  let t='';
+  try{ if(navigator.clipboard&&navigator.clipboard.readText) t=await navigator.clipboard.readText() }catch(e){}
+  if(t){ inp.value=t.trim(); inp.dispatchEvent(new Event('input')); return }
+  inp.focus(); try{inp.select()}catch{}
+  toast('اضغط مطوّل داخل خانة الرابط واختار «لصق»',4000);
+}
 
 const APPS={
   yt:{t:'يوتيوب',w:560,h:420,
@@ -404,6 +411,7 @@ const APPS={
     init(b){
       let pl=null; const inp=b.querySelector('.url'), ph=b.querySelector('.ph');
       b.querySelector('.ps').onclick=()=>paste(inp);
+      let last='';inp.addEventListener('input',()=>{const id=ytId(inp.value);if(id&&id!==last){last=id;b.querySelector('.go').click()}});
       b.querySelector('.go').onclick=async()=>{
         const id=ytId(inp.value); if(!id){ph.textContent='الرابط مش واضح — جرّب تنسخه من زر «مشاركة» بيوتيوب';return}
         ph.textContent='جاري التحميل…'; await loadYT();
