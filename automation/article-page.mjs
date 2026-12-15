@@ -160,7 +160,7 @@ ${renderBody(md)}
 </article>
 ${rel.length ? `<section class="rel"><h2>مقالات ذات صلة</h2><ul>${rel.map((x) => `<li><a href="../${xesc(x.slug)}/"><b>${xesc(x.ar?.title || x.en?.title || x.slug)}</b> <small> — ${xesc(fmtDate(x.date))}</small></a></li>`).join('')}</ul></section>` : ''}
 </main>
-<footer><div class="wrap"><span>© ${String(p.date).slice(0, 4)} ${xesc(site)}</span><span><a href="../../">الرئيسية</a> · <a href="../../order/">اطلب موقعك</a> · <a href="../../privacy/">الخصوصية</a></span></div></footer>
+<footer><div class="wrap"><span>© ${String(p.date).slice(0, 4)} ${xesc(site)}</span><span><a href="../../">الرئيسية</a> · <a href="../../order/">اطلب موقعك</a> · <a href="../../about/">من نحن</a> · <a href="../../contact/">اتصل بنا</a> · <a href="../../privacy/">الخصوصية</a></span></div></footer>
 </body></html>
 `;
 }
@@ -209,7 +209,7 @@ export function articlesIndexHTML(posts, settings = {}) {
 ${list.map((p) => `    <li><a href="${xesc(p.slug)}/"><b>${xesc(p.ar?.title || p.en?.title || p.slug)}</b>${(p.ar?.excerpt || p.en?.excerpt) ? `<span>${xesc(p.ar?.excerpt || p.en?.excerpt)}</span>` : ''}<small>${xesc(fmtDate(p.date))}</small></a></li>`).join('\n')}
   </ul>
 </main>
-<footer><div class="wrap"><span>© ${new Date().getUTCFullYear()} ${xesc(site)}</span><span><a href="../">الرئيسية</a> · <a href="../order/">اطلب موقعك</a> · <a href="../privacy/">الخصوصية</a></span></div></footer>
+<footer><div class="wrap"><span>© ${new Date().getUTCFullYear()} ${xesc(site)}</span><span><a href="../">الرئيسية</a> · <a href="../order/">اطلب موقعك</a> · <a href="../about/">من نحن</a> · <a href="../contact/">اتصل بنا</a> · <a href="../privacy/">الخصوصية</a></span></div></footer>
 </body></html>
 `;
 }
