@@ -1,5 +1,27 @@
 [
   {
+    "slug": "fix-iphone-overheating",
+    "date": "2026-12-15",
+    "tags": [
+      "iphone",
+      "battery",
+      "ios"
+    ],
+    "cover": "images/2026/cover-fix-iphone-overheating.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حل مشكلة حرارة الآيفون: لماذا يسخن وكيف تبرّده بأمان؟",
+      "excerpt": "حل مشكلة حرارة الايفون: افصل الشاحن وانزع الغطاء وأبعده عن الشمس، ثم اكشف التطبيق أو البطارية المسؤولة عن السخونة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-15"
+  },
+  {
     "slug": "ios-27-3-update",
     "date": "2026-12-15",
     "tags": [
