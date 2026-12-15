@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-snapchat-account",
+    "date": "2026-12-15",
+    "tags": [
+      "snapchat",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-snapchat-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب سناب شات بدون إيميل ورقم جوال: ما الذي ينجح؟",
+      "excerpt": "استرجاع حساب سناب شات بدون إيميل ورقم جوال معًا غير متاح رسميًا، لكن يكفيك أحدهما، وهناك خطوات أخرى تستحق التجربة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-15"
+  },
+  {
     "slug": "recover-hacked-tiktok-account",
     "date": "2026-12-14",
     "tags": [
