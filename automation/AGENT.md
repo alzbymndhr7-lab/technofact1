@@ -16,9 +16,14 @@ The owner wants every article to target real Google searches by Arab users, so i
    Use 6–10 seeds that fit the run's category, for example:
    - security: `كيف احمي حساب`, `كيف استرجع حساب`, `اختراق حساب`, `رسالة احتيال`, `تفعيل التحقق بخطوتين`, `<app name> مخترق`
    - news / pick: `كيف`, `طريقة`, `افضل تطبيق`, `مشكلة`, `حل مشكلة`, `ليش الموبايل`, `ما هو`, `شات جي بي تي`, `ايفون`, `سامسونج`, `واتساب`
-   Also try `gl=sa` and `gl=eg` for one or two seeds to cover the Gulf and Egypt.
+   Also repeat 2–3 seeds with `gl=iq`, `gl=eg`, `gl=sy` and `gl=sa` (the owner's audience: Jordan, Iraq,
+   Egypt, Syria and the Gulf).
 2. **Google Trends** (optional, if it loads): WebFetch `https://trends.google.com/trending/rss?geo=JO`
-   (and `geo=SA`). Use only tech-related trends (apps, phones, AI, outages, scams, updates); ignore sports,
+   and the same with `geo=IQ`, `geo=EG`, `geo=SY`, `geo=SA`. In the owner's checks (Dec 2026) the tech
+   trends in these countries were mostly phones (Samsung Galaxy, vivo, iPhone), iOS updates, phone
+   overheating («حرارة»), Instagram and Google. A trending word is short (e.g. «حرارة»): turn it into the
+   full question people ask by running it through autocomplete (e.g. «حرارة الايفون» → «حل مشكلة حرارة
+   الايفون») and write the evergreen how-to, not just the news. Use only tech-related trends (apps, phones, AI, outages, scams, updates); ignore sports,
    celebrities and politics. If it does not load, continue with autocomplete only — never stop the run for it.
 3. Choose ONE exact search phrase (the "target query") that: fits the run's category, was actually returned
    by autocomplete/Trends in this run, and is not already answered by an article on the site (check
