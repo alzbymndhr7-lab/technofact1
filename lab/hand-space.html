@@ -24,7 +24,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 #toast.show{opacity:1}
 
 /* windows (3D) */
-.win{background:#f5f5f7;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
+.win{position:absolute;left:0;top:0;transform-origin:0 0;direction:rtl;background:#f5f5f7;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
 .win.grab{outline:4px solid var(--acc)}
 .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;font-weight:600;font-size:16px}
 .bar span{flex:1;padding:0 4px}
@@ -102,7 +102,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 <body>
 <video id="cam" playsinline muted autoplay></video>
 <canvas id="env"></canvas>
-<div id="space"></div>
+<div id="space" dir="ltr"></div>
 <canvas id="hand"></canvas>
 <div id="cursor"></div>
 <div id="status"></div>
@@ -158,7 +158,6 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 
 <script type="module">
 import * as THREE from 'three';
-import {CSS3DRenderer, CSS3DObject} from 'three/addons/renderers/CSS3DRenderer.js';
 import {FilesetResolver, HandLandmarker} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 {
 const $=s=>document.querySelector(s);
@@ -169,14 +168,27 @@ let source='local', peer=null, conn=null, remote=null, remoteNew=false, mirrorOu
 
 const toast=(t,ms=2600)=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),ms)};
 function size(){const d=devicePixelRatio||1;for(const c of [hand,envC]){c.width=innerWidth*d;c.height=innerHeight*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);makeStars()}
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();makeStars()}
 
 /* ---------- 3D scene ---------- */
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,1,20000);
 scene.add(camera);
-const renderer=new CSS3DRenderer();
-$('#space').appendChild(renderer.domElement);
+const root3=document.createElement('div'), stage=document.createElement('div');
+root3.style.cssText='position:absolute;inset:0;overflow:hidden';
+stage.style.cssText='position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d';
+root3.appendChild(stage); $('#space').appendChild(root3);
+const MV=new THREE.Matrix4();
+function render(){
+  const f=focal(); root3.style.perspective=f+'px'; camera.updateMatrixWorld();
+  for(const o of wins()){
+    o.updateMatrixWorld(); MV.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld); const e=MV.elements;
+    if(e[14]>-60){o.el.style.visibility='hidden';continue} o.el.style.visibility='';
+    const m=new Array(16); for(let c=0;c<4;c++)for(let r=0;r<4;r++){const v=e[c*4+r];m[c*4+r]=((r===1)!==(c===1))?-v:v}
+    m[14]+=f;
+    o.el.style.transform='matrix3d('+m.map(v=>v.toFixed(6)).join(',')+') translate(-50%,-50%)';
+  }
+}
 const focal=()=>innerHeight/2/Math.tan(THREE.MathUtils.degToRad(30));
 addEventListener('resize',size);
 
@@ -289,7 +301,7 @@ function loop(){
   requestAnimationFrame(loop);
   if(role==='view'){
     if(devQ){tgt.copy(base).multiply(devQ);camera.quaternion.slerp(tgt,.55)}
-    camera.updateMatrixWorld(); renderer.render(scene,camera);
+    render();
     if(env!=='room') drawEnv();
   }
   if(role==='view'&&source==='remote'){
@@ -373,13 +385,13 @@ addEventListener('pointerup',e=>{if(e.pointerId!==tid)return;release();tid=null}
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
 const wins=()=>[...document.querySelectorAll('.win')].map(w=>w._obj);
 function open(id){
-  if(id==='close'){for(const o of wins()){o.parent.remove(o);o.element.remove()}launch.classList.remove('show');return}
+  if(id==='close'){for(const o of wins()){o.parent.remove(o);o.el.remove()}launch.classList.remove('show');return}
   const a=APPS[id], w=document.createElement('div'); w.className='win';
   w.style.width=a.w+'px'; w.style.height=a.h+'px';
   w.innerHTML=`<div class="bar"><button class="pin on" title="تثبيت">${PIN}</button><span>${a.t}</span><button class="near">قرّب</button><button class="far">بعّد</button><button class="x">×</button></div><div class="body">${a.html}</div><div class="rz"></div>`;
-  const o=new CSS3DObject(w); w._obj=o; scene.add(o);
-  const n=wins().length, d=focal()*1.7*(1+n*.03);
-  const ang=((n%5)-2)*.12;
+  const o=new THREE.Object3D(); o.el=w; w._obj=o; scene.add(o); stage.appendChild(w);
+  const n=wins().length-1, d=focal()*1.7*(1+n*.03);
+  const ang=[0,-.28,.28,-.56,.56][n%5];
   const dir=new THREE.Vector3(Math.sin(ang),0,-Math.cos(ang)).applyQuaternion(camera.quaternion);
   o.position.copy(dir.multiplyScalar(d)); o.lookAt(0,0,0);
   const pin=w.querySelector('.pin');
@@ -404,7 +416,7 @@ async function paste(inp){
 }
 
 const APPS={
-  yt:{t:'يوتيوب',w:560,h:420,
+  yt:{t:'يوتيوب',w:480,h:400,
     html:`<div class="row"><input class="url" placeholder="رابط فيديو يوتيوب" inputmode="url"><button class="ps">لصق</button><button class="go">تشغيل</button></div>
       <div class="vid"><div class="yt"></div><p class="ph">انسخ رابط فيديو من تطبيق يوتيوب، اضغط «لصق» ثم «تشغيل»</p></div>
       <div class="ctl"><button data-k="b">‎−10</button><button data-k="p">تشغيل / إيقاف</button><button data-k="f">‎+10</button><button data-k="m">الصوت</button></div>`,
@@ -424,7 +436,7 @@ const APPS={
         else if(k==='m') pl.isMuted()?pl.unMute():pl.mute();
         else pl.seekTo(pl.getCurrentTime()+(k==='f'?10:-10),true) });
     }},
-  web:{t:'متصفح',w:520,h:560,
+  web:{t:'متصفح',w:460,h:540,
     html:`<div class="row"><button class="bk">رجوع</button><input class="url" placeholder="رابط أو كلمة بحث" inputmode="url"><button class="go">اذهب</button></div>
       <div class="chips"><button data-u="https://www.google.com/webhp?igu=1">Google</button><button data-u="https://ar.m.wikipedia.org/">ويكيبيديا</button><button data-u="https://alzbymndhr7-lab.github.io/technofact1/">تكنو فاكت</button><button class="ps">لصق</button></div>
       <div class="pagebox"><iframe class="page" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
