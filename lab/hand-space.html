@@ -85,6 +85,12 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .vh .ctl button,.vh .pick{background:rgba(150,110,255,.2);color:#efe6ff;border:0;border-radius:12px;height:42px;flex:1;font-size:14px;font-weight:600;display:grid;place-items:center}
 .vh .ctl button.on{background:#9a6bff;color:#fff}
 .vh .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9c8ff;font-size:14px;padding:20px;line-height:1.7}
+.an .fig svg{animation:bob 4s ease-in-out infinite,flick 6s steps(1) infinite}
+.an .fig svg.loud{animation:loud .35s ease-in-out 6}
+.an .wing{transform-box:fill-box;transform-origin:20% 80%;animation:flap .5s ease-in-out infinite alternate}
+.an .credit{font-size:11px;color:#7ff4ff;opacity:.8;margin-top:4px}
+@keyframes loud{50%{transform:scale(1.05)}}
+@keyframes flap{to{transform:rotate(-28deg)}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes flick{0%,100%{opacity:.9}47%{opacity:.55}48%{opacity:.9}}
 @keyframes scan{to{background-position:0 60px}}
@@ -144,6 +150,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
   <button data-app="cube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>مجسّم</button>
   <button data-app="env"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="16" cy="7" r="2"/></svg></span>بيئة</button>
   <button data-app="vholo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M8 21v-7a4 4 0 0 1 8 0v7"/><path d="M4 20c2-1 4-1 8-1s6 0 8 1" opacity=".6"/></svg></span>هولوغرام فيديو</button>
+  <button data-app="animals"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="15" cy="9" r="5"/><path d="M4 18c1-4 4-6 8-5M10 20h8"/></svg></span>حيوانات</button>
   <button data-app="people"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/></svg></span>شخصيات</button>
   <button data-app="close"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>إغلاق الكل</button>
 </div>
@@ -512,6 +519,76 @@ function figure(p){
     wings:''};
   return `<svg viewBox="0 0 200 400">${defs}${back}${body}${face}${top}${IT[p.item]||''}</svg>`;
 }
+/* animals — illustrated, real recorded sounds from Wikimedia Commons, synth fallback */
+const WM='https://upload.wikimedia.org/wikipedia/commons/';
+const ANIMALS=[
+ {n:'الأسد',w:460,h:520,snd:WM+'7/7d/Lion_raring-sound1TamilNadu178.ogg',syn:'roar',b:'ملك الغابة. زئيره بيوصل لمسافة كيلومترات، وبيستعمله ليحمي منطقته ويجمع قطيعه.',
+  svg:`<svg viewBox="0 0 300 220"><defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b46c"/><stop offset="1" stop-color="#b98443"/></linearGradient><radialGradient id="lm"><stop offset=".5" stop-color="#8a4f1f"/><stop offset="1" stop-color="#5a3010"/></radialGradient></defs>
+  <g stroke="rgba(0,0,0,.3)" stroke-width="1.2"><path d="M64 118 C34 112 22 86 30 66" stroke="#c99554" stroke-width="7" fill="none"/><circle cx="30" cy="64" r="9" fill="#6b3a14"/>
+  <rect x="78" y="138" width="20" height="64" rx="9" fill="#b98443"/><rect x="104" y="140" width="20" height="62" rx="9" fill="#c99554"/><rect x="170" y="140" width="20" height="62" rx="9" fill="#b98443"/><rect x="196" y="138" width="20" height="64" rx="9" fill="#c99554"/>
+  <ellipse cx="88" cy="203" rx="14" ry="6" fill="#a8763a"/><ellipse cx="206" cy="203" rx="14" ry="6" fill="#a8763a"/>
+  <ellipse cx="142" cy="122" rx="84" ry="42" fill="url(#lb)"/>
+  ${Array.from({length:14},(_,i)=>{const a=i/14*6.28;return`<circle cx="${(228+Math.cos(a)*40).toFixed(1)}" cy="${(96+Math.sin(a)*42).toFixed(1)}" r="17" fill="url(#lm)"/>`}).join('')}<circle cx="228" cy="96" r="44" fill="url(#lm)"/>
+  <circle cx="214" cy="68" r="8" fill="#c99554"/><circle cx="248" cy="68" r="8" fill="#c99554"/>
+  <ellipse cx="236" cy="100" rx="29" ry="31" fill="#e2b46c"/><ellipse cx="250" cy="116" rx="17" ry="12" fill="#f3d9a6"/>
+  <path d="M246 104 L260 104 L253 112 Z" fill="#3a2414"/><path d="M253 112 V118 M244 121 Q253 126 262 121" stroke="#3a2414" stroke-width="1.6" fill="none"/>
+  <ellipse cx="228" cy="92" rx="4" ry="3.2" fill="#fff"/><ellipse cx="249" cy="92" rx="4" ry="3.2" fill="#fff"/><circle cx="229" cy="92" r="2.2" fill="#5a3a10"/><circle cx="250" cy="92" r="2.2" fill="#5a3a10"/></g></svg>`},
+ {n:'الفيل',w:480,h:540,snd:WM+'4/40/Elephant_voice_-_trumpeting.ogg',syn:'trumpet',b:'أكبر حيوان بيعيش على اليابسة. بيستعمل خرطومه ليشرب ويمسك الأكل، وبيطلع فيه صوت التبويق.',
+  svg:`<svg viewBox="0 0 300 220"><defs><linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7a9ab"/><stop offset="1" stop-color="#6f7275"/></linearGradient></defs>
+  <g stroke="rgba(0,0,0,.3)" stroke-width="1.2"><path d="M52 104 C40 112 38 130 42 142" stroke="#7d8083" stroke-width="5" fill="none"/>
+  <rect x="64" y="130" width="30" height="76" rx="12" fill="#7d8083"/><rect x="100" y="134" width="30" height="72" rx="12" fill="#8d9093"/><rect x="164" y="134" width="30" height="72" rx="12" fill="#7d8083"/><rect x="196" y="130" width="30" height="76" rx="12" fill="#8d9093"/>
+  <ellipse cx="140" cy="106" rx="94" ry="62" fill="url(#eb)"/>
+  <circle cx="228" cy="88" r="46" fill="#9b9ea1"/>
+  <path d="M262 100 C284 128 280 170 270 200 C266 208 254 206 256 198 C264 168 264 136 244 116 Z" fill="#94979a"/>
+  <path d="M248 120 C262 132 270 136 280 134" stroke="#f3eee0" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="206" cy="94" rx="32" ry="44" fill="#86898c"/><ellipse cx="210" cy="96" rx="22" ry="32" fill="#c9a5a0" opacity=".45"/>
+  <ellipse cx="246" cy="80" rx="4" ry="3" fill="#fff"/><circle cx="247" cy="80" r="2" fill="#2a2a2a"/></g></svg>`},
+ {n:'العصافير',w:440,h:460,snd:WM+'3/30/Common_Blackbird_song_%28Turdus_merula%29.ogg',syn:'birds',b:'تغريد الشحرور من أجمل أصوات الطيور. الذكور بتغرّد الصبح بكير لتعلن عن منطقتها وتجذب الإناث.',
+  svg:`<svg viewBox="0 0 300 220"><g stroke="rgba(0,0,0,.3)" stroke-width="1.2"><path d="M10 168 C90 150 200 176 292 158" stroke="#6b4a2b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M150 164 L176 140 M176 140 C186 134 196 138 196 138" stroke="#6b4a2b" stroke-width="4" fill="none"/><ellipse cx="190" cy="134" rx="9" ry="5" fill="#5f9a4a"/>
+  ${[[70,140,'#2b2b2b','#f0a020'],[150,128,'#8b5a2b','#e8c040'],[230,138,'#3a5f8a','#f0a020']].map(([x,y,c,bk],i)=>`<g><path d="M${x-22} ${y+4} L${x-40} ${y-4} L${x-36} ${y+10} Z" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="22" ry="15" fill="${c}"/><circle cx="${x+18}" cy="${y-12}" r="11" fill="${c}"/><path d="M${x+28} ${y-14} L${x+40} ${y-11} L${x+28} ${y-8} Z" fill="${bk}"/><circle cx="${x+21}" cy="${y-14}" r="2.2" fill="#fff"/><circle cx="${x+21.5}" cy="${y-14}" r="1.2" fill="#111"/><path class="wing" d="M${x-10} ${y-2} C${x} ${y-24} ${x+14} ${y-20} ${x+10} ${y+2} Z" fill="${c}" opacity=".85" style="animation-delay:${i*.15}s"/><path d="M${x-4} ${y+14} V${y+26} M${x+6} ${y+14} V${y+26}" stroke="${bk}" stroke-width="2"/></g>`).join('')}</g></svg>`},
+ {n:'الديك',w:420,h:520,snd:WM+'0/0d/Medium_rooster_crowing.ogg',syn:'rooster',b:'منبّه المزرعة. الديك بيصيح الصبح مع أول ضوء، ويقدر يحسّ بموعد الفجر حتى لو ما شاف الشمس.',
+  svg:`<svg viewBox="0 0 300 260"><g stroke="rgba(0,0,0,.3)" stroke-width="1.2">
+  ${[['#1f4d3a',-40],['#173a2c',-20],['#2a5f48',0],['#123024',18]].map(([c,a])=>`<path d="M96 120 C${60+a} ${40+a} ${20+a} ${50} ${30} ${110} C40 90 70 100 96 140 Z" fill="${c}"/>`).join('')}
+  <path d="M138 196 V238 M160 196 V238 M130 238 H146 M152 238 H168" stroke="#e8b020" stroke-width="4" fill="none"/>
+  <ellipse cx="150" cy="150" rx="62" ry="50" fill="#c0602a"/><path d="M110 150 C130 118 170 120 190 150 C170 140 130 142 110 150Z" fill="#8a3a1a"/>
+  <path d="M176 130 C178 90 196 70 206 66 C218 64 226 80 220 100 C214 120 204 132 196 150 Z" fill="#d9822e"/>
+  <circle cx="210" cy="78" r="16" fill="#e09a40"/>
+  <circle cx="200" cy="58" r="7" fill="#d42020"/><circle cx="210" cy="54" r="8" fill="#d42020"/><circle cx="220" cy="58" r="7" fill="#d42020"/>
+  <path d="M222 80 L240 86 L222 90 Z" fill="#f0b020"/><ellipse cx="220" cy="98" rx="5" ry="9" fill="#d42020"/>
+  <circle cx="214" cy="76" r="3" fill="#fff"/><circle cx="214.6" cy="76" r="1.7" fill="#111"/></g></svg>`}
+];
+let actx=null;
+function synth(kind){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch{return}
+  const c=actx,t=c.currentTime,out=c.createGain();out.connect(c.destination);
+  const env=(g,a,peak,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.001,t+d)};
+  if(kind==='roar'){const n=c.sampleRate*2.2,buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    const s=c.createBufferSource();s.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(900,t+.5);f.frequency.linearRampToValueAtTime(200,t+2);
+    const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.linearRampToValueAtTime(140,t+.5);o.frequency.linearRampToValueAtTime(70,t+2);
+    const g=c.createGain();env(g,.25,.9,2.1);s.connect(f);o.connect(f);f.connect(g);g.connect(out);s.start(t);o.start(t);s.stop(t+2.2);o.stop(t+2.2)}
+  else if(kind==='trumpet'){const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(420,t);o.frequency.linearRampToValueAtTime(760,t+.25);o.frequency.linearRampToValueAtTime(520,t+1.2);
+    const v=c.createOscillator(),vg=c.createGain();v.frequency.value=9;vg.gain.value=25;v.connect(vg);vg.connect(o.frequency);
+    const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=1.5;const g=c.createGain();env(g,.08,.7,1.3);o.connect(f);f.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+1.4);v.stop(t+1.4)}
+  else if(kind==='birds'){for(let k=0;k<14;k++){const st=t+k*.17+Math.random()*.05,o=c.createOscillator(),g=c.createGain();o.type='sine';const b=2600+Math.random()*1400;
+    o.frequency.setValueAtTime(b,st);o.frequency.exponentialRampToValueAtTime(b*1.5,st+.06);o.frequency.exponentialRampToValueAtTime(b*.9,st+.12);
+    g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.25,st+.01);g.gain.exponentialRampToValueAtTime(.001,st+.13);o.connect(g);g.connect(out);o.start(st);o.stop(st+.14)}}
+  else if(kind==='rooster'){const o=c.createOscillator();o.type='sawtooth';const P=[[0,500],[.15,700],[.35,650],[.6,900],[1.3,850],[1.6,600]];P.forEach(([d,f])=>o.frequency.linearRampToValueAtTime(f,t+d));
+    const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=2;const g=c.createGain();env(g,.05,.6,1.7);o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+1.75)}
+}
+let curAudio=null;
+function animalSound(a,svgEl){
+  if(curAudio){curAudio.pause();curAudio=null}
+  svgEl.classList.remove('loud');void svgEl.offsetWidth;svgEl.classList.add('loud');
+  const au=new Audio(a.snd);curAudio=au;let done=false;
+  const fb=()=>{if(done)return;done=true;synth(a.syn)};
+  au.onerror=fb;au.play().then(()=>{done=true;if(a.syn==='birds')setTimeout(()=>{if(curAudio===au)au.pause()},12000)}).catch(fb);
+}
+function openAnimal(a){
+  open({t:a.n,w:a.w,h:a.h,cls:'holo an',dy:-.06,ang:0,d:1.35,
+    html:`<div class="fig">${a.svg}<div class="base"></div></div><div class="cap"><b>${a.n}</b><div>${a.b}</div><button>اسمع صوته</button><div class="credit">التسجيل الصوتي: ويكيميديا كومنز</div></div>`,
+    init(b){const sv=b.querySelector('.fig svg'),go=()=>animalSound(a,sv);b.querySelector('.cap button').onclick=go;setTimeout(go,500)},
+    close(){if(curAudio){curAudio.pause();curAudio=null}}});
+}
 const PEOPLE=[
  {n:'صلاح الدين الأيوبي',y:'1138 – 1193م',head:'helmet',item:'sword',warrior:1,skin:'#c98d6b',beard:'#2b211c',robe:'#e6d9bf',coat:'#7c1d1d',sash:'#c9a54a',b:'مؤسس الدولة الأيوبية في مصر والشام. انتصر في معركة حطين سنة 1187، واستعاد بعدها القدس، واشتهر بتسامحه مع خصومه.'},
  {n:'ابن سينا',y:'980 – 1037م',head:'turban',hc:'#f2eee4',item:'book',skin:'#d39c7a',beard:'#3a2d25',robe:'#e8dcc2',coat:'#2f4f6f',b:'طبيب وفيلسوف من بخارى. كتابه «القانون في الطب» بقي مرجعاً تدرّسه جامعات أوروبا لقرون.'},
@@ -537,6 +614,9 @@ function openHolo(p){
     close(){try{speechSynthesis.cancel()}catch{}}});
 }
 const APPS={
+  animals:{t:'حيوانات',w:420,h:330,
+    html:`<div class="people">${ANIMALS.map((a,i)=>`<button data-i="${i}">${a.n}<small>${['زئير','تبويق','تغريد','صياح'][i]}</small></button>`).join('')}</div><p class="hint">اختار حيوان ليطلع كهولوغرام ويسمعك صوته</p>`,
+    init(b,w){b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{w.querySelector('.x').click();openAnimal(ANIMALS[+x.dataset.i])})}},
   vholo:{t:'هولوغرام فيديو',w:340,h:660,cls:'holo vh',ang:0,d:1.4,
     html:`<div class="fig"><canvas class="vc"></canvas><canvas class="pc"></canvas><p class="empty">اختار فيديو لشخص واقف قدّام خلفية خضراء أو سوداء، وبيطلع هون كهولوغرام</p><div class="base"></div></div>
       <div class="ctl" style="margin-top:20px"><label class="pick">اختار فيديو<input type="file" accept="video/*" hidden></label><button data-k="p">تشغيل / إيقاف</button></div>
