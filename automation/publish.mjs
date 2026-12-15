@@ -71,7 +71,7 @@ writeFileSync(R('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset
 // history log used to avoid repeating topics
 const hFile = R('automation/history.json');
 const history = existsSync(hFile) ? JSON.parse(readFileSync(hFile, 'utf8')) : [];
-history.unshift({ date, at: new Date().toISOString(), slug, category: spec.category, topic: spec.topic || '', title: spec.title });
+history.unshift({ date, at: new Date().toISOString(), slug, category: spec.category, topic: spec.topic || '', title: spec.title, ...(spec.query ? { query: spec.query } : {}) });
 writeFileSync(hFile, J(history));
 
 console.log(JSON.stringify({ ok: true, slug, url, cover }, null, 2));

@@ -9,8 +9,32 @@ The site owner asked for fully automatic publishing (no review), so quality and 
 2. Read `automation/history.json` (newest first) and `data/posts.json` so you never repeat a topic.
 3. Make a scratch folder `automation/tmp/` (it is git-ignored).
 
+## 1b. Find what people actually search for (do this EVERY run, before choosing the topic)
+The owner wants every article to target real Google searches by Arab users, so it can rank in Google.
+1. **Google autocomplete** — WebFetch these URLs (they return Google's live suggestions as JSON; URL-encode
+   the Arabic): `https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=jo&q=<seed>`
+   Use 6–10 seeds that fit the run's category, for example:
+   - security: `كيف احمي حساب`, `كيف استرجع حساب`, `اختراق حساب`, `رسالة احتيال`, `تفعيل التحقق بخطوتين`, `<app name> مخترق`
+   - news / pick: `كيف`, `طريقة`, `افضل تطبيق`, `مشكلة`, `حل مشكلة`, `ليش الموبايل`, `ما هو`, `شات جي بي تي`, `ايفون`, `سامسونج`, `واتساب`
+   Also try `gl=sa` and `gl=eg` for one or two seeds to cover the Gulf and Egypt.
+2. **Google Trends** (optional, if it loads): WebFetch `https://trends.google.com/trending/rss?geo=JO`
+   (and `geo=SA`). Use only tech-related trends (apps, phones, AI, outages, scams, updates); ignore sports,
+   celebrities and politics. If it does not load, continue with autocomplete only — never stop the run for it.
+3. Choose ONE exact search phrase (the "target query") that: fits the run's category, was actually returned
+   by autocomplete/Trends in this run, and is not already answered by an article on the site (check
+   history.json and posts.json). Prefer long, specific questions ("كيف استرجع حساب فيسبوك بدون رقم الهاتف")
+   over one-word topics.
+4. Build the article around the target query:
+   - The title contains the target query's main words naturally (≤ 65 characters).
+   - The first paragraph answers the question directly in 1–2 sentences, then the article details it.
+   - Use 3–5 related suggestions from autocomplete as `##` section headings or as a short
+     `## أسئلة شائعة` section at the end (question as `###`, 2–3 sentence answer).
+   - The excerpt is a one-line answer that includes the target query.
+5. Add `"query":"<the target query>"` to post.json and to the history entry so later runs avoid it.
+Never invent search volumes or claim something "is the most searched" — just use the suggestions.
+
 ## 2. Pick the topic by category
-- **security** — how to protect your account on ONE social network or popular app per article.
+- **security** — how to protect, secure or recover your account on ONE social network or popular app per article. Pick the platform AND the angle (protect / recover hacked / privacy / scam messages / 2FA problems) from what autocomplete shows people search most for it.
   Rotate through this list in order, skipping any whose `topic` appears in the last 20 security
   entries of history; when all are used, start again with a different angle (e.g. "recover a hacked
   account", "privacy settings", "spot fake messages"):
@@ -20,11 +44,12 @@ The site owner asked for fully automatic publishing (no review), so quality and 
   help pages with WebSearch/WebFetch before writing; if you cannot confirm a menu path, describe it
   generally instead of inventing one.
 - **news** — the most important technology news of the last 24–48 hours that is not already covered
-  on the site. Search the web (several searches), open the original sources, and write an explainer:
+  on the site. Prefer the story people are searching for (Trends / autocomplete, e.g. an outage, an
+  update, a scam wave); use the search phrase people use in the title. Search the web (several searches), open the original sources, and write an explainer:
   what happened, why it matters to an Arab reader, what to do about it. Never invent facts, numbers,
   quotes or dates. End with a `## المصادر` section listing the links you actually opened.
   `topic` = a short latin key for the story (e.g. `ios-27-release`).
-- **pick** — your own suggestion: a practical, evergreen tech topic useful to Arab readers (apps,
+- **pick** — a practical, evergreen tech question that Arab users are searching for right now (from step 1b — the target query decides the topic), useful to Arab readers (apps,
   phone/PC tips, programming basics, AI tools, internet safety, productivity). Not a repeat of any
   title in history or posts. `topic` = a short latin key.
 
