@@ -1,5 +1,28 @@
 [
   {
+    "slug": "ios-27-3-update",
+    "date": "2026-12-15",
+    "tags": [
+      "ios",
+      "iphone",
+      "apple",
+      "security"
+    ],
+    "cover": "images/2026/cover-ios-27-3-update.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تحديث iOS 27.3 للآيفون: 137 ثغرة أُصلحت، فهل تحدّث الآن؟",
+      "excerpt": "تحديث iOS 27.3 متاح لهواتف iPhone 11 وأحدث ويسد 137 ثغرة أمنية. تعرّف على مزاياه والأجهزة المدعومة وطريقة تثبيته بأمان."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-15"
+  },
+  {
     "slug": "recover-snapchat-account",
     "date": "2026-12-15",
     "tags": [
