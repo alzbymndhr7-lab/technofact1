@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>مساحة اليد — تجربة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#0a84ff;--glass:rgba(255,255,255,.78);--ink:#111}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#cam.mirror{transform:scaleX(-1)}
+#env{position:fixed;inset:0;width:100%;height:100%;display:none}
+#space{position:fixed;inset:0;perspective:1200px}
+#hand{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#cursor{position:fixed;z-index:60;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:rgba(10,132,255,.35);pointer-events:none;display:none;transition:transform .08s,background .08s}
+#cursor.pinch{transform:scale(.6);background:var(--acc)}
+
+/* windows */
+.win{position:absolute;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transition:box-shadow .15s}
+.win.grab{box-shadow:0 30px 70px rgba(0,0,0,.5);outline:3px solid var(--acc)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:600;font-size:15px}
+.bar span{flex:1}
+.bar button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.08);font:700 16px system-ui;color:#333}
+.body{flex:1;position:relative;padding:0 14px 14px;display:flex;flex-direction:column}
+.rz{position:absolute;left:4px;bottom:4px;width:34px;height:34px;border-left:4px solid rgba(0,0,0,.45);border-bottom:4px solid rgba(0,0,0,.45);border-bottom-left-radius:16px}
+.hot{outline:3px solid rgba(10,132,255,.55);outline-offset:2px}
+
+/* apps */
+.clock{flex:1;display:grid;place-items:center;text-align:center}
+.clock b{font-size:clamp(40px,12vw,72px);line-height:1;font-weight:700;letter-spacing:-1px;direction:ltr}
+.clock small{display:block;color:#555;font-size:14px;margin-top:6px}
+.calc{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc .out{grid-column:1/-1;background:rgba(0,0,0,.06);border-radius:12px;padding:8px 12px;text-align:left;direction:ltr;font-size:30px;font-weight:700;overflow:hidden;white-space:nowrap}
+.calc button{border:0;border-radius:14px;background:#fff;font:600 22px system-ui;color:#111;min-height:44px}
+.calc button.op{background:var(--acc);color:#fff}
+.pad{flex:1;background:#fff;border-radius:14px;width:100%;touch-action:none}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools button{flex:1;height:40px;border:0;border-radius:12px;background:#fff;font:600 14px inherit;font-family:inherit}
+.tools button.on{background:var(--acc);color:#fff}
+.cubewrap{flex:1;display:grid;place-items:center;perspective:600px}
+.cube{width:110px;height:110px;position:relative;transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:700 28px system-ui;font-style:normal;color:#fff;border-radius:10px;border:2px solid rgba(255,255,255,.6)}
+.hint{font-size:13px;color:#555;text-align:center;margin-top:6px}
+.envs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
+.envs button{border:0;border-radius:16px;min-height:84px;font:600 15px inherit;font-family:inherit;color:#fff}
+.envs button.on{outline:4px solid var(--acc);outline-offset:2px}
+
+/* launcher */
+#launch{position:fixed;z-index:40;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:.2s;display:grid;grid-template-columns:repeat(3,76px);gap:18px 22px;padding:22px;border-radius:30px;background:rgba(30,30,30,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#launch.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#launch button{border:0;background:none;color:#fff;font:600 13px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px}
+#launch .ic{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#launch .ic svg{width:30px;height:30px}
+
+/* dock + start */
+#dock{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(30,30,30,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#dock button{height:46px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.92);font:600 15px inherit;font-family:inherit;color:#111}
+#status{position:fixed;z-index:45;top:calc(12px + env(safe-area-inset-top));right:12px;left:12px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px #000;pointer-events:none}
+#start{position:fixed;inset:0;z-index:100;background:#0b0b0c;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:18px}
+#start h1{font-size:38px;line-height:1.1}
+#start p{font-size:16px;line-height:1.6;color:#c9c9cf;max-width:34em}
+#start ol{padding-right:20px;line-height:1.9;color:#e5e5ea}
+#start button{height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:700 18px inherit;font-family:inherit}
+#start .err{color:#ff6b5b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="env"></canvas>
+<div id="space"></div>
+<canvas id="hand"></canvas>
+<div id="cursor"></div>
+<div id="status"></div>
+
+<div id="launch">
+  <button data-app="clock"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>ساعة</button>
+  <button data-app="calc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>حاسبة</button>
+  <button data-app="draw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>رسم</button>
+  <button data-app="cube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>مجسّم</button>
+  <button data-app="env"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="16" cy="7" r="2"/></svg></span>بيئة</button>
+  <button data-app="close"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>إغلاق الكل</button>
+</div>
+
+<div id="dock">
+  <button id="bApps">التطبيقات</button>
+  <button id="bFlip">قلب الكاميرا</button>
+</div>
+
+<div id="start">
+  <h1>مساحة اليد</h1>
+  <p>نوافذ عائمة فوق كاميرا الهاتف، وتتحكم فيها بإيدك قدّام الكاميرا الخلفية.</p>
+  <ol>
+    <li>امسك الهاتف بإيد، وخلي الإيد الثانية قدّام الكاميرا.</li>
+    <li>اقرص (إبهام + سبابة) فوق زر لتضغطه.</li>
+    <li>اقرص على النافذة واسحب لتحرّكها، أو على الزاوية لتكبّرها.</li>
+    <li>افتح كفّك كامل ثانية واحدة لتظهر التطبيقات.</li>
+  </ol>
+  <button id="go">ابدأ وشغّل الكاميرا</button>
+  <p id="msg"></p>
+</div>
+
+<script type="module">
+import {FilesetResolver, HandLandmarker} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+{
+const $=s=>document.querySelector(s);
+const cam=$('#cam'), hand=$('#hand'), hctx=hand.getContext('2d'), envC=$('#env'), ectx=envC.getContext('2d');
+const cursor=$('#cursor'), space=$('#space'), launch=$('#launch'), status=$('#status');
+let facing='environment', stream=null, landmarker=null, lastVT=-1, env='room', z=10;
+
+function size(){const d=devicePixelRatio||1;for(const c of [hand,envC]){c.width=innerWidth*d;c.height=innerHeight*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}drawEnv()}
+addEventListener('resize',size);
+
+/* ---------- camera + model ---------- */
+async function startCam(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+  cam.srcObject=stream; await cam.play();
+  cam.classList.toggle('mirror',facing==='user');
+}
+$('#go').onclick=async()=>{
+  const msg=$('#msg'); msg.className='';
+  try{
+    if(!isSecureContext||!navigator.mediaDevices) throw new Error('الكاميرا تحتاج رابط https — افتح الملف من استضافة وليس من ملفات الهاتف.');
+    msg.textContent='تشغيل الكاميرا…'; await startCam();
+    msg.textContent='تحميل نموذج تتبّع اليد (حوالي 8 ميغا)…';
+    const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    const opts=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",delegate:d},runningMode:"VIDEO",numHands:1,minHandDetectionConfidence:.6,minTrackingConfidence:.5});
+    try{landmarker=await HandLandmarker.createFromOptions(fs,opts("GPU"))}catch{landmarker=await HandLandmarker.createFromOptions(fs,opts("CPU"))}
+    $('#start').remove(); size(); open('clock',innerWidth/2-130,innerHeight*.18); loop();
+  }catch(e){msg.className='err';msg.textContent=e.message||String(e)}
+};
+$('#bFlip').onclick=async()=>{facing=facing==='environment'?'user':'environment';try{await startCam()}catch(e){status.textContent=e.message}};
+$('#bApps').onclick=()=>launch.classList.toggle('show');
+
+/* ---------- landmark -> screen ---------- */
+function toScreen(p){
+  const vw=cam.videoWidth, vh=cam.videoHeight, W=innerWidth, H=innerHeight;
+  const s=Math.max(W/vw,H/vh), ox=(W-vw*s)/2, oy=(H-vh*s)/2;
+  let x=p.x*vw*s+ox; const y=p.y*vh*s+oy;
+  if(facing==='user') x=W-x;
+  return {x,y};
+}
+const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+
+/* ---------- gesture state ---------- */
+let sx=0, sy=0, has=false, pinch=false, mode=null, target=null, start=null, palmT=0, palmCool=0, moved=0, hotEl=null;
+const LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+function loop(){
+  requestAnimationFrame(loop);
+  if(env!=='room') drawEnvFrame();
+  if(!landmarker||cam.readyState<2||cam.currentTime===lastVT) return;
+  lastVT=cam.currentTime;
+  const r=landmarker.detectForVideo(cam,performance.now());
+  hctx.clearRect(0,0,innerWidth,innerHeight);
+  const lm=r.landmarks&&r.landmarks[0];
+  if(!lm){ if(has) release(); has=false; cursor.style.display='none'; status.textContent='ما في إيد ظاهرة'; return; }
+  status.textContent='';
+  const P=lm.map(toScreen);
+  // skeleton (stronger when camera is hidden)
+  hctx.lineWidth=env==='room'?2:4; hctx.strokeStyle=env==='room'?'rgba(255,255,255,.55)':'rgba(255,255,255,.9)';
+  hctx.beginPath(); for(const [a,b] of LINKS){hctx.moveTo(P[a].x,P[a].y);hctx.lineTo(P[b].x,P[b].y)} hctx.stroke();
+  hctx.fillStyle='#fff'; for(const i of [4,8,12,16,20]){hctx.beginPath();hctx.arc(P[i].x,P[i].y,env==='room'?4:6,0,7);hctx.fill()}
+
+  const scale=D(P[0],P[9])||1;
+  const pd=D(P[4],P[8])/scale;
+  const tx=(P[4].x+P[8].x)/2, ty=(P[4].y+P[8].y)/2;
+  if(!has){sx=tx;sy=ty;has=true}
+  const k=pinch?.45:.6; sx+= (tx-sx)*k; sy+=(ty-sy)*k;
+  cursor.style.display='block'; cursor.style.left=sx+'px'; cursor.style.top=sy+'px';
+
+  // pinch with hysteresis
+  const was=pinch;
+  if(!pinch&&pd<.32) pinch=true; else if(pinch&&pd>.48) pinch=false;
+  cursor.classList.toggle('pinch',pinch);
+  if(pinch&&!was) press(); else if(pinch) drag(); else if(was) release(); else hover();
+
+  // open palm -> launcher
+  const ext=[8,12,16,20].every(t=>D(P[t],P[0])>D(P[t-2],P[0])*1.15) && pd>.6;
+  const now=performance.now();
+  if(ext&&!pinch&&now>palmCool){ if(!palmT) palmT=now; if(now-palmT>700){launch.classList.toggle('show');palmT=0;palmCool=now+1500} }
+  else palmT=0;
+}
+
+function pick(){cursor.style.visibility='hidden';const el=document.elementFromPoint(sx,sy);cursor.style.visibility='';return el}
+function hover(){const el=pick();const h=el&&el.closest('button,.rz');if(h!==hotEl){hotEl&&hotEl.classList.remove('hot');hotEl=h;h&&h.classList.add('hot')}}
+
+function press(){
+  const el=pick(); if(!el) return; moved=0; start={x:sx,y:sy};
+  const w=el.closest('.win'); if(w) front(w);
+  if(el.closest('.rz')){mode='resize';target=w;start.l=w.offsetLeft;start.w=w.offsetWidth;start.h=w.offsetHeight;w.classList.add('grab');return}
+  if(el.closest('canvas.pad')){mode='draw';target=el.closest('canvas.pad');target._p(sx,sy,true);return}
+  if(el.closest('.cubewrap')){mode='spin';target=w.querySelector('.cube');start.rx=target._rx;start.ry=target._ry;return}
+  const b=el.closest('button'); if(b){mode='tap';target=b;start.win=w;if(w){start.l=w.offsetLeft;start.t=w.offsetTop}return}
+  if(w){mode='move';target=w;start.l=w.offsetLeft;start.t=w.offsetTop;w.classList.add('grab')}
+}
+function drag(){
+  if(!mode) return; const dx=sx-start.x, dy=sy-start.y; moved=Math.max(moved,Math.hypot(dx,dy));
+  if(mode==='tap'&&moved>28&&start.win){mode='move';target=start.win;target.classList.add('grab')}
+  if(mode==='move'){target.style.left=(start.l+dx)+'px';target.style.top=(start.t+dy)+'px';tilt(target)}
+  else if(mode==='resize'){ // handle is bottom-left
+    const nw=Math.max(200,start.w-dx), nh=Math.max(160,start.h+dy);
+    target.style.width=nw+'px'; target.style.left=(start.l+start.w-nw)+'px'; target.style.height=nh+'px';
+  }
+  else if(mode==='draw') target._p(sx,sy,false);
+  else if(mode==='spin'){target._ry=start.ry+dx*.6;target._rx=start.rx-dy*.6;target._set()}
+}
+function release(){
+  if(mode==='tap'&&moved<=28) target.click();
+  if(target&&target.classList) target.classList.remove('grab');
+  if(mode==='move'||mode==='resize') {const w=target; w.classList.remove('grab')}
+  mode=null; target=null;
+}
+function front(w){w.style.zIndex=++z}
+function tilt(w){const c=(w.offsetLeft+w.offsetWidth/2)/innerWidth-.5;w.style.transform=`rotateY(${(-c*28).toFixed(1)}deg)`}
+
+/* ---------- touch fallback (for testing without hand) ---------- */
+let touchId=null;
+addEventListener('pointerdown',e=>{if(!landmarker||e.target.closest('#dock,#launch button'))return;touchId=e.pointerId;sx=e.clientX;sy=e.clientY;press()});
+addEventListener('pointermove',e=>{if(e.pointerId!==touchId)return;sx=e.clientX;sy=e.clientY;drag()});
+addEventListener('pointerup',e=>{if(e.pointerId!==touchId)return;if(mode==='tap')mode=null;release();touchId=null});
+
+/* ---------- apps ---------- */
+const APPS={
+  clock:{t:'ساعة',w:260,h:190,html:`<div class="clock"><div><b></b><small></small></div></div>`,init(b){const f=()=>{if(!b.isConnected)return;const d=new Date();b.querySelector('b').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});b.querySelector('small').textContent=d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});setTimeout(f,500)};f()}},
+  calc:{t:'حاسبة',w:280,h:380,html:`<div class="calc"><div class="out">0</div>${['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','=','+'].map(k=>`<button class="${'÷×−+='.includes(k)?'op':''}">${k}</button>`).join('')}</div>`,
+    init(b){let s='';const o=b.querySelector('.out');b.querySelectorAll('button').forEach(x=>x.onclick=()=>{const k=x.textContent;if(k==='C')s='';else if(k==='='){try{s=String(+Function('return '+s.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-'))().toFixed(6)*1)}catch{s=''}}else s+=k;o.textContent=s||'0'})}},
+  draw:{t:'رسم',w:320,h:340,html:`<canvas class="pad"></canvas><div class="tools"><button class="on" data-c="#111">أسود</button><button data-c="#0a84ff">أزرق</button><button data-c="#ff3b30">أحمر</button><button data-x>مسح</button></div>`,
+    init(b){const c=b.querySelector('.pad'),x=c.getContext('2d');let col='#111',lx,ly;
+      const fit=()=>{const r=c.getBoundingClientRect();if(c.width!==Math.round(r.width)){const im=c.width?x.getImageData(0,0,c.width,c.height):null;c.width=r.width;c.height=r.height;im&&x.putImageData(im,0,0)}};
+      new ResizeObserver(fit).observe(c);
+      c._p=(px,py,s)=>{const r=c.getBoundingClientRect();const X=(px-r.left)*c.width/r.width,Y=(py-r.top)*c.height/r.height;x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';if(!s){x.beginPath();x.moveTo(lx,ly);x.lineTo(X,Y);x.stroke()}lx=X;ly=Y};
+      b.querySelectorAll('.tools button').forEach(t=>t.onclick=()=>{if('x' in t.dataset){x.clearRect(0,0,c.width,c.height);return}col=t.dataset.c;b.querySelectorAll('[data-c]').forEach(u=>u.classList.toggle('on',u===t))})}},
+  cube:{t:'مجسّم',w:260,h:280,html:`<div class="cubewrap"><div class="cube">${[['#0a84ff','0 0 55','1'],['#ff9f0a','0 180 55','2'],['#30d158','0 90 55','3'],['#ff375f','0 -90 55','4'],['#5e5ce6','90 0 55','5'],['#111','-90 0 55','6']].map(([c,r,n])=>{const[a,bb,d]=r.split(' ');return`<i style="background:${c};transform:rotateX(${a}deg) rotateY(${bb}deg) translateZ(${d}px)">${n}</i>`}).join('')}</div></div><div class="hint">اقرص على المكعب ولفّه</div>`,
+    init(b){const q=b.querySelector('.cube');q._rx=-20;q._ry=30;q._set=()=>q.style.transform=`rotateX(${q._rx}deg) rotateY(${q._ry}deg)`;q._set()}},
+  env:{t:'بيئة',w:300,h:220,html:`<div class="envs"><button data-e="room" style="background:#555">غرفتك</button><button data-e="stars" style="background:#0b1530">ليل النجوم</button><button data-e="cinema" style="background:#000">سينما</button></div>`,
+    init(b){const m=()=>b.querySelectorAll('[data-e]').forEach(x=>x.classList.toggle('on',x.dataset.e===env));m();b.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{setEnv(x.dataset.e);m()})}},
+};
+function open(id,l,t){
+  if(id==='close'){space.innerHTML='';launch.classList.remove('show');return}
+  const a=APPS[id]; const w=document.createElement('div'); w.className='win';
+  w.style.cssText=`width:${a.w}px;height:${a.h}px;left:${l??Math.max(8,innerWidth/2-a.w/2+(Math.random()*60-30))}px;top:${t??innerHeight*.2+Math.random()*40}px`;
+  w.innerHTML=`<div class="bar"><span>${a.t}</span><button class="x">×</button></div><div class="body">${a.html}</div><div class="rz"></div>`;
+  w.querySelector('.x').onclick=()=>w.remove();
+  space.appendChild(w); front(w); tilt(w); a.init(w.querySelector('.body')); launch.classList.remove('show');
+}
+launch.querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.app));
+
+/* ---------- environments ---------- */
+let stars=[];
+function setEnv(e){env=e;const room=e==='room';cam.style.visibility=room?'visible':'hidden';envC.style.display=room?'none':'block';drawEnv()}
+function drawEnv(){stars=Array.from({length:220},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.3,p:Math.random()*6}))}
+function drawEnvFrame(){
+  const W=innerWidth,H=innerHeight;
+  if(env==='cinema'){ectx.fillStyle='#000';ectx.fillRect(0,0,W,H);return}
+  ectx.fillStyle='#0b1530';ectx.fillRect(0,0,W,H);
+  const t=performance.now()/1000;
+  for(const s of stars){ectx.globalAlpha=.45+.55*Math.abs(Math.sin(t*.8+s.p));ectx.fillStyle='#fff';ectx.beginPath();ectx.arc(s.x,s.y,s.r,0,7);ectx.fill()}
+  ectx.globalAlpha=1; ectx.fillStyle='#050a18'; ectx.beginPath(); ectx.moveTo(0,H);
+  for(let x=0;x<=W;x+=W/8) ectx.lineTo(x,H*.82-Math.sin(x*.013)*H*.04-((x*7)%23)); ectx.lineTo(W,H); ectx.fill();
+}
+}
+</script>
+</body>
+</html>
