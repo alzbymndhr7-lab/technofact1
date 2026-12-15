@@ -70,8 +70,8 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .holo .bar .pin.on{background:#00b8d4;color:#00262c}
 .holo .rz{border-color:rgba(0,229,255,.6)}
 .fig{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:0}
-.fig svg{height:100%;max-width:100%;overflow:visible;fill:rgba(0,229,255,.16);stroke:#7ff4ff;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 18px rgba(0,229,255,.55));animation:bob 4s ease-in-out infinite,flick 5s steps(1) infinite}
-.fig::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,229,255,.10) 0 2px,transparent 2px 6px);animation:scan 3s linear infinite}
+.fig svg{height:100%;max-width:100%;overflow:visible;opacity:.93;filter:drop-shadow(0 0 3px rgba(0,229,255,.9)) drop-shadow(0 0 16px rgba(0,229,255,.5));animation:bob 4s ease-in-out infinite,flick 6s steps(1) infinite}
+.fig::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,229,255,.13) 0 1px,transparent 1px 5px);mix-blend-mode:screen;animation:scan 3s linear infinite}
 .fig .base{position:absolute;bottom:-14px;left:15%;right:15%;height:30px;border-radius:50%;border:2px solid #7ff4ff;box-shadow:0 0 18px #00e5ff,inset 0 0 18px #00e5ff;pointer-events:none}
 .cap{background:rgba(0,28,36,.72);border:1px solid rgba(0,229,255,.55);border-radius:14px;padding:10px 12px;margin-top:18px;font-size:14px;line-height:1.6}
 .cap b{display:block;font-size:19px;color:#fff}
@@ -436,36 +436,83 @@ async function paste(inp){
 }
 
 /* historical figures (generic hologram silhouettes, no likeness) */
-const HEAD={turban:'<ellipse cx="100" cy="52" rx="34" ry="15"/><path d="M68 60 C68 30 132 30 132 60"/>',
-  helmet:'<path d="M72 66 C72 34 128 34 128 66 Z"/><path d="M100 34 V16"/>',
-  cap:'<path d="M75 58 C77 38 123 38 125 58 Z"/>',
-  hood:''};
-const ITEM={book:'<rect x="140" y="236" width="36" height="28" rx="3"/><path d="M158 236 V264"/>',
-  tablet:'<rect x="138" y="226" width="40" height="44" rx="4"/><path d="M148 240 L166 256 M166 240 L148 256"/>',
-  lens:'<circle cx="160" cy="248" r="13"/><path d="M118 230 L196 266 M118 266 L196 230" opacity=".55"/>',
-  sword:'<path d="M152 236 V368 M140 246 H164"/>',
-  staff:'<path d="M152 112 V374"/><circle cx="152" cy="108" r="7"/>',
-  gear:'<circle cx="160" cy="250" r="17" stroke-dasharray="5 4" stroke-width="6"/><circle cx="160" cy="250" r="6"/>',
-  astrolabe:'<circle cx="160" cy="250" r="19"/><circle cx="160" cy="250" r="9"/><path d="M141 250 H179 M160 231 V269"/>',
-  wings:''};
+/* historical figures — illustrated, imagined features (no real portraits exist) */
+let figN=0;
 function figure(p){
-  const wings=p.item==='wings'?'<path d="M58 130 L2 232 L54 206 Z"/><path d="M142 130 L198 232 L146 206 Z"/>':'';
-  const hood=p.head==='hood'?'<path d="M66 80 C60 30 140 30 134 80 L146 124 L54 124 Z"/>':'';
-  return `<svg viewBox="0 0 200 380">${wings}${hood}
-    <path d="M100 98 C80 100 62 108 56 122 L44 250 L58 252 L66 160 L60 374 L140 374 L134 160 L142 252 L156 250 L144 122 C138 108 120 100 100 98Z"/>
-    <path d="M100 112 V374 M66 204 H134" fill="none" opacity=".6"/>
-    <circle cx="100" cy="72" r="26"/>${HEAD[p.head]||''}${ITEM[p.item]||''}</svg>`;
+  const id='f'+(figN++), O='stroke="rgba(0,0,0,.35)" stroke-width="1.2"';
+  const sh=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')};
+  const skin=p.skin, skD=sh(skin,.78), bd=p.beard, robe=p.robe, coat=p.coat;
+  const defs=`<defs>
+    <radialGradient id="${id}f" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${sh(skin,1.08)}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
+    <linearGradient id="${id}r" x1="0" x2="1"><stop offset="0" stop-color="${sh(robe,.7)}"/><stop offset=".45" stop-color="${robe}"/><stop offset="1" stop-color="${sh(robe,.65)}"/></linearGradient>
+    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="${sh(coat,.75)}"/><stop offset=".5" stop-color="${coat}"/><stop offset="1" stop-color="${sh(coat,.6)}"/></linearGradient>
+    <linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#6d737a"/><stop offset=".45" stop-color="#d9dde2"/><stop offset="1" stop-color="#596067"/></linearGradient>
+    <pattern id="${id}z" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#7c838a"/><circle cx="2" cy="2" r="1.3" fill="#b9bfc5"/></pattern>
+  </defs>`;
+  const H=p.head, hc=p.hc||'#f3efe6';
+  // behind the head
+  let back='';
+  if(H==='hijab') back=`<path d="M73 72 C68 32 132 32 127 72 L134 122 L66 122 Z" fill="${hc}" ${O}/>`;
+  if(H==='helmet') back=`<path d="M77 62 Q70 104 84 116 L116 116 Q130 104 123 62 Z" fill="url(#${id}z)" ${O}/>`;
+  if(p.item==='wings') back+=`<g fill="#efe6d2" ${O}><path d="M66 128 C30 120 8 170 2 236 C24 214 40 212 58 206 Z"/><path d="M134 128 C170 120 192 170 198 236 C176 214 160 212 142 206 Z"/><path d="M60 150 L14 214 M62 170 L24 224 M140 150 L186 214 M138 170 L176 224" stroke="#b7a986" fill="none"/></g>`;
+  // body
+  const warrior=p.warrior?`<g ${O}><path d="M72 120 L128 120 L130 196 L70 196 Z" fill="url(#${id}m)"/>${[132,146,160,174].map(y=>`<path d="M71 ${y} H129" stroke="#4e555c" stroke-width="1.4"/>`).join('')}</g>`:'';
+  const body=`
+    <path d="M72 112 C84 105 116 105 128 112 L140 132 L146 382 L54 382 L60 132 Z" fill="url(#${id}r)" ${O}/>
+    <path d="M100 116 V382" stroke="${sh(robe,.6)}" stroke-width="1.2"/>
+    ${warrior}
+    <path d="M72 112 L60 132 L54 382 L88 382 L95 118 Z" fill="url(#${id}c)" ${O}/>
+    <path d="M128 112 L140 132 L146 382 L112 382 L105 118 Z" fill="url(#${id}c)" ${O}/>
+    <path d="M95 118 L88 382 M105 118 L112 382" stroke="${p.trim||'#c9a54a'}" stroke-width="3"/>
+    <rect x="62" y="198" width="76" height="13" rx="3" fill="${p.sash||'#b8893a'}" ${O}/>
+    <path d="M64 124 L44 248 L60 254 L76 150 Z" fill="url(#${id}c)" ${O}/>
+    <path d="M136 124 L156 248 L140 254 L124 150 Z" fill="url(#${id}c)" ${O}/>
+    <ellipse cx="52" cy="259" rx="8" ry="10" fill="${skin}" ${O}/><ellipse cx="148" cy="259" rx="8" ry="10" fill="${skin}" ${O}/>
+    <ellipse cx="86" cy="386" rx="14" ry="6" fill="#3b2a1e"/><ellipse cx="114" cy="386" rx="14" ry="6" fill="#3b2a1e"/>`;
+  // head
+  const beard=bd?(p.beardLen==='short'
+    ?`<path d="M80 78 Q82 100 100 106 Q118 100 120 78 Q116 92 106 92 Q100 95 94 92 Q84 92 80 78Z" fill="${bd}"/>`
+    :`<path d="M79 76 Q78 108 100 120 Q122 108 121 76 Q117 94 107 93 Q100 97 93 93 Q83 94 79 76Z" fill="${bd}"/>`)
+    +`<path d="M91 88 Q100 83 109 88 Q100 90 91 88Z" fill="${bd}"/>`:'';
+  const face=`
+    <rect x="92" y="94" width="16" height="16" fill="${skD}"/>
+    <ellipse cx="79" cy="75" rx="4" ry="7" fill="${skD}"/><ellipse cx="121" cy="75" rx="4" ry="7" fill="${skD}"/>
+    <path d="M79 70 C79 44 121 44 121 70 C121 90 112 104 100 104 C88 104 79 90 79 70Z" fill="url(#${id}f)" ${O}/>
+    ${beard}
+    <g><ellipse cx="91" cy="72" rx="4.6" ry="2.6" fill="#fff"/><ellipse cx="109" cy="72" rx="4.6" ry="2.6" fill="#fff"/>
+    <circle cx="91.5" cy="72" r="2" fill="#3a2a1e"/><circle cx="109.5" cy="72" r="2" fill="#3a2a1e"/>
+    <circle cx="92" cy="71.4" r=".6" fill="#fff"/><circle cx="110" cy="71.4" r=".6" fill="#fff"/>
+    <path d="M86 70.5 Q91 68 96 70.5 M104 70.5 Q109 68 114 70.5" stroke="${skD}" stroke-width="1" fill="none"/>
+    <path d="M85 65.5 Q91 62.5 96.5 65 M103.5 65 Q109 62.5 115 65.5" stroke="${p.brow||bd||'#4a3426'}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M100 73 Q97.5 81 96.5 83 Q100 85.5 103.5 83" stroke="${skD}" stroke-width="1.4" fill="none"/>
+    <path d="M94.5 92 Q100 ${bd?93.5:95} 105.5 92" stroke="#7d3f33" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
+  let top='';
+  if(H==='turban') top=`<g ${O}><path d="M75 66 C68 30 132 30 125 66 C116 58 84 58 75 66Z" fill="${hc}"/><path d="M78 56 C90 48 112 46 123 54 M76 48 C92 38 112 38 124 46" stroke="${sh(hc,.82)}" stroke-width="2.4" fill="none"/>${p.taj?`<path d="M90 38 C92 24 108 24 110 38" fill="${p.taj}"/>`:''}</g>`;
+  if(H==='helmet') top=`<g ${O}><path d="M77 64 L100 24 L123 64 Z" fill="url(#${id}m)"/><rect x="75" y="60" width="50" height="7" rx="2" fill="#b08a3c"/><rect x="98" y="62" width="4" height="18" fill="url(#${id}m)"/><circle cx="100" cy="24" r="3" fill="#b08a3c"/></g>`;
+  if(H==='cap') top=`<g ${O}><path d="M78 60 C78 38 122 38 122 60 C112 54 88 54 78 60Z" fill="${hc}"/></g>`;
+  if(H==='hijab') top=`<path d="M78 64 C78 42 122 42 122 64 C112 56 88 56 78 64Z" fill="${hc}" ${O}/><path d="M80 98 Q100 118 120 98 L126 122 L74 122Z" fill="${hc}" ${O}/>`;
+  // items (held at right hand, 148,259)
+  const IT={
+    book:`<g ${O}><rect x="134" y="236" width="34" height="42" rx="3" fill="#6b2f1f"/><rect x="137" y="239" width="28" height="36" fill="#8b4a2b"/><path d="M151 241 V273" stroke="#c9a54a" stroke-width="2"/></g>`,
+    tablet:`<g ${O}><rect x="132" y="222" width="40" height="52" rx="4" fill="#d9c7a0"/><path d="M140 236 H164 M140 246 H160 M140 256 H166" stroke="#5a4630" stroke-width="2"/><text x="152" y="270" font-size="11" text-anchor="middle" fill="#5a4630" font-family="serif">x²</text></g>`,
+    lens:`<g ${O}><circle cx="160" cy="246" r="14" fill="rgba(200,240,255,.55)"/><rect x="157" y="259" width="6" height="18" fill="#7a5a2e"/></g><path d="M112 226 L196 266 M112 266 L196 226" stroke="#ffe9a6" stroke-width="1.5" opacity=".7"/>`,
+    sword:`<g ${O}><path d="M150 252 C154 300 150 340 140 372 C156 342 162 300 156 252 Z" fill="url(#${id}m)"/><rect x="140" y="246" width="24" height="5" rx="2" fill="#b08a3c"/></g>`,
+    staff:`<g ${O}><rect x="149" y="110" width="5" height="272" rx="2" fill="#6b4a2b"/><circle cx="151.5" cy="108" r="6" fill="#8b6a3b"/></g>`,
+    gear:`<g ${O}><circle cx="160" cy="250" r="16" fill="#b08a3c" stroke="#7a5d22" stroke-width="6" stroke-dasharray="4 3"/><circle cx="160" cy="250" r="5" fill="#5a4630"/></g>`,
+    astrolabe:`<g ${O}><circle cx="160" cy="250" r="18" fill="#c9a54a"/><circle cx="160" cy="250" r="12" fill="none" stroke="#7a5d22"/><path d="M142 250 H178 M160 232 V268 M148 238 L172 262" stroke="#7a5d22" stroke-width="1.2"/><circle cx="160" cy="229" r="3" fill="#c9a54a"/></g>`,
+    wings:''};
+  return `<svg viewBox="0 0 200 400">${defs}${back}${body}${face}${top}${IT[p.item]||''}</svg>`;
 }
 const PEOPLE=[
- {n:'صلاح الدين الأيوبي',y:'1138 – 1193م',head:'helmet',item:'sword',b:'مؤسس الدولة الأيوبية في مصر والشام. انتصر في معركة حطين سنة 1187، واستعاد بعدها القدس، واشتهر بتسامحه مع خصومه.'},
- {n:'ابن سينا',y:'980 – 1037م',head:'turban',item:'book',b:'طبيب وفيلسوف من بخارى. كتابه «القانون في الطب» بقي مرجعاً تدرّسه جامعات أوروبا لقرون.'},
- {n:'الخوارزمي',y:'نحو 780 – 850م',head:'turban',item:'tablet',b:'عالم رياضيات في بيت الحكمة ببغداد. كتابه في الجبر أعطى العلم اسمه، ومن اسمه جاءت كلمة «خوارزمية» اللي بتشتغل فيها كل البرامج اليوم.'},
- {n:'ابن الهيثم',y:'965 – 1040م',head:'turban',item:'lens',b:'عالم البصريات. في «كتاب المناظر» بيّن إن الرؤية بتصير لما الضوء يدخل العين، واعتمد التجربة لإثبات أفكاره، ودرس الحجرة المظلمة أصل الكاميرا.'},
- {n:'عباس بن فرناس',y:'810 – 887م',head:'cap',item:'wings',b:'عالم ومخترع من قرطبة بالأندلس. من أوائل اللي حاولوا الطيران بجناحين، واشتغل على صناعة الزجاج وساعة لقياس الوقت.'},
- {n:'ابن بطوطة',y:'1304 – 1369م',head:'turban',item:'staff',b:'رحّالة من طنجة. سافر نحو ثلاثين سنة بين أفريقيا وآسيا، ودوّن رحلته في كتاب «تحفة النظّار».'},
- {n:'الجزري',y:'1136 – 1206م',head:'turban',item:'gear',b:'مهندس ومخترع من ديار بكر. في كتابه عن «الحيل الهندسية» وصف ساعات مائية ومضخات وآلات بتشتغل لحالها، وكثير بيعتبروه من روّاد الروبوتات.'},
- {n:'طارق بن زياد',y:'توفي نحو 720م',head:'helmet',item:'sword',b:'القائد اللي عبر البحر سنة 711 وبدأ فتح الأندلس. جبل طارق بين المغرب وإسبانيا سُمّي على اسمه.'},
- {n:'مريم الأسطرلابية',y:'القرن العاشر الميلادي',head:'hood',item:'astrolabe',b:'صانعة أسطرلابات في حلب، وهي أداة لقياس مواقع النجوم ومعرفة الوقت والاتجاه. سُمّي حزام كويكبات باسمها تكريماً لها.'}
+ {n:'صلاح الدين الأيوبي',y:'1138 – 1193م',head:'helmet',item:'sword',warrior:1,skin:'#c98d6b',beard:'#2b211c',robe:'#e6d9bf',coat:'#7c1d1d',sash:'#c9a54a',b:'مؤسس الدولة الأيوبية في مصر والشام. انتصر في معركة حطين سنة 1187، واستعاد بعدها القدس، واشتهر بتسامحه مع خصومه.'},
+ {n:'ابن سينا',y:'980 – 1037م',head:'turban',hc:'#f2eee4',item:'book',skin:'#d39c7a',beard:'#3a2d25',robe:'#e8dcc2',coat:'#2f4f6f',b:'طبيب وفيلسوف من بخارى. كتابه «القانون في الطب» بقي مرجعاً تدرّسه جامعات أوروبا لقرون.'},
+ {n:'الخوارزمي',y:'نحو 780 – 850م',head:'turban',hc:'#e9dfc8',item:'tablet',skin:'#c48a66',beard:'#2a2420',beardLen:'short',robe:'#d8c8a4',coat:'#5b4227',b:'عالم رياضيات في بيت الحكمة ببغداد. كتابه في الجبر أعطى العلم اسمه، ومن اسمه جاءت كلمة «خوارزمية» اللي بتشتغل فيها كل البرامج اليوم.'},
+ {n:'ابن الهيثم',y:'965 – 1040م',head:'turban',hc:'#f6f3ec',item:'lens',skin:'#cf9672',beard:'#9a948c',brow:'#6f6a64',robe:'#e3d8c0',coat:'#2c5a4c',b:'عالم البصريات. في «كتاب المناظر» بيّن إن الرؤية بتصير لما الضوء يدخل العين، واعتمد التجربة لإثبات أفكاره، ودرس الحجرة المظلمة أصل الكاميرا.'},
+ {n:'عباس بن فرناس',y:'810 – 887م',head:'cap',hc:'#7b2d26',item:'wings',skin:'#d8a37e',beard:'#3b2b20',beardLen:'short',robe:'#d6c39a',coat:'#8b6b3e',b:'عالم ومخترع من قرطبة بالأندلس. من أوائل اللي حاولوا الطيران بجناحين، واشتغل على صناعة الزجاج وساعة لقياس الوقت.'},
+ {n:'ابن بطوطة',y:'1304 – 1369م',head:'turban',hc:'#fffaf0',item:'staff',skin:'#b97b58',beard:'#2a1f19',robe:'#efe3c8',coat:'#9a6b35',sash:'#7a2f22',b:'رحّالة من طنجة. سافر نحو ثلاثين سنة بين أفريقيا وآسيا، ودوّن رحلته في كتاب «تحفة النظّار».'},
+ {n:'الجزري',y:'1136 – 1206م',head:'turban',hc:'#d9c9a6',item:'gear',skin:'#c99070',beard:'#4a3a2e',robe:'#ddd0b4',coat:'#463764',b:'مهندس ومخترع من ديار بكر. في كتابه عن «الحيل الهندسية» وصف ساعات مائية ومضخات وآلات بتشتغل لحالها، وكثير بيعتبروه من روّاد الروبوتات.'},
+ {n:'طارق بن زياد',y:'توفي نحو 720م',head:'helmet',item:'sword',warrior:1,skin:'#a86f4c',beard:'#1e1814',beardLen:'short',robe:'#d9cdb5',coat:'#26405f',sash:'#8b2b22',b:'القائد اللي عبر البحر سنة 711 وبدأ فتح الأندلس. جبل طارق بين المغرب وإسبانيا سُمّي على اسمه.'},
+ {n:'مريم الأسطرلابية',y:'القرن العاشر الميلادي',head:'hijab',hc:'#34597a',item:'astrolabe',skin:'#d7a07c',beard:null,brow:'#3a2a20',robe:'#e9dcc6',coat:'#7d2f40',sash:'#c9a54a',b:'صانعة أسطرلابات في حلب، وهي أداة لقياس مواقع النجوم ومعرفة الوقت والاتجاه. سُمّي حزام كويكبات باسمها تكريماً لها.'}
 ];
 function speak(t){
   if(!('speechSynthesis' in window)){toast('هالمتصفح ما بيدعم القراءة الصوتية');return}
