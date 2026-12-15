@@ -61,6 +61,25 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .envs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
 .envs button{border:0;border-radius:16px;min-height:84px;font-size:15px;font-weight:600;color:#fff}
 .envs button.on{outline:4px solid var(--acc);outline-offset:2px}
+.people{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;align-content:start}
+.people button{border:0;border-radius:14px;background:#fff;padding:10px;text-align:right;font-size:15px;font-weight:700;color:#111;min-height:58px}
+.people small{display:block;font-weight:400;color:#666;font-size:12px}
+.win.holo{background:transparent;box-shadow:none;overflow:visible;color:#c8f8ff}
+.holo .bar{color:#c8f8ff;text-shadow:0 0 8px #00e5ff}
+.holo .bar button{background:rgba(0,229,255,.16);color:#c8f8ff}
+.holo .bar .pin.on{background:#00b8d4;color:#00262c}
+.holo .rz{border-color:rgba(0,229,255,.6)}
+.fig{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:0}
+.fig svg{height:100%;max-width:100%;overflow:visible;fill:rgba(0,229,255,.16);stroke:#7ff4ff;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 18px rgba(0,229,255,.55));animation:bob 4s ease-in-out infinite,flick 5s steps(1) infinite}
+.fig::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,229,255,.10) 0 2px,transparent 2px 6px);animation:scan 3s linear infinite}
+.fig .base{position:absolute;bottom:-14px;left:15%;right:15%;height:30px;border-radius:50%;border:2px solid #7ff4ff;box-shadow:0 0 18px #00e5ff,inset 0 0 18px #00e5ff;pointer-events:none}
+.cap{background:rgba(0,28,36,.72);border:1px solid rgba(0,229,255,.55);border-radius:14px;padding:10px 12px;margin-top:18px;font-size:14px;line-height:1.6}
+.cap b{display:block;font-size:19px;color:#fff}
+.cap small{color:#7ff4ff}
+.cap button{margin-top:8px;width:100%;height:40px;border:0;border-radius:10px;background:#00b8d4;color:#00262c;font-size:15px;font-weight:700}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes flick{0%,100%{opacity:.9}47%{opacity:.55}48%{opacity:.9}}
+@keyframes scan{to{background-position:0 60px}}
 
 /* HUD */
 .hud{position:fixed;z-index:40;background:rgba(28,28,30,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff}
@@ -116,6 +135,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
   <button data-app="draw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>رسم</button>
   <button data-app="cube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>مجسّم</button>
   <button data-app="env"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="16" cy="7" r="2"/></svg></span>بيئة</button>
+  <button data-app="people"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/></svg></span>شخصيات</button>
   <button data-app="close"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>إغلاق الكل</button>
 </div>
 
@@ -386,14 +406,14 @@ const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const wins=()=>[...document.querySelectorAll('.win')].map(w=>w._obj);
 function open(id){
   if(id==='close'){for(const o of wins()){o.parent.remove(o);o.el.remove()}launch.classList.remove('show');return}
-  const a=APPS[id], w=document.createElement('div'); w.className='win';
+  const a=typeof id==='string'?APPS[id]:id, w=document.createElement('div'); w.className='win'+(a.cls?' '+a.cls:'');
   w.style.width=a.w+'px'; w.style.height=a.h+'px';
   w.innerHTML=`<div class="bar"><button class="pin on" title="تثبيت">${PIN}</button><span>${a.t}</span><button class="near">قرّب</button><button class="far">بعّد</button><button class="x">×</button></div><div class="body">${a.html}</div><div class="rz"></div>`;
   const o=new THREE.Object3D(); o.el=w; w._obj=o; scene.add(o); stage.appendChild(w);
-  const n=wins().length-1, d=focal()*1.7*(1+n*.03);
-  const ang=[0,-.28,.28,-.56,.56][n%5];
+  const n=wins().length-1, d=focal()*(a.d||1.7)*(1+n*.03);
+  const ang=a.ang!=null?a.ang:[0,-.2,.2,-.4,.4][n%5];
   const dir=new THREE.Vector3(Math.sin(ang),0,-Math.cos(ang)).applyQuaternion(camera.quaternion);
-  o.position.copy(dir.multiplyScalar(d)); o.lookAt(0,0,0);
+  o.position.copy(dir.multiplyScalar(d)); if(a.dy)o.position.y+=a.dy*focal(); o.lookAt(0,0,0);
   const pin=w.querySelector('.pin');
   pin.onclick=()=>{ if(o.parent===scene){camera.attach(o);pin.classList.remove('on');toast('النافذة بتمشي معك')} else {scene.attach(o);pin.classList.add('on');toast('النافذة ثابتة بالغرفة')} };
   const dist=f=>{const L=o.position.length()*f;if(L<focal()*.7||L>focal()*5)return;o.position.multiplyScalar(f);o.lookAt(0,0,0)};
@@ -415,7 +435,55 @@ async function paste(inp){
   toast('اضغط مطوّل داخل خانة الرابط واختار «لصق»',4000);
 }
 
+/* historical figures (generic hologram silhouettes, no likeness) */
+const HEAD={turban:'<ellipse cx="100" cy="52" rx="34" ry="15"/><path d="M68 60 C68 30 132 30 132 60"/>',
+  helmet:'<path d="M72 66 C72 34 128 34 128 66 Z"/><path d="M100 34 V16"/>',
+  cap:'<path d="M75 58 C77 38 123 38 125 58 Z"/>',
+  hood:''};
+const ITEM={book:'<rect x="140" y="236" width="36" height="28" rx="3"/><path d="M158 236 V264"/>',
+  tablet:'<rect x="138" y="226" width="40" height="44" rx="4"/><path d="M148 240 L166 256 M166 240 L148 256"/>',
+  lens:'<circle cx="160" cy="248" r="13"/><path d="M118 230 L196 266 M118 266 L196 230" opacity=".55"/>',
+  sword:'<path d="M152 236 V368 M140 246 H164"/>',
+  staff:'<path d="M152 112 V374"/><circle cx="152" cy="108" r="7"/>',
+  gear:'<circle cx="160" cy="250" r="17" stroke-dasharray="5 4" stroke-width="6"/><circle cx="160" cy="250" r="6"/>',
+  astrolabe:'<circle cx="160" cy="250" r="19"/><circle cx="160" cy="250" r="9"/><path d="M141 250 H179 M160 231 V269"/>',
+  wings:''};
+function figure(p){
+  const wings=p.item==='wings'?'<path d="M58 130 L2 232 L54 206 Z"/><path d="M142 130 L198 232 L146 206 Z"/>':'';
+  const hood=p.head==='hood'?'<path d="M66 80 C60 30 140 30 134 80 L146 124 L54 124 Z"/>':'';
+  return `<svg viewBox="0 0 200 380">${wings}${hood}
+    <path d="M100 98 C80 100 62 108 56 122 L44 250 L58 252 L66 160 L60 374 L140 374 L134 160 L142 252 L156 250 L144 122 C138 108 120 100 100 98Z"/>
+    <path d="M100 112 V374 M66 204 H134" fill="none" opacity=".6"/>
+    <circle cx="100" cy="72" r="26"/>${HEAD[p.head]||''}${ITEM[p.item]||''}</svg>`;
+}
+const PEOPLE=[
+ {n:'صلاح الدين الأيوبي',y:'1138 – 1193م',head:'helmet',item:'sword',b:'مؤسس الدولة الأيوبية في مصر والشام. انتصر في معركة حطين سنة 1187، واستعاد بعدها القدس، واشتهر بتسامحه مع خصومه.'},
+ {n:'ابن سينا',y:'980 – 1037م',head:'turban',item:'book',b:'طبيب وفيلسوف من بخارى. كتابه «القانون في الطب» بقي مرجعاً تدرّسه جامعات أوروبا لقرون.'},
+ {n:'الخوارزمي',y:'نحو 780 – 850م',head:'turban',item:'tablet',b:'عالم رياضيات في بيت الحكمة ببغداد. كتابه في الجبر أعطى العلم اسمه، ومن اسمه جاءت كلمة «خوارزمية» اللي بتشتغل فيها كل البرامج اليوم.'},
+ {n:'ابن الهيثم',y:'965 – 1040م',head:'turban',item:'lens',b:'عالم البصريات. في «كتاب المناظر» بيّن إن الرؤية بتصير لما الضوء يدخل العين، واعتمد التجربة لإثبات أفكاره، ودرس الحجرة المظلمة أصل الكاميرا.'},
+ {n:'عباس بن فرناس',y:'810 – 887م',head:'cap',item:'wings',b:'عالم ومخترع من قرطبة بالأندلس. من أوائل اللي حاولوا الطيران بجناحين، واشتغل على صناعة الزجاج وساعة لقياس الوقت.'},
+ {n:'ابن بطوطة',y:'1304 – 1369م',head:'turban',item:'staff',b:'رحّالة من طنجة. سافر نحو ثلاثين سنة بين أفريقيا وآسيا، ودوّن رحلته في كتاب «تحفة النظّار».'},
+ {n:'الجزري',y:'1136 – 1206م',head:'turban',item:'gear',b:'مهندس ومخترع من ديار بكر. في كتابه عن «الحيل الهندسية» وصف ساعات مائية ومضخات وآلات بتشتغل لحالها، وكثير بيعتبروه من روّاد الروبوتات.'},
+ {n:'طارق بن زياد',y:'توفي نحو 720م',head:'helmet',item:'sword',b:'القائد اللي عبر البحر سنة 711 وبدأ فتح الأندلس. جبل طارق بين المغرب وإسبانيا سُمّي على اسمه.'},
+ {n:'مريم الأسطرلابية',y:'القرن العاشر الميلادي',head:'hood',item:'astrolabe',b:'صانعة أسطرلابات في حلب، وهي أداة لقياس مواقع النجوم ومعرفة الوقت والاتجاه. سُمّي حزام كويكبات باسمها تكريماً لها.'}
+];
+function speak(t){
+  if(!('speechSynthesis' in window)){toast('هالمتصفح ما بيدعم القراءة الصوتية');return}
+  speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.rate=.95;
+  const vs=speechSynthesis.getVoices(), v=vs.find(v=>/^ar/i.test(v.lang)); if(v)u.voice=v; else if(vs.length) toast('إذا ما طلع صوت: ثبّت اللغة العربية من إعدادات «تحويل النص إلى كلام»',4500);
+  speechSynthesis.speak(u);
+}
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch{}
+function openHolo(p){
+  open({t:p.n,w:300,h:640,cls:'holo',dy:-.05,ang:0,d:1.35,
+    html:`<div class="fig">${figure(p)}<div class="base"></div></div><div class="cap"><b>${p.n}</b><small>${p.y}</small><div>${p.b}</div><button>احكي</button></div>`,
+    init(b){const say=()=>speak(p.n+'. '+p.b);b.querySelector('.cap button').onclick=say;setTimeout(say,600)},
+    close(){try{speechSynthesis.cancel()}catch{}}});
+}
 const APPS={
+  people:{t:'شخصيات تاريخية',w:440,h:520,
+    html:`<div class="people">${PEOPLE.map((p,i)=>`<button data-i="${i}">${p.n}<small>${p.y}</small></button>`).join('')}</div><p class="hint">اختار شخصية لتطلع كهولوغرام بالغرفة</p>`,
+    init(b,w){b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{w.querySelector('.x').click();openHolo(PEOPLE[+x.dataset.i])})}},
   yt:{t:'يوتيوب',w:480,h:400,
     html:`<div class="row"><input class="url" placeholder="رابط فيديو يوتيوب" inputmode="url"><button class="ps">لصق</button><button class="go">تشغيل</button></div>
       <div class="vid"><div class="yt"></div><p class="ph">انسخ رابط فيديو من تطبيق يوتيوب، اضغط «لصق» ثم «تشغيل»</p></div>
