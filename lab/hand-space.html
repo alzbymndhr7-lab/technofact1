@@ -77,6 +77,14 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .cap b{display:block;font-size:19px;color:#fff}
 .cap small{color:#7ff4ff}
 .cap button{margin-top:8px;width:100%;height:40px;border:0;border-radius:10px;background:#00b8d4;color:#00262c;font-size:15px;font-weight:700}
+.vh .fig{align-items:stretch}
+.vh .fig canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.vh .vc{filter:drop-shadow(0 0 6px rgba(170,120,255,.9)) drop-shadow(0 0 24px rgba(140,90,255,.5));opacity:.94;animation:flick 7s steps(1) infinite}
+.vh .fig::after{background:repeating-linear-gradient(0deg,rgba(180,140,255,.12) 0 1px,transparent 1px 5px)}
+.vh .fig .base{border-color:#c9a8ff;box-shadow:0 0 18px #9a6bff,inset 0 0 18px #9a6bff}
+.vh .ctl button,.vh .pick{background:rgba(150,110,255,.2);color:#efe6ff;border:0;border-radius:12px;height:42px;flex:1;font-size:14px;font-weight:600;display:grid;place-items:center}
+.vh .ctl button.on{background:#9a6bff;color:#fff}
+.vh .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9c8ff;font-size:14px;padding:20px;line-height:1.7}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes flick{0%,100%{opacity:.9}47%{opacity:.55}48%{opacity:.9}}
 @keyframes scan{to{background-position:0 60px}}
@@ -135,6 +143,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
   <button data-app="draw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>رسم</button>
   <button data-app="cube"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>مجسّم</button>
   <button data-app="env"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="16" cy="7" r="2"/></svg></span>بيئة</button>
+  <button data-app="vholo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M8 21v-7a4 4 0 0 1 8 0v7"/><path d="M4 20c2-1 4-1 8-1s6 0 8 1" opacity=".6"/></svg></span>هولوغرام فيديو</button>
   <button data-app="people"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/></svg></span>شخصيات</button>
   <button data-app="close"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></span>إغلاق الكل</button>
 </div>
@@ -528,6 +537,42 @@ function openHolo(p){
     close(){try{speechSynthesis.cancel()}catch{}}});
 }
 const APPS={
+  vholo:{t:'هولوغرام فيديو',w:340,h:660,cls:'holo vh',ang:0,d:1.4,
+    html:`<div class="fig"><canvas class="vc"></canvas><canvas class="pc"></canvas><p class="empty">اختار فيديو لشخص واقف قدّام خلفية خضراء أو سوداء، وبيطلع هون كهولوغرام</p><div class="base"></div></div>
+      <div class="ctl" style="margin-top:20px"><label class="pick">اختار فيديو<input type="file" accept="video/*" hidden></label><button data-k="p">تشغيل / إيقاف</button></div>
+      <div class="ctl"><button data-m="green" class="on">خلفية خضراء</button><button data-m="black">خلفية سوداء</button><button data-m="none">بدون</button></div>`,
+    init(b){
+      const vc=b.querySelector('.vc'),x=vc.getContext('2d',{willReadFrequently:true}),pc=b.querySelector('.pc'),px=pc.getContext('2d'),fig=b.querySelector('.fig');
+      const v=document.createElement('video'); v.playsInline=true; v.loop=true; let mode='green',url=null;
+      b.querySelector('input').onchange=e=>{const f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);v.src=url;v.play().catch(()=>{});b.querySelector('.empty').remove()};
+      b.querySelector('[data-k=p]').onclick=()=>{if(!v.src)return;v.paused?v.play():v.pause()};
+      b.querySelectorAll('[data-m]').forEach(t=>t.onclick=()=>{mode=t.dataset.m;b.querySelectorAll('[data-m]').forEach(u=>u.classList.toggle('on',u===t))});
+      const P=Array.from({length:110},()=>({a:Math.random()*6.28,h:Math.random(),r:.25+Math.random()*.25,s:.4+Math.random()*.9,z:Math.random()*2+.6}));
+      const tick=()=>{
+        if(!b.isConnected){v.pause();if(url)URL.revokeObjectURL(url);return}
+        requestAnimationFrame(tick);
+        const W=fig.clientWidth,H=fig.clientHeight; if(!W||!H) return;
+        if(pc.width!==W||pc.height!==H){pc.width=W;pc.height=H}
+        // particles: a slow purple spiral around the figure
+        px.clearRect(0,0,W,H); px.globalCompositeOperation='lighter'; const t=performance.now()/1000;
+        for(const q of P){q.h-=.0012*q.s; if(q.h<0){q.h=1;q.a=Math.random()*6.28}
+          const ang=q.a+t*q.s*1.3+q.h*9, X=W/2+Math.cos(ang)*W*q.r, Y=H*q.h, front=Math.sin(ang)>0;
+          px.fillStyle=front?'rgba(215,190,255,.85)':'rgba(140,100,255,.35)'; px.beginPath(); px.arc(X,Y,q.z*(front?1.3:.8),0,7); px.fill()}
+        px.globalCompositeOperation='source-over';
+        if(!v.videoWidth||v.readyState<2) return;
+        const h=Math.min(560,H*1.5|0), w=Math.round(h*v.videoWidth/v.videoHeight);
+        if(vc.width!==w||vc.height!==h){vc.width=w;vc.height=h}
+        // fit canvas inside the figure area, standing on the base
+        const k=Math.min(W/w,H/h); vc.style.width=w*k+'px'; vc.style.height=h*k+'px'; vc.style.left=(W-w*k)/2+'px'; vc.style.top=(H-h*k)+'px';
+        x.drawImage(v,0,0,w,h); if(mode==='none') return;
+        const im=x.getImageData(0,0,w,h), d=im.data;
+        for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],bl=d[i+2];let a=255;
+          if(mode==='green'){const m=Math.max(r,bl),df=g-m; if(df>18){a=255-(df-18)*7; if(a<0)a=0; d[i+1]=m}}
+          else{const l=(r*3+g*6+bl)/10; if(l<60){a=(l-22)*7; if(a<0)a=0}}
+          d[i+3]=a}
+        x.putImageData(im,0,0);
+      }; tick();
+    }},
   people:{t:'شخصيات تاريخية',w:440,h:520,
     html:`<div class="people">${PEOPLE.map((p,i)=>`<button data-i="${i}">${p.n}<small>${p.y}</small></button>`).join('')}</div><p class="hint">اختار شخصية لتطلع كهولوغرام بالغرفة</p>`,
     init(b,w){b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{w.querySelector('.x').click();openHolo(PEOPLE[+x.dataset.i])})}},
