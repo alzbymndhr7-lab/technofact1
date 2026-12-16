@@ -1,5 +1,28 @@
 [
   {
+    "slug": "recover-deleted-photos",
+    "date": "2026-12-16",
+    "tags": [
+      "photos",
+      "android",
+      "iphone",
+      "recovery"
+    ],
+    "cover": "images/2026/cover-recover-deleted-photos.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع الصور المحذوفة من الهاتف: ما الذي ينجح فعلًا؟",
+      "excerpt": "استرجاع الصور المحذوفة من الهاتف ممكن خلال 30 يومًا من سلة المحذوفات، وهذه الخطوات لسامسونج وآيفون وصور Google."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-16"
+  },
+  {
     "slug": "starlink-syria-license",
     "date": "2026-12-16",
     "tags": [
