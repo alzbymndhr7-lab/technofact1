@@ -1,0 +1,32 @@
+/* Order + pricing pages: navy and white, same palette as the home page */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+  --bg:#fff;--ink:#14284b;--soft:#5c6a84;--brand:#14284b;--brandInk:#fff;--acc:#14284b;--tint:#f5f7fa;--line:#e2e6ed;--card:#fff;--ok:#14284b}
+body,h1,h2,h3,.logo,.btn,input,select,textarea{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+nav{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.mk{background:var(--ink);border-radius:6px}.mk svg path{stroke:#fff}
+nav .links a{border-radius:6px;color:var(--soft)}
+nav .links a:hover,nav .links a:focus-visible{background:var(--tint);color:var(--ink)}
+.hero,.head{background:#fff;color:var(--ink)}
+.hero::before,.head::before{display:none}
+.hero h1 span,.head h1 span,.hero p,.head p{color:inherit}
+.hero p,.head p{color:var(--soft)}
+.badge{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px}
+.badge i{background:var(--ink)}
+.trust{color:var(--ink)}.trust svg{background:none;color:var(--ink)}
+.ph{box-shadow:0 20px 40px -20px rgba(20,40,75,.4)}
+.btn{border-radius:6px}
+.btn.acc{background:var(--ink);color:#fff}
+.btn.ghost,.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.wa,.wa{background:var(--ink);color:#fff}
+.demo,.ft,.st,.plan,.care,.wallet,form,.contact a,.contact div{border-radius:6px;box-shadow:none}
+.ft .ic,.st b{background:none;color:var(--ink)}.ft .ic svg{color:var(--ink)}
+.plan.pop{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tag{background:var(--ink);color:#fff;border-radius:6px}
+input,select,textarea{border-radius:6px}
+.chips label:has(input:checked){border-color:var(--ink);background:var(--tint)}
+.chips input{accent-color:var(--ink)}
+.plan li svg,.contact svg,summary::after{color:var(--ink)}
+.cta{border-radius:6px}
+footer{background:#fff;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+.float{background:var(--ink);box-shadow:0 12px 32px -12px rgba(20,40,75,.4)}

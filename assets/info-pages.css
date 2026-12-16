@@ -1,5 +1,5 @@
-/* Techno Fact — static info pages (about / contact / privacy). One accent colour, same dark palette as the home page. */
-:root{color-scheme:dark;--bg:#07051a;--card:#0e0b2c;--ink:#eef0ff;--soft:#a3a0d6;--line:#2a2468;--a:#19f0ff}
+/* Techno Fact — static info pages (about / contact / privacy). Navy and white, same palette as the home page. */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14284b;--soft:#5c6a84;--line:#e2e6ed;--a:#14284b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 'IBM Plex Sans Arabic','Readex Pro',Tahoma,sans-serif}
@@ -7,30 +7,30 @@ a{color:var(--a)}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
 nav{border-bottom:1px solid var(--line);padding:14px 0}
 nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1100px}
-.logo{display:flex;align-items:center;gap:10px;font:700 21px 'Reem Kufi',sans-serif;color:var(--ink);text-decoration:none}
-.mk{width:36px;height:36px;border-radius:10px;background:var(--a);display:grid;place-items:center}
-.mk svg path{stroke:#07051a}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);text-decoration:none}
+.mk{width:36px;height:36px;border-radius:6px;background:var(--a);display:grid;place-items:center}
+.mk svg path{stroke:#fff}
 nav .links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav .links a{color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:15px}
-nav .links a:hover,nav .links a[aria-current]{color:var(--ink);background:#151142}
+nav .links a{color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:6px;font-size:15px}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink);background:#f5f7fa}
 main{padding:48px 0 64px}
 .kicker{color:var(--a);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 8px}
-h1{font:700 clamp(30px,5vw,44px)/1.25 'Reem Kufi',sans-serif;margin:0 0 12px}
+h1{font:700 clamp(30px,5vw,44px)/1.25 'IBM Plex Sans Arabic',sans-serif;margin:0 0 12px}
 .lead{font-size:19px;color:var(--soft);margin:0 0 8px}
 .date{color:var(--soft);font-size:14px;margin:0 0 28px}
-h2{font:700 23px/1.4 'Reem Kufi',sans-serif;margin:40px 0 8px}
+h2{font:700 23px/1.4 'IBM Plex Sans Arabic',sans-serif;margin:40px 0 8px}
 h3{font-size:18px;margin:22px 0 4px}
 p{margin:0 0 14px}
 ul{padding-inline-start:22px;margin:0 0 14px}
 li{margin-bottom:6px}
 hr{border:0;border-top:1px solid var(--line);margin:48px 0}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;margin:28px 0;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;margin:28px 0;overflow:hidden}
 .facts div{padding:16px clamp(12px,3vw,20px);border-inline-start:1px solid var(--line)}
 .facts div:first-child{border-inline-start:0}
-.facts b{display:block;font:700 clamp(22px,5vw,30px)/1.2 'Reem Kufi',sans-serif;color:var(--ink)}
+.facts b{display:block;font:700 clamp(22px,5vw,30px)/1.2 'IBM Plex Sans Arabic',sans-serif;color:var(--ink)}
 .facts span{color:var(--soft);font-size:14px}
 .ways{display:grid;gap:12px;margin:24px 0}
-.way{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none;color:var(--ink)}
 .way:hover{border-color:var(--a)}
 .way b{font-size:18px;display:block}
 .way span{color:var(--soft);font-size:14.5px}
