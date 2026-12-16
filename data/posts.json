@@ -1,5 +1,28 @@
 [
   {
+    "slug": "recover-hacked-x-account",
+    "date": "2026-12-16",
+    "tags": [
+      "x",
+      "twitter",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-x-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب تويتر (إكس) مخترق بدون إيميل: الخطوات الرسمية",
+      "excerpt": "استرجاع حساب تويتر مخترق يبدأ بالبريد أو رقم الهاتف، وإذا فقدتهما معًا فالحل هو نموذج الدعم الرسمي. إليك الخطوات بالترتيب."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-16"
+  },
+  {
     "slug": "recover-deleted-photos",
     "date": "2026-12-16",
     "tags": [
