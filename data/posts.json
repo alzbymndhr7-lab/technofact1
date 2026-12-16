@@ -1,5 +1,27 @@
 [
   {
+    "slug": "starlink-syria-license",
+    "date": "2026-12-16",
+    "tags": [
+      "starlink",
+      "syria",
+      "internet"
+    ],
+    "cover": "images/2026/cover-starlink-syria-license.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ستارلينك في سوريا رسميًا: من يستطيع الاشتراك ومتى وكم السعر؟",
+      "excerpt": "ستارلينك في سوريا حصل على الترخيص، لكن البداية للشركات والمؤسسات، والأسعار لم تُعلن بعد. إليك الشروط والمواعيد."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-16"
+  },
+  {
     "slug": "fix-iphone-overheating",
     "date": "2026-12-15",
     "tags": [
