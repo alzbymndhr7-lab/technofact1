@@ -141,7 +141,7 @@ ${tags.map((t) => `<meta property="article:tag" content="${xesc(t)}">`).join('\n
 </head><body>
 <header><div class="wrap nav">
   <a class="logo" href="../../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
-  <nav><a href="../">المقالات</a><a class="hide-s" href="../../academy/">الدورات</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
+  <nav><a href="../">المقالات</a><a class="hide-s" href="../../academy/">الأكاديمية</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
 </div></header>
 <main class="wrap"><article>
   <div class="crumbs"><a href="../../">الرئيسية</a> / <a href="../">المقالات</a></div>
@@ -201,7 +201,7 @@ export function articlesIndexHTML(posts, settings = {}) {
 </head><body>
 <header><div class="wrap nav">
   <a class="logo" href="../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
-  <nav><a href="./">المقالات</a><a class="hide-s" href="../academy/">الدورات</a><a class="cta" href="../order/">اطلب موقعك</a></nav>
+  <nav><a href="./">المقالات</a><a class="hide-s" href="../academy/">الأكاديمية</a><a class="cta" href="../order/">اطلب موقعك</a></nav>
 </div></header>
 <main class="wrap">
   <div class="idx-h"><div class="crumbs"><a href="../">الرئيسية</a> / المقالات</div><h1>كل المقالات</h1><p>${list.length} مقالة، من الأحدث إلى الأقدم.</p></div>
