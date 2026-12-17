@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-telegram-account",
+    "date": "2026-12-17",
+    "tags": [
+      "telegram",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-telegram-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب تليجرام مخترق أو بدون رقم الهاتف: الحل لكل حالة",
+      "excerpt": "استرجاع حساب تليجرام مخترق ممكن إن بقي رقمك معك أو جهاز مسجّل الدخول: خطوات طرد المخترق وحل مشكلة الكود وكلمة السر المنسية."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-17"
+  },
+  {
     "slug": "recover-hacked-x-account",
     "date": "2026-12-16",
     "tags": [
