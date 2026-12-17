@@ -8,86 +8,307 @@
 <link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/">
 <meta property="og:title" content="أدوات مجانية بالعربي | تكنو فاكت">
 <meta property="og:description" content="تحويل الملفات، أمان الحسابات، الذكاء الاصطناعي وأدوات المبرمجين. مجانية وتعمل داخل متصفحك.">
-<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/scam-message-checker.webp">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/image-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('tf-mode')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tools.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-main{max-width:1040px}
-.top .in{max-width:1040px}
-.search{position:relative;max-width:560px}
-.search input{width:100%;min-height:50px;padding:12px 16px;padding-inline-start:44px;border-radius:var(--r);border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-.chips button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--aink)}
-.chips button span{color:var(--mut);font-weight:500;margin-inline-start:4px}
-.chips button[aria-pressed=true] span{color:#c9d3e6}
-.cat{margin-top:30px}
-.cat h2{margin:0 0 12px;font-size:19px;display:flex;align-items:baseline;gap:8px}
-.cat h2 small{color:var(--mut);font-weight:500;font-size:14px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.tgrid a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);background:var(--card);transition:border-color .15s}
-.tgrid a:hover{border-color:var(--a)}
-.tgrid b{display:block;font-size:16.5px;margin-bottom:4px}
-.tgrid small{display:block;color:var(--mut);font-size:14px;line-height:1.6}
-.tgrid a .go{display:block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--a)}
-.none{color:var(--mut);padding:24px 0}
-.trust{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;max-width:720px}
-.trust strong{color:var(--ink)}
+:root,[data-theme=light]{color-scheme:light;--n:#14284b;--on:#ffffff;--bg:#ffffff;--soft:#f5f7fa;--line:#e2e6ed;--line2:#c9d0dc;--ink:#14284b;--mut:#5c6a84}
+[data-theme=dark]{color-scheme:dark;--n:#ffffff;--on:#14284b;--bg:#0f1d37;--soft:#14284b;--line:#263b61;--line2:#3b5079;--ink:#ffffff;--mut:#aab6cc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--n);outline-offset:3px}
+
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px}
+.logo i{font-style:normal;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--n);color:var(--on);font-family:'JetBrains Mono',monospace;font-size:12px}
+.top nav{display:flex;gap:2px;margin-inline-start:auto}
+.top nav a{padding:8px 12px;text-decoration:none;color:var(--mut);font-size:15px;font-weight:500}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--n)}
+.mode{width:38px;height:38px;border-radius:6px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+
+.hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:end}
+.eyebrow{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 14px}
+h1{margin:0;font-size:clamp(32px,5.2vw,56px);line-height:1.22;font-weight:700;letter-spacing:-.5px;max-width:15ch}
+.lead{margin:18px 0 0;color:var(--mut);font-size:18px;max-width:56ch}
+.count{border-inline-start:1px solid var(--line);padding-inline-start:28px}
+.count b{display:block;font-size:96px;line-height:1;font-weight:700;letter-spacing:-3px;font-feature-settings:"tnum"}
+.count span{display:block;font-size:17px;font-weight:600;margin-top:8px}
+.count small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+
+.cmd{position:relative;margin-top:34px;max-width:720px}
+.cmd input{width:100%;height:62px;padding:0 54px;border:1.5px solid var(--n);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:18px;outline:none;-webkit-appearance:none}
+.cmd input::placeholder{color:var(--mut)}
+.cmd input::-webkit-search-cancel-button{display:none}
+.cmd>svg{position:absolute;inset-inline-start:20px;top:21px;color:var(--ink);pointer-events:none}
+.cmd kbd{position:absolute;inset-inline-end:16px;top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);border:1px solid var(--line2);border-radius:4px;padding:2px 8px}
+.res{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line2);border-radius:6px;box-shadow:0 18px 40px -16px rgba(20,40,75,.35);z-index:30;padding:6px;max-height:min(60vh,440px);overflow:auto}
+.res a{display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:4px;text-decoration:none}
+.res a[aria-selected=true],.res a:hover{background:var(--soft)}
+.res a b{font-weight:600;display:block}
+.res a small{display:block;color:var(--mut);font-size:13.5px}
+.res a .g{flex:none;width:28px;height:28px}
+.res .empty{padding:14px;color:var(--mut)}
+
+.sec{padding:56px 0 8px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sec-h h2{margin:0;font-size:26px;font-weight:700}
+.sec-h p{margin:0;color:var(--mut);font-size:15px}
+.intents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.intents a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.intents a:nth-child(odd){padding-inline-end:28px;border-inline-end:1px solid var(--line)}
+.intents a:nth-child(even){padding-inline-start:28px}
+.intents q{quotes:none;font-size:19px;font-weight:600;line-height:1.5}
+.intents small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.intents .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
+.intents a:hover .arr{background:var(--n);color:var(--on);border-color:var(--n);transform:translateX(-4px)}
+.intents a:hover q{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+.catnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-top:56px}
+.catnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.catnav .wrap::-webkit-scrollbar{display:none}
+.catnav a{flex:none;display:flex;align-items:center;gap:8px;padding:16px 14px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.catnav a span{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.catnav a:hover{color:var(--ink)}
+.catnav a.on{color:var(--ink);border-bottom-color:var(--n)}
+
+.cat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;padding:52px 0;border-bottom:1px solid var(--line)}
+.cat:last-child{border-bottom:0}
+.cat-side{position:sticky;top:84px;align-self:start}
+.cat-no{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--mut);direction:ltr;text-align:right}
+.cat-side h2{margin:6px 0 10px;font-size:30px;line-height:1.3;font-weight:700}
+.cat-side p{margin:0;color:var(--mut);font-size:15.5px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.tool{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.tools .tool:nth-child(odd){border-inline-end:1px solid var(--line);padding-inline-end:44px}
+.tools .tool:nth-child(even){padding-inline-start:24px;padding-inline-end:44px}
+.tool .g{width:40px;height:40px;color:var(--ink);transition:transform .25s}
+.tool b{display:block;font-size:18px;font-weight:600;line-height:1.45}
+.tool small{display:block;color:var(--mut);font-size:14.5px;margin-top:4px;line-height:1.6}
+.tool .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tool .meta span{font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:1px 9px}
+.tool .meta span.new{background:var(--n);border-color:var(--n);color:var(--on)}
+.tool .go{position:absolute;inset-inline-end:12px;top:26px;opacity:0;transform:translateX(6px);transition:.2s;color:var(--ink)}
+.tool:hover{background:var(--soft)}
+.tool:hover .g{transform:translateY(-2px)}
+.tool:hover .go{opacity:1;transform:none}
+
+.band{background:var(--n);color:var(--on);margin-top:40px}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;padding-top:56px;padding-bottom:56px;align-items:center}
+.band h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.35}
+.band p{margin:14px 0 0;opacity:.85;font-size:16.5px}
+.band ul{list-style:none;margin:0;padding:0}
+.band li{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--on) 18%,transparent)}
+.band li:last-child{border:0}
+.band li b{font-size:34px;font-weight:700;min-width:44px;font-feature-settings:"tnum"}
+footer{padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .count{border:0;border-top:1px solid var(--line);padding:22px 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .count b{font-size:64px}
+  .count span{margin:0}
+  .count small{flex-basis:100%;margin:0}
+  .cat{grid-template-columns:1fr;gap:20px;padding:40px 0}
+  .cat-side{position:static}
+  .band .wrap{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .top nav a:not([aria-current]){display:none}
+  .hero{padding:34px 0 28px}
+  .lead{font-size:16.5px}
+  .cmd input{height:56px;font-size:16px;padding:0 48px}
+  .cmd>svg{top:18px;inset-inline-start:16px}
+  .cmd kbd{display:none}
+  .intents{grid-template-columns:1fr}
+  .intents a:nth-child(n){padding:18px 0;border-inline-end:0}
+  .intents q{font-size:17px}
+  .tools{grid-template-columns:1fr}
+  .tools .tool:nth-child(n){border-inline-end:0;padding:20px 0}
+  .tool .go{display:none}
+  .sec-h{flex-direction:column;align-items:stretch;gap:4px}
+  .sec{padding-top:40px}
+  .catnav{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
+<header class="top"><div class="wrap">
   <a class="logo" href="../"><i>TF</i>تكنو فاكت</a>
-  <nav aria-label="روابط"><a href="../">الرئيسية</a><a href="../#blog">المقالات</a></nav>
+  <nav aria-label="روابط الموقع"><a href="../">الرئيسية</a><a href="../#blog">المقالات</a><a href="./" aria-current="page">الأدوات</a></nav>
+  <button class="mode" id="mode" type="button" aria-label="الوضع الليلي">☾</button>
 </div></header>
+
 <main>
-  <h1>أدوات مجانية</h1>
-  <p class="lead" id="lead">أدوات بالعربي تعمل داخل متصفحك: حوّل ملفاتك، واحمِ حساباتك، واستفد من الذكاء الاصطناعي. بدون تسجيل وبدون رفع ملفاتك لأي سيرفر.</p>
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="eyebrow">أدوات تكنو فاكت</p>
+      <h1>أدوات مجانية لملفاتك وحساباتك، في مكان واحد.</h1>
+      <p class="lead">حوّل صورك وملفات PDF، وافحص الرسائل والروابط المشبوهة، واكتب برومبتات أفضل للذكاء الاصطناعي. بدون تسجيل، وبدون أن تغادر ملفاتك جهازك.</p>
+      <div class="cmd" id="cmd">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="q">ابحث عن أداة</label>
+        <input id="q" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="res" autocomplete="off" placeholder="ماذا تريد أن تفعل؟ مثلاً: صور إلى PDF">
+        <kbd aria-hidden="true">/</kbd>
+        <div class="res" id="res" role="listbox" aria-label="نتائج البحث" hidden></div>
+      </div>
+    </div>
+    <div class="count"><b id="total">18</b><span>أداة مجانية</span><small id="catsLine"></small></div>
+  </div></section>
 
-  <div class="search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <label class="sr" for="q">ابحث في الأدوات</label>
-    <input id="q" type="search" placeholder="ابحث: PDF، صور، كلمة سر، JSON…" autocomplete="off">
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><h2>ابدأ من مشكلتك</h2><p>اختر الجملة التي تشبه موقفك، ونفتح لك الأداة المناسبة.</p></div>
+    <div class="intents" id="intents"></div>
+  </div></section>
 
-  <div id="list" aria-live="polite"></div>
+  <nav class="catnav" aria-label="الأقسام"><div class="wrap" id="catnav"></div></nav>
+  <div class="wrap" id="cats"></div>
 
-  <p class="trust"><strong>ملفاتك تبقى عندك.</strong> كل أدوات التحويل والفحص هنا تعمل داخل متصفحك، فلا تُرفع الصور أو ملفات PDF أو كلمات السر إلى أي سيرفر. الاستثناء الوحيد أداة «هل تسرّبت كلمة سري؟»، وهي ترسل أول 5 رموز فقط من بصمة مشفرة، لا كلمة السر نفسها.</p>
+  <section class="band"><div class="wrap">
+    <div>
+      <h2>ملفاتك لا تغادر جهازك.</h2>
+      <p>أغلب مواقع التحويل ترفع ملفاتك إلى سيرفراتها. أدواتنا تعمل بالكامل داخل متصفحك، فصور هويتك وعقودك وكلمات سرك تبقى عندك. الاستثناء الوحيد أداة «هل تسرّبت كلمة سري؟»، وهي ترسل أول 5 رموز فقط من بصمة مشفرة، لا كلمة السر نفسها.</p>
+    </div>
+    <ul>
+      <li><b>0</b><span>ملفات تُرفع إلى أي سيرفر</span></li>
+      <li><b>0</b><span>تسجيل أو حساب مطلوب</span></li>
+      <li><b>0</b><span>علامات مائية على ملفاتك</span></li>
+    </ul>
+  </div></section>
 </main>
-<footer>© تكنو فاكت</footer>
+<footer>© تكنو فاكت · <a href="../">العودة إلى الموقع</a></footer>
+
 <script src="tools.js"></script>
 <script>
 (function(){
-  var D = window.TF_TOOLS, cat = 'all';
-  var $ = function(id){ return document.getElementById(id); };
-  var ALIAS = { 'image-to-pdf':'صورة صور jpg png pdf بي دي اف تحويل', 'pdf-to-image':'pdf بي دي اف صور jpg png استخراج', 'pdf-merge-split':'pdf بي دي اف دمج تقسيم فصل صفحات', 'image-converter':'صورة صور ضغط تصغير حجم jpg png webp تحويل', 'json-formatter':'json برمجة', 'encoder':'base64 url uuid ترميز برمجة', 'color-contrast':'ألوان لون تباين hex rgb تصميم', 'qr-generator':'qr كيو ار باركود واي فاي wifi' };
-  function norm(s){ return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,''); }
-  function chips(){
-    var counts = {}; D.tools.forEach(function(t){ counts[t[1]] = (counts[t[1]] || 0) + 1; });
-    $('chips').innerHTML = '<button type="button" data-c="all" aria-pressed="' + (cat === 'all') + '">الكل<span>' + D.tools.length + '</span></button>' +
-      D.cats.map(function(c){ return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + c[1] + '<span>' + (counts[c[0]] || 0) + '</span></button>'; }).join('');
-    $('chips').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ cat = b.dataset.c; chips(); render(); }; });
+  var D = window.TF_TOOLS, $ = function(id){ return document.getElementById(id); };
+  var S = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+  function svg(d){ return '<svg class="g" viewBox="0 0 40 40" ' + S + ' aria-hidden="true">' + d + '</svg>'; }
+  var G = {
+    'image-to-pdf': '<rect x="4" y="8" width="17" height="14" rx="1.5"/><path d="M4 19l4.5-4 3.5 3 3-2.5L21 19"/><circle cx="16.5" cy="12.5" r="1.4"/><path d="M14 27h4m-1.5-1.5L18 27l-1.5 1.5"/><path d="M23 18h8l4 4v12a1 1 0 0 1-1 1H23a1 1 0 0 1-1-1V19a1 1 0 0 1 1-1z"/><path d="M31 18v4h4M25 27h6M25 30.5h4"/>',
+    'pdf-to-image': '<path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 4v4h4M8 12h6M8 15.5h4"/><path d="M22 13h4m-1.5-1.5L26 13l-1.5 1.5"/><rect x="18" y="20" width="18" height="15" rx="1.5"/><path d="M18 31.5l4.5-4 3.5 3 3-2.5 7 4"/><circle cx="31" cy="24.5" r="1.4"/>',
+    'pdf-merge-split': '<path d="M6 5h9l4 4v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M15 5v4h4"/><path d="M22 19h9l4 4v11a1 1 0 0 1-1 1H22a1 1 0 0 1-1-1V20a1 1 0 0 1 1-1z"/><path d="M31 19v4h4"/><path d="M12 25v3a3 3 0 0 0 3 3h3m-2-2l2 2-2 2"/>',
+    'image-converter': '<rect x="4" y="6" width="22" height="18" rx="1.5"/><path d="M4 20.5l6-5.5 4.5 4 4-3 7.5 6"/><circle cx="20" cy="11.5" r="1.8"/><path d="M30 14v14a2 2 0 0 1-2 2H15m3-3l-3 3 3 3"/>',
+    'scam-message-checker': '<path d="M6 6h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H14l-6 5v-5H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M16 10v6M16 19.2v.3"/><circle cx="29.5" cy="28.5" r="5.5"/><path d="M33.5 32.5L37 36"/>',
+    'link-checker': '<path d="M15 21l6-6"/><path d="M12.5 17.5l-3 3a4.2 4.2 0 0 0 6 6l3-3"/><path d="M23.5 18.5l3-3a4.2 4.2 0 0 0-6-6l-3 3"/><path d="M29 29l6 6M35 29l-6 6"/>',
+    'password-leak-checker': '<rect x="6" y="17" width="20" height="15" rx="2"/><path d="M10 17v-4a6 6 0 0 1 12 0v4"/><path d="M16 22.5v4"/><path d="M32 8v10M32 22.5v.3"/>',
+    'password-checker': '<rect x="4" y="12" width="32" height="12" rx="2"/><path d="M10 18h.01M15 18h.01M20 18h.01M25 18h.01"/><path d="M4 30h7M13.5 30h7M23 30h5" stroke-width="2.4"/><path d="M30.5 30h5.5" stroke-width="2.4" opacity=".3"/>',
+    'password-generator': '<rect x="4" y="15" width="22" height="12" rx="2"/><path d="M9.5 21h.01M14.5 21h.01M19.5 21h.01"/><path d="M31 5l1.4 3.4L36 10l-3.6 1.4L31 15l-1.4-3.6L26 10l3.6-1.6z"/><path d="M33 24v6M30 27h6"/>',
+    'security-checklist': '<path d="M20 4l12 4.5v9c0 8-5.2 14.4-12 17-6.8-2.6-12-9-12-17v-9z"/><path d="M14.5 19.5l3.8 3.8 7.2-7.8"/>',
+    'privacy-check': '<path d="M3 20s6-10 17-10 17 10 17 10-6 10-17 10S3 20 3 20z"/><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="1.2" fill="currentColor"/>',
+    'security-answers': '<circle cx="15" cy="16" r="10"/><path d="M11.8 13a3.3 3.3 0 1 1 4.4 3.1c-.8.3-1.2 1-1.2 1.8v.8M15 22v.3"/><path d="M24 29l3 3-3 3M30 35h6"/>',
+    'prompt-generator': '<rect x="4" y="7" width="32" height="26" rx="2"/><path d="M10 15l5 5-5 5M18 25h8"/><path d="M29.5 11.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>',
+    'prompt-library': '<path d="M5 8h9a5 5 0 0 1 5 5v21a3.5 3.5 0 0 0-3.5-3.5H5z"/><path d="M35 8h-9a5 5 0 0 0-5 5v21a3.5 3.5 0 0 1 3.5-3.5H35z"/><path d="M8.5 14h6M8.5 18.5h6M25.5 14h6M25.5 18.5h6"/>',
+    'json-formatter': '<path d="M13 6c-3 0-4 1.5-4 4v4.5c0 2-1 3.5-3 3.5 2 0 3 1.5 3 3.5V26c0 2.5 1 4 4 4"/><path d="M27 6c3 0 4 1.5 4 4v4.5c0 2 1 3.5 3 3.5-2 0-3 1.5-3 3.5V26c0 2.5-1 4-4 4"/><path d="M16 13h8M16 18h5M16 23h7"/>',
+    'encoder': '<path d="M5 11h11M5 16h7M5 21h11"/><path d="M19 16h6m-2.5-2.5L25 16l-2.5 2.5"/><rect x="27" y="9" width="9" height="14" rx="1.5"/><path d="M30 13v6M33.5 13v6"/><path d="M5 30h31" opacity=".35"/>',
+    'color-contrast': '<circle cx="20" cy="20" r="14"/><path d="M20 6a14 14 0 0 1 0 28z" fill="currentColor"/>',
+    'qr-generator': '<rect x="5" y="5" width="12" height="12" rx="1"/><rect x="23" y="5" width="12" height="12" rx="1"/><rect x="5" y="23" width="12" height="12" rx="1"/><path d="M9.5 9.5h3v3h-3zM27.5 9.5h3v3h-3zM9.5 27.5h3v3h-3z" fill="currentColor" stroke="none"/><path d="M23 23h5v5M35 23v5M23 32v3h4M31 31h4v4h-4z"/>'
+  };
+  var NEW = { 'image-to-pdf':1,'pdf-to-image':1,'pdf-merge-split':1,'image-converter':1,'privacy-check':1,'security-checklist':1,'security-answers':1,'prompt-library':1,'json-formatter':1,'encoder':1,'color-contrast':1 };
+  var META = {
+    'image-to-pdf':['JPG','PNG','PDF'], 'pdf-to-image':['PDF','JPG','PNG'], 'pdf-merge-split':['PDF'], 'image-converter':['WebP','JPG','PNG'],
+    'scam-message-checker':['SMS','واتساب'], 'link-checker':['تصيد'], 'password-leak-checker':['تسريبات'], 'password-checker':['كلمات السر'], 'password-generator':['كلمات السر'],
+    'security-checklist':['9 حسابات'], 'privacy-check':['بصمة المتصفح'], 'security-answers':['حسابات'], 'prompt-generator':['9 أنواع'], 'prompt-library':['35 برومبت'],
+    'json-formatter':['JSON'], 'encoder':['Base64','URL','UUID'], 'color-contrast':['WCAG'], 'qr-generator':['واي فاي','رابط']
+  };
+  var CATDESC = {
+    convert: 'حوّل الصور وملفات PDF وادمجها وصغّر حجمها، بدون رفعها لأي موقع.',
+    security: 'اكشف رسائل النصب والروابط المشبوهة، وقوِّ كلمات سرك وحساباتك.',
+    ai: 'اكتب برومبتات أوضح تعطيك نتائج أفضل من ChatGPT وClaude وGemini.',
+    dev: 'أدوات صغيرة يحتاجها المبرمج والمصمم كل يوم.',
+    daily: 'أدوات سريعة للاستخدام اليومي.'
+  };
+  var INTENTS = [
+    ['عندي صور مستندات وبدي أجمعها في ملف PDF', 'image-to-pdf'],
+    ['وصلتني رسالة غريبة، هل هي نصب؟', 'scam-message-checker'],
+    ['بدي أبعت صور كبيرة وحجمها لازم يصغر', 'image-converter'],
+    ['بدي أطلّع صفحة واحدة من ملف PDF طويل', 'pdf-merge-split'],
+    ['حدا بعتلي رابط ومش متأكد منه', 'link-checker'],
+    ['هل كلمة سري موجودة عند الهكر؟', 'password-leak-checker'],
+    ['بدي برومبت جاهز للدراسة أو الشغل', 'prompt-library'],
+    ['بدي أشارك الواي فاي مع الضيوف بسهولة', 'qr-generator']
+  ];
+  var tool = {}; D.tools.forEach(function(t){ tool[t[0]] = t; });
+  var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6"/></svg>';
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  $('total').textContent = D.tools.length;
+  $('catsLine').textContent = 'في ' + D.cats.length + ' أقسام، وتزيد باستمرار';
+
+  $('intents').innerHTML = INTENTS.filter(function(x){ return tool[x[1]]; }).map(function(x){ var t = tool[x[1]];
+    return '<a href="' + t[0] + '/"><span><q>' + esc(x[0]) + '</q><small>' + esc(t[2]) + '</small></span><span class="arr">' + ARR + '</span></a>'; }).join('');
+
+  $('catnav').innerHTML = D.cats.map(function(c){ var n = D.tools.filter(function(t){ return t[1] === c[0]; }).length;
+    return '<a href="#' + c[0] + '" data-c="' + c[0] + '">' + c[1] + ' <span>' + n + '</span></a>'; }).join('');
+
+  $('cats').innerHTML = D.cats.map(function(c, i){
+    var items = D.tools.filter(function(t){ return t[1] === c[0]; });
+    return '<section class="cat" id="' + c[0] + '" aria-labelledby="h-' + c[0] + '"><div class="cat-side"><div class="cat-no">' + String(i + 1).padStart(2, '0') + ' / ' + String(D.cats.length).padStart(2, '0') + '</div><h2 id="h-' + c[0] + '">' + c[1] + '</h2><p>' + (CATDESC[c[0]] || '') + '</p></div><div class="tools">' +
+      items.map(function(t){ return '<a class="tool" href="' + t[0] + '/">' + svg(G[t[0]] || '') + '<span><b>' + esc(t[2]) + '</b><small>' + esc(t[3]) + '</small><span class="meta">' + (NEW[t[0]] ? '<span class="new">جديد</span>' : '') + (META[t[0]] || []).map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('') + '</span></span><span class="go">' + ARR + '</span></a>'; }).join('') +
+      '</div></section>';
+  }).join('');
+
+  var links = {}; $('catnav').querySelectorAll('a').forEach(function(a){ links[a.dataset.c] = a; });
+  var nav = $('catnav');
+  function activate(id){
+    Object.keys(links).forEach(function(k){ links[k].classList.toggle('on', k === id); });
+    var a = links[id]; if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
   }
-  function render(){
-    var q = norm($('q').value.trim());
-    var html = '', n = 0;
-    D.cats.forEach(function(c){
-      if (cat !== 'all' && cat !== c[0]) return;
-      var items = D.tools.filter(function(t){ return t[1] === c[0] && (!q || norm(t[2] + ' ' + t[3] + ' ' + (ALIAS[t[0]] || '')).indexOf(q) > -1); });
-      if (!items.length) return;
-      n += items.length;
-      html += '<section class="cat"><h2>' + c[1] + ' <small>' + items.length + '</small></h2><div class="tgrid">' +
-        items.map(function(t){ return '<a href="' + t[0] + '/"><b>' + t[2] + '</b><small>' + t[3] + '</small><span class="go">افتح الأداة ←</span></a>'; }).join('') + '</div></section>';
-    });
-    $('list').innerHTML = n ? html : '<p class="none">لا توجد أداة بهذا الاسم. جرّب كلمة أخرى.</p>';
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) activate(e.target.id); }); }, { rootMargin: '-35% 0px -60% 0px' });
+    document.querySelectorAll('.cat').forEach(function(s){ io.observe(s); });
   }
-  $('q').addEventListener('input', render);
-  var m = location.hash.match(/^#(\w+)$/); if (m && D.cats.some(function(c){ return c[0] === m[1]; })) cat = m[1];
-  window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if (D.cats.some(function(c){ return c[0] === h; })) { cat = h; chips(); render(); } });
-  chips(); render();
+  var h = location.hash.slice(1); if (links[h]) setTimeout(function(){ document.getElementById(h).scrollIntoView(); activate(h); }, 50);
+
+  var ALIAS = { 'image-to-pdf':'صوره صور jpg png pdf بي دي اف تحويل مستند مستندات جمع', 'pdf-to-image':'pdf بي دي اف صور jpg png استخراج صفحه', 'pdf-merge-split':'pdf بي دي اف دمج تقسيم فصل صفحات استخراج', 'image-converter':'صوره صور ضغط تصغير حجم jpg png webp تحويل', 'scam-message-checker':'رساله نصب احتيال sms واتساب كود', 'link-checker':'رابط لينك تصيد مشبوه', 'password-leak-checker':'كلمه سر باسورد تسريب هكر', 'password-checker':'كلمه سر باسورد قوه', 'password-generator':'كلمه سر باسورد توليد', 'security-checklist':'حساب حمايه فيسبوك واتساب جوجل', 'privacy-check':'خصوصيه تتبع بصمه', 'security-answers':'سوال امان', 'prompt-generator':'برومبت ذكاء اصطناعي chatgpt claude gemini', 'prompt-library':'برومبت ذكاء اصطناعي chatgpt جاهز', 'json-formatter':'json برمجه', 'encoder':'base64 url uuid ترميز برمجه', 'color-contrast':'الوان لون تباين hex rgb تصميم', 'qr-generator':'qr كيو ار باركود واي فاي wifi' };
+  function norm(s){ return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[\u064B-\u0652]/g,''); }
+  var q = $('q'), res = $('res'), cmd = $('cmd'), sel = -1, hits = [];
+  function score(t, words){
+    var hay = norm(t[2] + ' ' + t[3] + ' ' + (ALIAS[t[0]] || '')), title = norm(t[2]), s = 0;
+    for (var i = 0; i < words.length; i++) { var w = words[i]; if (hay.indexOf(w) < 0) return 0; s += title.indexOf(w) > -1 ? 3 : 1; }
+    return s;
+  }
+  function close(){ res.hidden = true; q.setAttribute('aria-expanded', 'false'); }
+  function search(){
+    var v = norm(q.value.trim());
+    if (!v) return close();
+    var STOP = { 'الي':1, 'الى':1, 'من':1, 'في':1, 'بدي':1, 'اريد':1, 'على':1, 'علي':1, 'to':1 };
+    var words = v.split(/\s+/).filter(function(w){ return !STOP[w] && (w.length > 1 || /[a-z0-9]/.test(w)); });
+    if (!words.length) words = [v];
+    hits = D.tools.map(function(t){ return [t, score(t, words)]; }).filter(function(x){ return x[1] > 0; }).sort(function(a, b){ return b[1] - a[1]; }).map(function(x){ return x[0]; });
+    sel = hits.length ? 0 : -1;
+    res.innerHTML = hits.length ? hits.map(function(t, i){ var cat = D.cats.filter(function(c){ return c[0] === t[1]; })[0][1];
+      return '<a role="option" id="o' + i + '" href="' + t[0] + '/" aria-selected="' + (i === sel) + '">' + svg(G[t[0]] || '') + '<span><b>' + esc(t[2]) + '</b><small>' + esc(cat) + ' · ' + esc(t[3]) + '</small></span></a>'; }).join('')
+      : '<div class="empty">لا توجد أداة بهذا الاسم بعد. جرّب كلمة مثل «PDF» أو «صور» أو «كلمة سر».</div>';
+    res.hidden = false; q.setAttribute('aria-expanded', 'true');
+    if (sel > -1) q.setAttribute('aria-activedescendant', 'o' + sel); else q.removeAttribute('aria-activedescendant');
+  }
+  function move(d){ if (!hits.length) return; sel = (sel + d + hits.length) % hits.length; res.querySelectorAll('a').forEach(function(a, i){ a.setAttribute('aria-selected', i === sel); if (i === sel) a.scrollIntoView({ block: 'nearest' }); }); q.setAttribute('aria-activedescendant', 'o' + sel); }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', function(){ if (q.value.trim()) search(); });
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter' && sel > -1) { e.preventDefault(); location.href = hits[sel][0] + '/'; }
+    else if (e.key === 'Escape') { q.value = ''; close(); }
+  });
+  document.addEventListener('click', function(e){ if (!cmd.contains(e.target)) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+
+  var m = $('mode');
+  function syncMode(){ var d = document.documentElement.dataset.theme === 'dark'; m.textContent = d ? '☀' : '☾'; m.setAttribute('aria-label', d ? 'الوضع النهاري' : 'الوضع الليلي'); }
+  m.onclick = function(){ var d = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('tf-mode', d ? 'dark' : 'light'); } catch (e) {} syncMode(); };
+  syncMode();
 })();
 </script>
 </body>
