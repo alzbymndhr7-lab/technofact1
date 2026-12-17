@@ -1,5 +1,27 @@
 [
   {
+    "slug": "keenadu-android-preinstalled-malware",
+    "date": "2026-12-17",
+    "tags": [
+      "android",
+      "malware",
+      "security"
+    ],
+    "cover": "images/2026/cover-keenadu-android-preinstalled-malware.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "فيروس Keenadu في أجهزة أندرويد جديدة: كيف تعرف أن جهازك مصاب؟",
+      "excerpt": "برمجية Keenadu تأتي مزروعة في بعض أجهزة أندرويد الرخيصة ولا تزيلها إعادة ضبط المصنع: كيف تفحص جهازك وماذا تفعل؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-17"
+  },
+  {
     "slug": "recover-hacked-telegram-account",
     "date": "2026-12-17",
     "tags": [
