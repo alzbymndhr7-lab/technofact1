@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد إجابات أسئلة الأمان | تكنو فاكت</title>
+<meta name="description" content="ولّد إجابات عشوائية لأسئلة الأمان مثل «اسم أمك» و«مدينة ولادتك»، حتى لا يخمّنها أحد ويسترجع حسابك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/security-answers/">
+<meta property="og:title" content="مولّد إجابات أسئلة الأمان | تكنو فاكت">
+<meta property="og:description" content="إجابات عشوائية لأسئلة الأمان لا يخمّنها أحد.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/security-answers.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>مولّد إجابات أسئلة الأمان</h1>
+  <p class="lead">أسئلة مثل «ما اسم أمك؟» و«أين ولدت؟» يعرف إجاباتها أقاربك ومن يتابع حساباتك. الحل: إجابة عشوائية لا علاقة لها بالسؤال، تحفظها في مدير كلمات السر.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" role="group" aria-label="شكل الإجابة">
+        <button type="button" data-m="words" aria-pressed="true">كلمات سهلة الكتابة</button>
+        <button type="button" data-m="chars" aria-pressed="false">حروف عشوائية</button>
+      </div>
+      <button class="btn" type="button" id="again">إجابات جديدة</button>
+    </div>
+    <ul class="files" id="list" style="margin-top:18px"></ul>
+    <label for="custom" style="margin-top:18px">سؤال آخر؟ اكتبه هنا</label>
+    <div class="inline"><div><input class="inp" id="custom" type="text" placeholder="مثلاً: ما اسم أفضل صديق لك؟"></div><button class="btn" type="button" id="add">أضف</button></div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الإجابات تُولَّد داخل متصفحك بمولّد العشوائية الآمن، ولا تُحفظ ولا تُرسل لأي مكان.</span></div>
+  </div>
+  <section class="prose">
+    <h2>كيف أستخدمها؟</h2>
+    <ol>
+      <li>عندما يطلب منك موقع سؤال أمان، اختر السؤال وانسخ الإجابة العشوائية بدل إجابتك الحقيقية.</li>
+      <li><strong>احفظها مباشرة</strong> في مدير كلمات السر، في خانة الملاحظات مع حساب ذلك الموقع. بدون حفظها لن تتذكرها.</li>
+      <li>استخدم إجابة مختلفة لكل موقع، حتى لو تكرر نفس السؤال.</li>
+    </ol>
+    <p>الإجابات بحروف إنجليزية حتى تكتبها بسهولة على أي جهاز، وحتى لا تفشل بسبب اختلاف الهمزات والتشكيل.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var WORDS = 'able acid aged also area army away baby back bake ball band bank base bath bean bear beat bell belt best bike bird blue boat body bold bone book boss bowl brag bulb busy cafe cage cake calm camp card care cart cash cast cave chef chip city clay clip coal coat code coin cold cook cool copy core corn cozy crab crew crop cube cute dark data dawn deck deep deer desk dial diet dirt dish dock door dove draw drum duck dune dust easy echo edge envy epic exit face fact fair farm fast fawn fern film fire fish flag flat flow foam fog folk food foot fork form fort frog fuel fund gate gear gift glad glow glue goat gold golf good gown grid grin gulf hair half hall halo hand harp hawk heat herb hero hill hint hive home honey hook horn host huge icon idea inch iron isle item jade jazz jeep jelly joke judo juice jump jury keen kelp kept kick kind king kite kiwi knee knot lace lake lamp land lava lawn leaf lean lens lift lily lime line lion list loaf lock loft logo loop lucky lunar mango maple march mask math maze meal melt menu mild milk mint mist moon moss moth much mule muse nail navy neat nest news nice node noon north note nova oak oasis ocean olive omen open orbit oval oven owl pace page palm park path peak pear pearl pen pilot pine pink pipe pixel plan plum poem polo pond pony pool port puma quiz race rain ramp rare raven reef rice ring river road robin rock roof rope rose ruby rust safe sail salt sand scarf seal seed shell ship shoe silk sing skate sky slow snow soap sofa soil solar song soup spark star stem stew stone storm sugar sun swan table taco tail tea tent tide tiger toast tomato tool torch tower toy train tree tulip tuna ultra union urban vase velvet vivid voice volt wagon walk wave wax whale wheat wind wing wise wolf wood wool yard yarn yoga zebra zero zest zinc zone'.split(' ');
+  var Q = ['ما اسم والدتك قبل الزواج؟','ما اسم أول مدرسة درست فيها؟','في أي مدينة ولدت؟','ما اسم أول حيوان أليف لك؟','ما فريقك المفضل؟','ما اسم أفضل صديق في طفولتك؟','ما أول سيارة امتلكتها؟'];
+  var mode = 'words', ans = [];
+  function rnd(n){ var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+  function gen(){
+    if (mode === 'chars') { var A = 'abcdefghijkmnpqrstuvwxyz23456789', s = ''; for (var i = 0; i < 16; i++) { if (i && i % 4 === 0) s += '-'; s += A[rnd(A.length)]; } return s; }
+    var w = []; for (var j = 0; j < 4; j++) w.push(WORDS[rnd(WORDS.length)]); return w.join(' ');
+  }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function draw(){
+    $('list').innerHTML = Q.map(function(q, i){
+      return '<li><div class="nm"><small>' + esc(q) + '</small><b style="font-family:var(--ffm);direction:ltr;text-align:right;white-space:normal">' + esc(ans[i]) + '</b></div><div class="acts"><button class="btn sm" data-i="' + i + '">نسخ</button></div></li>';
+    }).join('');
+  }
+  function regen(){ ans = Q.map(gen); draw(); }
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; var t = ans[+b.dataset.i];
+    var ok = function(){ b.textContent = 'تم ✓'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){}); 
+  });
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); regen(); }; });
+  $('again').onclick = regen;
+  $('add').onclick = function(){ var v = $('custom').value.trim(); if (!v) return $('custom').focus(); Q.unshift(v); ans.unshift(gen()); $('custom').value = ''; draw(); };
+  $('custom').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('add').click(); });
+  regen();
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

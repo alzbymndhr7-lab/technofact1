@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة البرومبتات | تكنو فاكت</title>
+<meta name="description" content="أكثر من 35 برومبت جاهز ومجرّب بالعربي لـ ChatGPT وClaude وGemini: دراسة، سيرة ذاتية، إيميلات، تسويق، برمجة، وصور بالذكاء الاصطناعي.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/prompt-library/">
+<meta property="og:title" content="مكتبة البرومبتات | تكنو فاكت">
+<meta property="og:description" content="برومبتات جاهزة بالعربي: انسخ، غيّر التفاصيل، واستخدم.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/prompt-library.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>مكتبة البرومبتات</h1>
+  <p class="lead">برومبتات جاهزة ومجرّبة للدراسة والعمل وصناعة المحتوى والبرمجة والحياة اليومية. اختر واحداً، وغيّر ما بين الأقواس [ ] بمعلوماتك، وانسخه.</p>
+  <div class="card">
+    <label for="q">ابحث</label>
+    <input class="inp" id="q" type="search" placeholder="مثلاً: سيرة ذاتية، تلخيص، كود…" autocomplete="off">
+    <div class="chips" id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
+  </div>
+  <div id="list" style="margin-top:16px;display:grid;gap:12px"></div>
+  <style>#list .card{margin:0}</style>
+  <section class="prose">
+    <h2>كيف أستخدمها؟</h2>
+    <ol>
+      <li>اضغط «نسخ»، ثم الصق البرومبت في Claude أو ChatGPT أو Gemini.</li>
+      <li>استبدل كل ما بين الأقواس <code class="k">[ ]</code> بمعلوماتك الحقيقية. كلما كانت التفاصيل أدق، كانت النتيجة أفضل.</li>
+      <li>إذا لم تعجبك النتيجة، اطلب تعديلها: «أقصر»، «أبسط»، «بأسلوب أكثر رسمية».</li>
+    </ol>
+    <p>تريد برومبتاً مخصصاً لمهمتك؟ جرّب <a href="../prompt-generator/">مولّد البرومبتات</a>. ولا تضع أبداً كلمات سر أو بيانات بنكية في أي برومبت.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var P = [["study", "لخّص درساً للمذاكرة", "لخّص لي الدرس التالي بطريقة تساعدني على المذاكرة:\n1. فكرة الدرس في سطرين.\n2. أهم المفاهيم مع تعريف قصير لكل واحد.\n3. جدول يقارن بين الأشياء المتشابهة إن وُجدت.\n4. 5 أسئلة متوقعة في الامتحان مع إجاباتها.\n\nالدرس:\n[الصق نص الدرس هنا]"], ["study", "اشرح لي كأني طالب مبتدئ", "اشرح لي [الموضوع] كأني طالب لا يعرف عنه شيئاً. ابدأ بتشبيه من الحياة اليومية، ثم اشرح الفكرة خطوة بخطوة، وتجنّب المصطلحات المعقدة، وإذا استخدمت مصطلحاً فاشرحه. اختم بسؤال واحد أختبر به فهمي."], ["study", "اختبرني قبل الامتحان", "أريد أن أراجع [المادة / الفصل]. اسألني 10 أسئلة اختيار من متعدد واحداً تلو الآخر، وانتظر إجابتي قبل السؤال التالي. بعد كل إجابة أخبرني إن كانت صحيحة واشرح السبب باختصار. في النهاية أعطني نتيجتي والمواضيع التي أحتاج مراجعتها."], ["study", "خطة مذاكرة", "ساعدني أضع خطة مذاكرة. عندي امتحان [المادة] بعد [عدد] أيام، والمنهج يتكون من: [الفصول]. أستطيع المذاكرة [عدد] ساعات يومياً. وزّع الفصول على الأيام، واترك يوماً للمراجعة الشاملة، واقترح طريقة مذاكرة مناسبة لكل فصل."], ["study", "صحّح كتابتي", "راجع النص التالي وصحّح الأخطاء الإملائية والنحوية، وحسّن الصياغة دون تغيير المعنى. اعرض النص المصحّح أولاً، ثم جدولاً بأهم الأخطاء وسبب كل تصحيح حتى أتعلم منها.\n\nالنص:\n[الصق النص هنا]"], ["work", "سيرة ذاتية احترافية", "أنت خبير توظيف. ساعدني أكتب سيرة ذاتية لوظيفة [المسمى الوظيفي]. هذه معلوماتي:\n- الخبرات: [الخبرات]\n- التعليم: [التعليم]\n- المهارات: [المهارات]\n\nاكتب ملخصاً مهنياً قوياً من 3 أسطر، وصِغ الخبرات كإنجازات بأرقام حيث يمكن، ورتّب السيرة بأقسام واضحة تناسب أنظمة الفرز الآلي (ATS)."], ["work", "رسالة تقديم لوظيفة", "اكتب رسالة تقديم (Cover Letter) لوظيفة [المسمى] في شركة [اسم الشركة]. أبرز خبرتي في [أهم خبرة] ولماذا أناسب هذه الوظيفة تحديداً. الطول لا يتجاوز 250 كلمة، والأسلوب مهني وواثق بدون مبالغة."], ["work", "تحضير لمقابلة عمل", "أنا مقبل على مقابلة لوظيفة [المسمى]. اعمل كمسؤول توظيف واسألني 8 أسئلة متوقعة، سؤالاً واحداً كل مرة. بعد كل إجابة قيّمها من 10 واقترح إجابة أفضل. ابدأ بالسؤال الأول."], ["work", "إيميل مهني", "اكتب إيميلاً مهنياً إلى [المرسَل إليه] بخصوص [الموضوع]. الهدف: [ماذا تريد أن يحدث]. اجعله مختصراً وواضحاً، مع عنوان مناسب للإيميل وخطوة تالية محددة في النهاية. اكتب نسخة رسمية وأخرى ودّية."], ["work", "لخّص اجتماعاً", "هذه ملاحظات اجتماع. حوّلها إلى ملخص منظم يحتوي: القرارات التي اتُّخذت، والمهام مع صاحب كل مهمة وموعدها، والنقاط المعلّقة. اجعله جاهزاً لإرساله للفريق.\n\nالملاحظات:\n[الصق الملاحظات هنا]"], ["work", "حلّل مشكلة واقترح حلولاً", "عندي هذه المشكلة في العمل: [وصف المشكلة]. حلّلها: ما أسبابها المحتملة؟ ثم اقترح 3 حلول مختلفة، ولكل حل: المميزات، والعيوب، والتكلفة أو الجهد التقريبي. وفي النهاية أخبرني أيها تنصح به ولماذا."], ["work", "جدول بيانات في Excel", "أريد في Excel أن [ما تريد حسابه أو عمله]. بياناتي في الأعمدة: [أسماء الأعمدة]. أعطني المعادلة المناسبة واشرح كل جزء منها، وأخبرني في أي خلية أضعها، وما الخطأ الشائع الذي يجب أن أتجنبه."], ["content", "أفكار محتوى لشهر", "أنا أدير حساباً على [المنصة] عن [مجال الحساب]، وجمهوري [وصف الجمهور]. اقترح 30 فكرة منشور لشهر كامل، منوّعة بين: تعليمي، ونصائح سريعة، وأسئلة تفاعلية، وقصص، وعروض. رتّبها في جدول: اليوم، ونوع المنشور، والفكرة، وأول سطر مقترح."], ["content", "نص فيديو قصير (ريلز)", "اكتب نص فيديو قصير مدته 30 ثانية عن [الموضوع] لمنصة [تيك توك / إنستغرام]. قسّمه إلى: أول 3 ثوانٍ تشد المشاهد، ثم المحتوى، ثم دعوة للمتابعة. اكتب ما يُقال وما يظهر على الشاشة في كل مشهد."], ["content", "وصف منتج يبيع", "اكتب وصفاً لمنتج [اسم المنتج] لمتجر إلكتروني. مميزاته: [المميزات]. العميل المستهدف: [العميل]. ابدأ بفائدة واضحة للعميل وليس بالمواصفات، ثم نقاط مختصرة بالمميزات، ثم سطر يزيل تردد العميل. اكتب نسخة طويلة وأخرى قصيرة لإنستغرام."], ["content", "إعلان ممول", "اكتب 3 نسخ مختلفة لإعلان ممول على [فيسبوك / إنستغرام] لـ [المنتج أو الخدمة]. الجمهور: [الجمهور]. لكل نسخة: عنوان قصير، ونص لا يتجاوز 125 حرفاً، ودعوة لاتخاذ إجراء. نسخة تركز على المشكلة، ونسخة على العرض، ونسخة على الثقة."], ["content", "أعد صياغة نص", "أعد صياغة النص التالي بأسلوب [ودّي / رسمي / حماسي] ليناسب [المنصة أو الجمهور]، واجعله أقصر بنسبة 30% مع الحفاظ على المعنى.\n\nالنص:\n[الصق النص هنا]"], ["content", "عناوين جذابة", "اقترح 10 عناوين جذابة لمقال عن [الموضوع]. نوّعها: سؤال، ورقم (مثل «7 طرق»)، وتحذير، ووعد بنتيجة. تجنّب العناوين المضللة، واجعل كل عنوان أقل من 65 حرفاً."], ["code", "اشرح لي هذا الكود", "اشرح لي الكود التالي سطراً بسطر بلغة بسيطة، ثم أخبرني ماذا يفعل ككل، وهل فيه أخطاء أو مشاكل أمان أو طريقة أفضل لكتابته.\n\n```\n[الصق الكود هنا]\n```"], ["code", "أصلح الخطأ", "يظهر لي هذا الخطأ:\n[الصق رسالة الخطأ]\n\nفي هذا الكود:\n```\n[الصق الكود]\n```\nاشرح سبب الخطأ ببساطة، وأعطني الكود بعد الإصلاح، وأخبرني كيف أتجنب هذا الخطأ مستقبلاً."], ["code", "صفحة ويب كاملة", "اكتب صفحة ويب كاملة في ملف HTML واحد لـ [وصف الصفحة]. المطلوب: تصميم نظيف ومتجاوب مع الهاتف، ودعم العربية من اليمين لليسار، و[الأقسام المطلوبة]. استخدم HTML وCSS وJavaScript بدون مكتبات خارجية، مع تعليقات قصيرة."], ["code", "خطة تعلّم البرمجة", "أريد أن أتعلم [لغة البرمجة أو المجال] من الصفر، ولدي [عدد] ساعات أسبوعياً. ضع لي خطة 8 أسابيع: ماذا أتعلم كل أسبوع، ومشروع صغير أطبّق عليه، ومصادر مجانية مقترحة. ابدأ من الأساسيات تماماً."], ["code", "راجع كودي", "أنت مبرمج خبير تراجع كود زميل. راجع الكود التالي من حيث: الأخطاء، والأمان، والأداء، والقراءة وسهولة الصيانة. رتّب الملاحظات من الأهم للأقل أهمية، واقترح التعديل لكل ملاحظة.\n\n```\n[الصق الكود]\n```"], ["code", "معادلة أو استعلام SQL", "عندي قاعدة بيانات فيها الجداول التالية: [أسماء الجداول والأعمدة]. أريد استعلام SQL يعرض [ما تريده]. اكتب الاستعلام واشرحه، وأخبرني إن كان يحتاج فهرساً (Index) ليكون أسرع."], ["daily", "خطة وجبات أسبوعية", "ضع لي خطة وجبات لأسبوع لعائلة من [العدد] أشخاص، بميزانية [الميزانية] تقريباً. نفضّل [أكلات أو قيود]. أعطني جدولاً بالوجبات، ثم قائمة مشتريات مجمّعة حسب القسم في السوبرماركت."], ["daily", "خطة سفر", "ساعدني أخطط رحلة إلى [المدينة أو الدولة] لمدة [عدد] أيام، الميزانية [الميزانية]، ونحن [عدد الأشخاص ونوعهم: عائلة، أصدقاء]. نحب [الاهتمامات]. أعطني برنامجاً يومياً، وأفضل منطقة للإقامة، ونصائح للتوفير. نبّهني إلى أن أتأكد من الأسعار والمواعيد بنفسي."], ["daily", "ميزانية شهرية", "دخلي الشهري [المبلغ]، ومصاريفي الثابتة: [المصاريف]. ساعدني أعمل ميزانية شهرية واقعية بطريقة 50/30/20 أو طريقة أنسب لي، واقترح أين أوفّر، وكم أقدر أدّخر شهرياً لأصل إلى [هدف الادخار]."], ["daily", "رسالة صعبة", "ساعدني أكتب رسالة لـ [الشخص] بخصوص [الموقف]. أريد أن أكون [صريحاً / لطيفاً / حازماً] دون أن أجرح أحداً أو أخسر العلاقة. اكتب نسختين بأسلوبين مختلفين."], ["daily", "قرار محيّر", "أنا محتار بين [الخيار الأول] و[الخيار الثاني]. ظروفي: [ظروفك]. اعمل لي مقارنة في جدول (المميزات، والعيوب، والتكلفة، والمخاطر)، ثم اسألني 3 أسئلة تساعدني أعرف ما يناسبني أكثر قبل أن تقترح قراراً."], ["daily", "شرح فاتورة أو عقد", "اشرح لي بلغة بسيطة النص التالي (عقد / فاتورة / شروط استخدام). ما أهم الالتزامات علي؟ وما الأشياء التي يجب أن أنتبه لها أو أسأل عنها قبل الموافقة؟ وتذكير: لست محامياً، فنبّهني إذا احتاج الأمر لاستشارة مختص.\n\nالنص:\n[الصق النص]"], ["image", "صورة منتج احترافية", "Professional product photo of [product], placed on [surface], soft studio lighting, clean [color] background, shallow depth of field, high detail, commercial photography, 1:1"], ["image", "شعار بسيط", "Minimalist flat logo for a [type of business] called \"[name]\", simple geometric icon, [color] and white, clean lines, vector style, white background, no extra text"], ["image", "خلفية لمنشور", "Clean abstract background for a social media post about [topic], [color palette] colors, soft shapes, plenty of empty space for text, modern and minimal, 1:1"], ["image", "صورة غلاف يوتيوب", "YouTube thumbnail background for a video about [topic], bold and eye-catching, high contrast, dramatic lighting, empty space on the left for large text, 16:9"], ["image", "رسم توضيحي لمقال", "Flat vector illustration explaining [idea], friendly characters, simple shapes, limited palette of [colors], white background, suitable for a blog article, 16:9"]];
+  var C = [['all','الكل'],['study','دراسة'],['work','عمل ووظائف'],['content','محتوى وتسويق'],['code','برمجة'],['daily','حياة يومية'],['image','صور بالذكاء الاصطناعي']];
+  var cat = 'all';
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hl(t){ return esc(t).replace(/\[([^\]]+)\]/g, '<mark class="flag">[$1]</mark>'); }
+  function norm(s){ return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي'); }
+  function chips(){
+    $('chips').innerHTML = C.map(function(c){ var n = c[0] === 'all' ? P.length : P.filter(function(p){ return p[0] === c[0]; }).length;
+      return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '" style="min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid ' + (cat === c[0] ? 'var(--a)' : 'var(--line2)') + ';background:' + (cat === c[0] ? 'var(--a)' : 'var(--bg)') + ';color:' + (cat === c[0] ? 'var(--aink)' : 'var(--ink)') + ';font:inherit;font-size:14px;font-weight:600;cursor:pointer">' + c[1] + ' <span style="opacity:.7;font-weight:500">' + n + '</span></button>'; }).join('');
+    $('chips').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ cat = b.dataset.c; chips(); render(); }; });
+  }
+  function render(){
+    var q = norm($('q').value.trim());
+    var items = P.map(function(p, i){ return [p, i]; }).filter(function(x){ var p = x[0]; return (cat === 'all' || p[0] === cat) && (!q || norm(p[1] + ' ' + p[2]).indexOf(q) > -1); });
+    $('list').innerHTML = items.length ? items.map(function(x){ var p = x[0], i = x[1], isImg = p[0] === 'image';
+      return '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:18px">' + esc(p[1]) + '</h2><small style="color:var(--mut)">' + C.filter(function(c){ return c[0] === p[0]; })[0][1] + '</small></div>' +
+        '<pre style="white-space:pre-wrap;margin:12px 0 0;padding:14px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);font:inherit;font-size:15px;line-height:1.8"' + (isImg ? ' dir="ltr"' : '') + '>' + hl(p[2]) + '</pre>' +
+        '<div class="row" style="margin-top:12px"><button class="btn pri sm" type="button" data-copy="' + i + '">نسخ</button>' + (isImg ? '' : '<a class="btn sm" target="_blank" rel="noopener" href="https://claude.ai/new?q=' + encodeURIComponent(p[2]) + '">افتح في Claude</a><a class="btn sm" target="_blank" rel="noopener" href="https://chatgpt.com/?q=' + encodeURIComponent(p[2]) + '">افتح في ChatGPT</a>') + '</div></div>';
+    }).join('') : '<p style="color:var(--mut);padding:20px 0">لا توجد نتائج. جرّب كلمة أخرى.</p>';
+  }
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var t = P[+b.dataset.copy][2], ok = function(){ b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+  });
+  $('q').addEventListener('input', render);
+  chips(); render();
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

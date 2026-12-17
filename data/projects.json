@@ -20,6 +20,218 @@
     }
   },
   {
+    "id": "image-to-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/image-to-pdf/",
+    "repo": "",
+    "cover": "images/projects/image-to-pdf.webp",
+    "tags": [
+      "تحويل",
+      "PDF",
+      "صور"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تحويل الصور إلى PDF",
+      "desc": "اجمع صورك في ملف PDF واحد، رتّبها واختر حجم الصفحة والهوامش والجودة. لا تُرفع صورك لأي سيرفر."
+    },
+    "en": {
+      "title": "Images to PDF",
+      "desc": "Combine images into one PDF with page size, margins and quality options — all in your browser."
+    }
+  },
+  {
+    "id": "pdf-to-image",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-to-image/",
+    "repo": "",
+    "cover": "images/projects/pdf-to-image.webp",
+    "tags": [
+      "تحويل",
+      "PDF",
+      "صور"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تحويل PDF إلى صور",
+      "desc": "استخرج صفحات PDF كصور JPG أو PNG بالدقة التي تريدها، واختر الصفحات، وحمّلها في ملف مضغوط."
+    },
+    "en": {
+      "title": "PDF to Images",
+      "desc": "Export PDF pages as JPG or PNG at the resolution you choose, downloaded as a ZIP."
+    }
+  },
+  {
+    "id": "pdf-merge-split",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-merge-split/",
+    "repo": "",
+    "cover": "images/projects/pdf-merge-split.webp",
+    "tags": [
+      "تحويل",
+      "PDF"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "دمج وتقسيم PDF",
+      "desc": "ادمج عدة ملفات PDF في ملف واحد، أو استخرج صفحات معيّنة، أو قسّم الملف إلى صفحات منفصلة."
+    },
+    "en": {
+      "title": "Merge & Split PDF",
+      "desc": "Merge PDFs, extract page ranges or split a file into single pages, in your browser."
+    }
+  },
+  {
+    "id": "image-converter",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/image-converter/",
+    "repo": "",
+    "cover": "images/projects/image-converter.webp",
+    "tags": [
+      "تحويل",
+      "صور",
+      "ضغط"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تحويل وضغط الصور",
+      "desc": "حوّل بين JPG وPNG وWebP وصغّر حجم الصور وأبعادها، لعدة صور مرة واحدة."
+    },
+    "en": {
+      "title": "Image Converter & Compressor",
+      "desc": "Convert between JPG, PNG and WebP and shrink file size and dimensions, in bulk."
+    }
+  },
+  {
+    "id": "privacy-check",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/privacy-check/",
+    "repo": "",
+    "cover": "images/projects/privacy-check.webp",
+    "tags": [
+      "خصوصية",
+      "أمان"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "ماذا تعرف المواقع عنك؟",
+      "desc": "شاهد ما يراه أي موقع عن جهازك ومتصفحك: النظام، والشاشة، والمنطقة الزمنية، وكرت الشاشة، وبصمة المتصفح."
+    },
+    "en": {
+      "title": "What do websites know about you?",
+      "desc": "See what any website can learn about your device and browser, including your browser fingerprint."
+    }
+  },
+  {
+    "id": "security-checklist",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/security-checklist/",
+    "repo": "",
+    "cover": "images/projects/security-checklist.webp",
+    "tags": [
+      "أمان",
+      "حسابات"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "قائمة فحص أمان حساباتك",
+      "desc": "قائمة تفاعلية لتأمين حساباتك على جوجل وفيسبوك وواتساب وغيرها، مع نسبة حماية تتحدث مع كل خطوة."
+    },
+    "en": {
+      "title": "Account Security Checklist",
+      "desc": "An interactive checklist to secure your Google, Facebook, WhatsApp and other accounts, with a live score."
+    }
+  },
+  {
+    "id": "security-answers",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/security-answers/",
+    "repo": "",
+    "cover": "images/projects/security-answers.webp",
+    "tags": [
+      "أمان",
+      "كلمات السر"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "مولّد إجابات أسئلة الأمان",
+      "desc": "إجابات عشوائية لأسئلة الأمان مثل «اسم أمك» و«مدينة ولادتك»، حتى لا يخمّنها أحد."
+    },
+    "en": {
+      "title": "Security Answers Generator",
+      "desc": "Random answers for security questions so no one can guess them."
+    }
+  },
+  {
+    "id": "prompt-library",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/prompt-library/",
+    "repo": "",
+    "cover": "images/projects/prompt-library.webp",
+    "tags": [
+      "ذكاء اصطناعي",
+      "برومبت"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "مكتبة البرومبتات",
+      "desc": "أكثر من 35 برومبت جاهز بالعربي للدراسة والعمل والمحتوى والبرمجة والصور، مع بحث ونسخ بضغطة."
+    },
+    "en": {
+      "title": "Prompt Library",
+      "desc": "35+ ready-to-use Arabic prompts for study, work, content, code and images."
+    }
+  },
+  {
+    "id": "json-formatter",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/json-formatter/",
+    "repo": "",
+    "cover": "images/projects/json-formatter.webp",
+    "tags": [
+      "برمجة",
+      "JSON"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "منسّق JSON",
+      "desc": "رتّب بيانات JSON واختصرها واكتشف مكان الخطأ، داخل متصفحك."
+    },
+    "en": {
+      "title": "JSON Formatter",
+      "desc": "Format, minify and validate JSON with error location, in your browser."
+    }
+  },
+  {
+    "id": "encoder",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/encoder/",
+    "repo": "",
+    "cover": "images/projects/encoder.webp",
+    "tags": [
+      "برمجة",
+      "Base64"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "Base64 والروابط وUUID",
+      "desc": "ترميز وفك ترميز Base64 والروابط مع دعم العربية، وتوليد معرّفات UUID."
+    },
+    "en": {
+      "title": "Base64, URL & UUID",
+      "desc": "Encode/decode Base64 and URLs with Arabic support, and generate UUIDs."
+    }
+  },
+  {
+    "id": "color-contrast",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/color-contrast/",
+    "repo": "",
+    "cover": "images/projects/color-contrast.webp",
+    "tags": [
+      "تصميم",
+      "ألوان"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "فاحص الألوان والتباين",
+      "desc": "افحص تباين الألوان حسب معيار WCAG، مع أكواد HEX وRGB وHSL واقتراح لون مقروء."
+    },
+    "en": {
+      "title": "Color Contrast Checker",
+      "desc": "Check WCAG contrast, get HEX/RGB/HSL codes and a readable color suggestion."
+    }
+  },
+  {
     "id": "prompt-generator",
     "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/prompt-generator/",
     "repo": "",

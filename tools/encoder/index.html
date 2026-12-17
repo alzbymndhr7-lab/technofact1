@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 والروابط وUUID | تكنو فاكت</title>
+<meta name="description" content="رمّز وفك ترميز Base64 والروابط (URL) مع دعم النص العربي، وولّد معرّفات UUID مجاناً وداخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/encoder/">
+<meta property="og:title" content="Base64 والروابط وUUID | تكنو فاكت">
+<meta property="og:description" content="ترميز وفك ترميز Base64 والروابط، وتوليد UUID.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/encoder.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>Base64 والروابط وUUID</h1>
+  <p class="lead">أدوات صغيرة يحتاجها كل مبرمج: ترميز وفك ترميز Base64 والروابط (URL)، وتوليد معرّفات UUID.</p>
+  <div class="card">
+    <div class="seg" role="group" aria-label="الأداة">
+      <button type="button" data-m="b64" aria-pressed="true">Base64</button>
+      <button type="button" data-m="url" aria-pressed="false">URL</button>
+      <button type="button" data-m="uuid" aria-pressed="false">UUID</button>
+    </div>
+    <div id="pText" style="margin-top:18px">
+      <label for="in">النص</label>
+      <textarea id="in" style="direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px;min-height:140px;white-space:pre;overflow:auto" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="enc">ترميز (Encode)</button><button class="btn" type="button" id="dec">فك الترميز (Decode)</button><button class="btn" type="button" id="swap">↕ تبديل</button></div>
+      <p id="msg" style="margin:12px 0 0" aria-live="polite"></p>
+      <label for="out" style="margin-top:12px">النتيجة</label>
+      <textarea id="out" style="direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px;min-height:140px;white-space:pre;overflow:auto" readonly></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copy">نسخ النتيجة</button></div>
+    </div>
+    <div id="pUuid" hidden style="margin-top:18px">
+      <div class="inline"><div><label for="n">العدد</label><select class="inp" id="n"><option>1</option><option selected>5</option><option>10</option><option>50</option></select></div>
+      <div><label class="opt" style="margin-top:30px"><input type="checkbox" id="up"> أحرف كبيرة</label></div>
+      <button class="btn pri" type="button" id="gen">توليد</button></div>
+      <textarea id="uout" style="direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px;min-height:200px;white-space:pre;overflow:auto" readonly style="margin-top:14px"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="ucopy">نسخ الكل</button></div>
+    </div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>كل شيء يتم داخل متصفحك. تنبيه: Base64 ترميز وليس تشفيراً، فأي أحد يقدر يفك ترميزه.</span></div>
+  </div>
+  <section class="prose">
+    <h2>متى أستخدم كل واحدة؟</h2>
+    <ul>
+      <li><strong>Base64:</strong> لتحويل نص أو بيانات إلى حروف آمنة للإرسال، مثل الصور داخل CSS أو بيانات الدخول في بعض الطلبات. يدعم النص العربي.</li>
+      <li><strong>URL:</strong> لتحويل الكلمات العربية والمسافات والرموز إلى صيغة تصلح داخل الروابط، أو لقراءة رابط مليء بعلامات %.</li>
+      <li><strong>UUID:</strong> معرّف فريد عشوائي (الإصدار 4) لقواعد البيانات والملفات.</li>
+    </ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = 'b64';
+  function msg(t, c){ $('msg').textContent = t; $('msg').className = c || ''; }
+  function b64e(s){ var b = new TextEncoder().encode(s), bin = ''; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]); return btoa(bin); }
+  function b64d(s){ s = s.trim().replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, ''); while (s.length % 4) s += '='; var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder('utf-8', { fatal: true }).decode(u); }
+  function go(dir){
+    var v = $('in').value; msg('');
+    try {
+      $('out').value = mode === 'b64' ? (dir ? b64e(v) : b64d(v)) : (dir ? encodeURIComponent(v) : decodeURIComponent(v.replace(/\+/g, ' ')));
+      msg('✓ تم', 'ok-t');
+    } catch (e) { $('out').value = ''; msg(dir ? '✕ تعذّر الترميز.' : '✕ هذا النص ليس ' + (mode === 'b64' ? 'Base64 صحيحاً' : 'رابطاً مرمّزاً بشكل صحيح') + '.', 'bad-t'); }
+  }
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); $('pText').hidden = mode === 'uuid'; $('pUuid').hidden = mode !== 'uuid'; $('out').value = ''; msg(''); if (mode === 'uuid' && !$('uout').value) gen(); }; });
+  $('enc').onclick = function(){ go(true); }; $('dec').onclick = function(){ go(false); };
+  $('swap').onclick = function(){ var t = $('in').value; $('in').value = $('out').value; $('out').value = t; };
+  function uuid(){ if (crypto.randomUUID) return crypto.randomUUID(); var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = Array.from(b, function(x){ return x.toString(16).padStart(2, '0'); }).join(''); return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20); }
+  function gen(){ var n = +$('n').value, a = []; for (var i = 0; i < n; i++) a.push($('up').checked ? uuid().toUpperCase() : uuid()); $('uout').value = a.join('\n'); }
+  $('gen').onclick = gen; $('n').onchange = gen; $('up').onchange = gen;
+  function cp(id, b, label){ if ($(id).value && navigator.clipboard) navigator.clipboard.writeText($(id).value).then(function(){ b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = label; }, 1400); }); }
+  $('copy').onclick = function(){ cp('out', this, 'نسخ النتيجة'); };
+  $('ucopy').onclick = function(){ cp('uout', this, 'نسخ الكل'); };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دمج وتقسيم PDF | تكنو فاكت</title>
+<meta name="description" content="ادمج عدة ملفات PDF في ملف واحد، أو استخرج صفحات معينة، أو قسّم الملف إلى صفحات منفصلة. مجاناً وداخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-merge-split/">
+<meta property="og:title" content="دمج وتقسيم PDF | تكنو فاكت">
+<meta property="og:description" content="ادمج ملفات PDF أو قسّمها مجاناً، بدون رفعها لأي سيرفر.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/pdf-merge-split.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/tinyzip.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>دمج وتقسيم PDF</h1>
+  <p class="lead">اجمع عدة ملفات PDF في ملف واحد، أو استخرج صفحات معينة من ملف، أو قسّمه إلى ملفات منفصلة.</p>
+  <div class="card">
+    <div class="seg" role="group" aria-label="العملية">
+      <button type="button" data-m="merge" aria-pressed="true">دمج ملفات</button>
+      <button type="button" data-m="split" aria-pressed="false">استخراج وتقسيم</button>
+    </div>
+
+    <div id="pMerge" style="margin-top:18px">
+    <label class="drop" id="mfDrop" for="mf">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملفات PDF أو اسحبها هنا</b><small>اختر ملفين أو أكثر، ثم رتّبها</small>
+      <input id="mf" type="file" accept="application/pdf,.pdf" multiple>
+    </label>
+      <ul class="files" id="mlist"></ul>
+      <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="mgo" disabled>دمج وتحميل</button><button class="btn" type="button" id="mclear">مسح الكل</button></div>
+    </div>
+
+    <div id="pSplit" hidden style="margin-top:18px">
+    <label class="drop" id="sfDrop" for="sf">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد</small>
+      <input id="sf" type="file" accept="application/pdf,.pdf">
+    </label>
+      <div id="sopts" hidden>
+        <p id="sinfo" style="margin:16px 0 0;color:var(--mut)"></p>
+        <div class="opts" role="radiogroup" aria-label="طريقة التقسيم">
+          <label class="opt"><input type="radio" name="sm" value="range" checked> استخراج صفحات معيّنة في ملف واحد</label>
+          <label class="opt"><input type="radio" name="sm" value="each"> كل صفحة في ملف منفصل</label>
+        </div>
+        <div id="rangeBox" style="margin-top:14px">
+          <label for="range">الصفحات</label>
+          <input class="inp" id="range" type="text" dir="ltr" placeholder="مثلاً: 1-3, 5, 8-10">
+          <small style="color:var(--mut)">اكتب أرقام الصفحات مفصولة بفاصلة، واستخدم الشرطة للمدى.</small>
+        </div>
+        <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="sgo">استخراج وتحميل</button></div>
+      </div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملفات تُعالج داخل متصفحك فقط، ولا تُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>استخدامات شائعة</h2>
+    <ul>
+      <li>جمع أوراق معاملة أو طلب تقديم في ملف واحد قبل إرساله بالإيميل.</li>
+      <li>استخراج صفحة الشهادة أو الفاتورة فقط من ملف طويل.</li>
+      <li>تقسيم كتاب أو ملف كبير إلى فصول.</li>
+    </ul>
+    <p>ملاحظة: الملفات المحمية بكلمة سر لا يمكن دمجها أو تقسيمها هنا.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mfiles = [], sdoc = null, sname = 'document';
+  function fmtSize(b){ return b < 1024 ? b + ' بايت' : b < 1048576 ? (b/1024).toFixed(0) + ' ك.ب' : (b/1048576).toFixed(1) + ' م.ب'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function bindDrop(input, zone, cb){
+    input.addEventListener('change', function(){ if (input.files.length) cb(Array.from(input.files)); input.value = ''; });
+    ['dragenter','dragover'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.remove('over'); }); });
+    zone.addEventListener('drop', function(ev){ if (ev.dataTransfer.files.length) cb(Array.from(ev.dataTransfer.files)); });
+  }
+  function save(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  function loadImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){ res({ img: img, url: url, w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+
+  function st(t){ $('status').textContent = t; }
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){
+    document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    $('pMerge').hidden = b.dataset.m !== 'merge'; $('pSplit').hidden = b.dataset.m !== 'split'; st('');
+  }; });
+  async function loadPdf(file){ return PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: false }); }
+  function mdraw(){
+    $('mlist').innerHTML = mfiles.map(function(it, i){
+      return '<li><div class="nm"><b>' + esc(it.file.name) + '</b><small>' + it.pages + ' صفحة · ' + fmtSize(it.file.size) + '</small></div><div class="acts">' +
+        '<button class="ibtn" data-a="up" data-i="' + i + '" aria-label="للأعلى"' + (i ? '' : ' disabled') + '>↑</button>' +
+        '<button class="ibtn" data-a="dn" data-i="' + i + '" aria-label="للأسفل"' + (i < mfiles.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="ibtn" data-a="rm" data-i="' + i + '" aria-label="حذف">✕</button></div></li>';
+    }).join('');
+    $('mgo').disabled = mfiles.length < 2;
+    st(mfiles.length === 1 ? 'أضف ملفاً آخر على الأقل للدمج.' : mfiles.length ? mfiles.length + ' ملفات · ' + mfiles.reduce(function(s, f){ return s + f.pages; }, 0) + ' صفحة' : '');
+  }
+  $('mlist').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.i, a = b.dataset.a;
+    if (a === 'rm') mfiles.splice(i, 1);
+    if (a === 'up' && i > 0) mfiles.splice(i - 1, 0, mfiles.splice(i, 1)[0]);
+    if (a === 'dn' && i < mfiles.length - 1) mfiles.splice(i + 1, 0, mfiles.splice(i, 1)[0]);
+    mdraw();
+  });
+  bindDrop($('mf'), $('mfDrop'), async function(files){
+    for (var f of files) {
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') continue;
+      try { var d = await loadPdf(f); mfiles.push({ file: f, doc: d, pages: d.getPageCount() }); }
+      catch (e) { alert('تعذّر فتح «' + f.name + '». قد يكون محمياً بكلمة سر أو تالفاً.'); }
+    }
+    mdraw();
+  });
+  $('mclear').onclick = function(){ mfiles = []; mdraw(); };
+  $('mgo').onclick = async function(){
+    var btn = this; btn.disabled = true; st('جارٍ الدمج…');
+    try {
+      var out = await PDFLib.PDFDocument.create();
+      for (var it of mfiles) { var pages = await out.copyPages(it.doc, it.doc.getPageIndices()); pages.forEach(function(p){ out.addPage(p); }); }
+      var bytes = await out.save(); save(new Blob([bytes], { type: 'application/pdf' }), 'merged.pdf');
+      st('تم الدمج: ' + out.getPageCount() + ' صفحة · ' + fmtSize(bytes.length));
+    } catch (e) { st('حدث خطأ أثناء الدمج.'); }
+    btn.disabled = false;
+  };
+  bindDrop($('sf'), $('sfDrop'), async function(files){
+    var f = files[0]; if (!f) return;
+    try { sdoc = await loadPdf(f); } catch (e) { alert('تعذّر فتح الملف. قد يكون محمياً بكلمة سر أو تالفاً.'); return; }
+    sname = f.name.replace(/\.pdf$/i, '').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40) || 'document';
+    $('sopts').hidden = false; $('sinfo').textContent = f.name + ' · ' + sdoc.getPageCount() + ' صفحة'; $('range').value = ''; st('');
+  });
+  document.querySelectorAll('input[name=sm]').forEach(function(r){ r.onchange = function(){ $('rangeBox').hidden = document.querySelector('input[name=sm]:checked').value !== 'range'; }; });
+  function parse(s, n){
+    var out = [], ok = true;
+    s.replace(/[،؛]/g, ',').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).split(',').forEach(function(part){
+      part = part.trim(); if (!part) return;
+      var m = part.match(/^(\d+)\s*[-–]\s*(\d+)$/), a, b;
+      if (m) { a = +m[1]; b = +m[2]; } else if (/^\d+$/.test(part)) { a = b = +part; } else { ok = false; return; }
+      if (a < 1 || b > n || a > b) { ok = false; return; }
+      for (var i = a; i <= b; i++) out.push(i - 1);
+    });
+    return ok && out.length ? out : null;
+  }
+  $('sgo').onclick = async function(){
+    if (!sdoc) return; var n = sdoc.getPageCount(), mode = document.querySelector('input[name=sm]:checked').value, btn = this;
+    btn.disabled = true;
+    try {
+      if (mode === 'range') {
+        var idx = parse($('range').value, n);
+        if (!idx) { st('اكتب أرقام صفحات صحيحة بين 1 و' + n + '، مثل: 1-3, 5'); btn.disabled = false; return; }
+        var out = await PDFLib.PDFDocument.create(), pages = await out.copyPages(sdoc, idx); pages.forEach(function(p){ out.addPage(p); });
+        var bytes = await out.save(); save(new Blob([bytes], { type: 'application/pdf' }), sname + '-pages.pdf');
+        st('تم استخراج ' + idx.length + ' صفحة.');
+      } else {
+        var files = [];
+        for (var i = 0; i < n; i++) {
+          st('جارٍ تجهيز الصفحة ' + (i + 1) + ' من ' + n + '…');
+          var d = await PDFLib.PDFDocument.create(), pg = await d.copyPages(sdoc, [i]); d.addPage(pg[0]);
+          files.push({ name: sname + '-' + (i + 1) + '.pdf', data: await d.save() });
+        }
+        save(tinyZip(files), sname + '-split.zip'); st('تم تقسيم الملف إلى ' + n + ' ملفات داخل ملف مضغوط (ZIP).');
+      }
+    } catch (e) { st('حدث خطأ أثناء التقسيم.'); }
+    btn.disabled = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

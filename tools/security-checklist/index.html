@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة فحص أمان حساباتك | تكنو فاكت</title>
+<meta name="description" content="قائمة تفاعلية لتأمين حساباتك على جوجل وفيسبوك وإنستغرام وواتساب وتيك توك وتيليغرام وغيرها، مع نسبة حماية تتحدث مع كل خطوة.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/security-checklist/">
+<meta property="og:title" content="قائمة فحص أمان حساباتك | تكنو فاكت">
+<meta property="og:description" content="اعرف نسبة حماية حساباتك وما الخطوات التي تنقصها.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/security-checklist.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>قائمة فحص أمان حساباتك</h1>
+  <p class="lead">علّم على الخطوات التي أنجزتها في كل حساب، واعرف نسبة حماية حساباتك وما الذي ينقصها. التقدم يُحفظ على جهازك فتكمل لاحقاً.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><small style="color:var(--mut)">نسبة الحماية الكلية</small><div id="total" style="font-size:52px;font-weight:700;line-height:1.1">0%</div><small id="totalSub" style="color:var(--mut)"></small></div>
+      <button class="btn sm" type="button" id="reset">البدء من جديد</button>
+    </div>
+    <div class="meter"><b id="meter"></b></div>
+  </div>
+  <div class="card">
+    <label>اختر الحساب</label>
+    <div class="chips" id="tabs" role="tablist" aria-label="الحسابات" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div id="panel" style="margin-top:16px"></div>
+  </div>
+  <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>اختياراتك تُحفظ في متصفحك على هذا الجهاز فقط، ولا تُرسل لأي مكان.</span></div>
+  <section class="prose">
+    <h2>من أين أبدأ؟</h2>
+    <p>ابدأ بـ<strong>«الأساسيات»</strong> ثم <strong>البريد الإلكتروني</strong>، لأن من يسيطر على بريدك يقدر يسترجع كل حساباتك الأخرى. بعدها انتقل للحسابات التي فيها أموال أو محادثات خاصة.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var A = '../../p/';
+  var P = [
+    { id:'basics', n:'الأساسيات', g:'password-manager-guide', items:[
+      'كلمة سر مختلفة لكل حساب مهم (لا تكرر نفس الكلمة)',
+      'أستخدم مدير كلمات سر لحفظها',
+      'نظام الهاتف والتطبيقات محدّثة لآخر إصدار',
+      'قفل شاشة الهاتف برمز أو بصمة',
+      'لا أعطي رمز التحقق (OTP) لأي أحد مهما قال',
+      'أحفظ رموز الاسترداد في مكان آمن خارج الهاتف' ]},
+    { id:'google', n:'جوجل وجيميل', g:'protect-google-account', items:[
+      'فعّلت التحقق بخطوتين',
+      'رقم الهاتف وبريد الاسترداد محدّثان',
+      'راجعت الأجهزة المتصلة وأخرجت ما لا أعرفه',
+      'شغّلت «فحص الأمان» (Security Checkup) مؤخراً',
+      'حذفت التطبيقات التي لها صلاحية على حسابي ولا أستخدمها',
+      'جرّبت مفتاح المرور (Passkey) بدل كلمة السر' ]},
+    { id:'facebook', n:'فيسبوك', g:'protect-facebook-account', items:[
+      'فعّلت المصادقة الثنائية',
+      'فعّلت تنبيهات تسجيل الدخول',
+      'راجعت «أين سجلت الدخول» وأخرجت الأجهزة الغريبة',
+      'رقم هاتفي وبريدي ظاهران لي فقط',
+      'حذفت التطبيقات والمواقع المرتبطة التي لا أستخدمها',
+      'أعرف رسائل التصيد مثل «صفحتك ستُحذف»' ]},
+    { id:'instagram', n:'إنستغرام', g:'protect-instagram-account', items:[
+      'فعّلت المصادقة الثنائية',
+      'بريدي ورقم هاتفي في الحساب صحيحان',
+      'راجعت نشاط تسجيل الدخول',
+      'أتحقق من رسائل إنستغرام الرسمية من داخل التطبيق',
+      'لا أعطي كلمة السر لتطبيقات «زيادة المتابعين»' ]},
+    { id:'whatsapp', n:'واتساب', g:'protect-whatsapp-account', items:[
+      'فعّلت التحقق بخطوتين (رمز PIN من 6 أرقام)',
+      'أضفت بريداً إلكترونياً للاسترداد',
+      'راجعت «الأجهزة المرتبطة» وأزلت الغريب منها',
+      'من يضيفني للمجموعات: «جهات اتصالي» فقط',
+      'فعّلت النسخ الاحتياطي المشفّر',
+      'لا أرسل كود واتساب لأحد حتى لو كان صديقاً' ]},
+    { id:'tiktok', n:'تيك توك', g:'protect-tiktok-account', items:[
+      'فعّلت التحقق بخطوتين',
+      'راجعت الأجهزة المسجّل الدخول منها',
+      'حسابي مرتبط ببريد ورقم أستطيع الوصول إليهما',
+      'لا أفتح روابط «توثيق الحساب» من الرسائل' ]},
+    { id:'telegram', n:'تيليغرام', g:'protect-telegram-account', items:[
+      'فعّلت كلمة السر الإضافية (التحقق بخطوتين)',
+      'راجعت «الأجهزة» وأنهيت الجلسات الغريبة',
+      'رقم هاتفي ظاهر لجهات اتصالي فقط أو لا أحد',
+      'لا أعطي رمز الدخول الذي يصلني من تيليغرام' ]},
+    { id:'apple', n:'Apple ID', g:'protect-apple-account', items:[
+      'التحقق بخطوتين مفعّل',
+      'أضفت جهة اتصال للاسترداد أو مفتاح استرداد',
+      'فعّلت «حماية الجهاز المسروق» على الآيفون',
+      'راجعت قائمة الأجهزة في حسابي' ]},
+    { id:'money', n:'البنك والمحافظ', g:'', items:[
+      'فعّلت إشعارات كل العمليات البنكية',
+      'وضعت سقفاً يومياً للشراء أونلاين',
+      'أستخدم بطاقة منفصلة أو افتراضية للشراء أونلاين',
+      'أتصل بالبنك على رقمه الرسمي فقط، لا على أرقام الرسائل',
+      'تطبيق البنك من المتجر الرسمي فقط' ]}
+  ];
+  var KEY = 'tf-sec-check', S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var cur = P[0].id;
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function done(p){ return p.items.filter(function(_, i){ return S[p.id + i]; }).length; }
+  function totals(){
+    var all = 0, d = 0; P.forEach(function(p){ all += p.items.length; d += done(p); });
+    var pct = Math.round(d / all * 100);
+    $('total').textContent = pct + '%';
+    $('totalSub').textContent = d + ' من ' + all + ' خطوة';
+    $('meter').style.width = Math.max(2, pct) + '%';
+    $('meter').style.background = pct >= 75 ? 'var(--ok)' : pct >= 40 ? 'var(--warn)' : 'var(--bad)';
+  }
+  function tabs(){
+    $('tabs').innerHTML = P.map(function(p){
+      var d = done(p);
+      return '<button type="button" role="tab" aria-selected="' + (p.id === cur) + '" aria-pressed="' + (p.id === cur) + '" data-p="' + p.id + '" style="min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid ' + (p.id === cur ? 'var(--a)' : 'var(--line2)') + ';background:' + (p.id === cur ? 'var(--a)' : 'var(--bg)') + ';color:' + (p.id === cur ? 'var(--aink)' : 'var(--ink)') + ';font:inherit;font-size:14px;font-weight:600;cursor:pointer">' + p.n + ' <span style="opacity:.7;font-weight:500">' + d + '/' + p.items.length + '</span></button>';
+    }).join('');
+    $('tabs').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ cur = b.dataset.p; tabs(); panel(); }; });
+  }
+  function panel(){
+    var p = P.filter(function(x){ return x.id === cur; })[0];
+    $('panel').innerHTML = '<div class="opts" style="grid-template-columns:1fr;margin-top:0">' + p.items.map(function(t, i){
+      return '<label class="opt"><input type="checkbox" data-k="' + p.id + i + '"' + (S[p.id + i] ? ' checked' : '') + '> ' + t + '</label>';
+    }).join('') + '</div>' + (p.g ? '<p style="margin:14px 0 0"><a href="' + A + p.g + '/">اقرأ الدليل الكامل: كيف تحمي حساب ' + p.n + ' ←</a></p>' : '');
+    $('panel').querySelectorAll('input').forEach(function(c){ c.onchange = function(){ if (c.checked) S[c.dataset.k] = 1; else delete S[c.dataset.k]; persist(); totals(); tabs(); }; });
+  }
+  $('reset').onclick = function(){ if (confirm('مسح كل الاختيارات والبدء من جديد؟')) { S = {}; persist(); totals(); tabs(); panel(); } };
+  totals(); tabs(); panel();
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

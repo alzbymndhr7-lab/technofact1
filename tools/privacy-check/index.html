@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماذا تعرف المواقع عنك؟ | تكنو فاكت</title>
+<meta name="description" content="شاهد ما يراه أي موقع عن جهازك ومتصفحك: نظام التشغيل، والشاشة، والمنطقة الزمنية، وكرت الشاشة، وبصمة المتصفح، وكيف تحمي خصوصيتك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/privacy-check/">
+<meta property="og:title" content="ماذا تعرف المواقع عنك؟ | تكنو فاكت">
+<meta property="og:description" content="شاهد ما يراه أي موقع عن جهازك ومتصفحك الآن، بدون إذن منك.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/privacy-check.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>ماذا تعرف المواقع عنك؟</h1>
+  <p class="lead">أي موقع تفتحه يقدر يعرف عن جهازك أكثر مما تتوقع، بدون ما تسجّل أو تضغط على أي شيء. هذا ما يراه أي موقع عنك الآن.</p>
+  <div class="card">
+    <div class="verdict"><strong id="fpTitle">بصمة جهازك</strong><span id="fpSub"></span></div>
+    <p id="fpText" style="margin:8px 0 0;color:var(--mut)"></p>
+  </div>
+  <div class="card"><h2 style="margin:0 0 6px">جهازك ومتصفحك</h2><ul class="checks" id="dev"></ul></div>
+  <div class="card"><h2 style="margin:0 0 6px">مكانك ولغتك</h2><ul class="checks" id="loc"></ul></div>
+  <div class="card"><h2 style="margin:0 0 6px">قدرات جهازك</h2><ul class="checks" id="hw"></ul></div>
+  <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>كل ما في هذه الصفحة يُحسب داخل متصفحك ويُعرض لك فقط، ولا يُحفظ ولا يُرسل لأي مكان. لكن المواقع الأخرى تقدر تجمعه وترسله لنفسها.</span></div>
+  <section class="prose">
+    <h2>لماذا يهمك هذا؟</h2>
+    <p>جمع هذه المعلومات الصغيرة معاً يكوّن <strong>بصمة</strong> شبه فريدة لجهازك. شركات الإعلانات تستخدمها لتتعرّف عليك من موقع لآخر، حتى لو حذفت ملفات تعريف الارتباط (الكوكيز) أو فتحت التصفح الخفي.</p>
+    <p>وغير ما في هذه الصفحة، كل موقع يرى <strong>عنوان IP</strong> الخاص بك، ومنه يعرف دولتك ومدينتك التقريبية وشركة الإنترنت عندك.</p>
+    <h2>كيف تقلّل ما يعرفونه عنك؟</h2>
+    <ul>
+      <li><strong>استخدم متصفحاً يحمي الخصوصية:</strong> مثل Firefox مع «الحماية المشددة من التتبع»، أو Brave، أو Safari، فهي تخفي أو تشوّش جزءاً من البصمة.</li>
+      <li><strong>ارفض الكوكيز غير الضرورية</strong> في نوافذ الموافقة على المواقع.</li>
+      <li><strong>لا تعطِ صلاحية الموقع الجغرافي</strong> إلا للمواقع التي تحتاجها فعلاً، مثل الخرائط.</li>
+      <li><strong>VPN موثوق</strong> يخفي عنوان IP الحقيقي، لكنه لا يخفي بصمة المتصفح.</li>
+    </ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(async function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function row(list, label, value, why){
+    list.push('<li><span class="ic info" aria-hidden="true">i</span><span><strong>' + label + ':</strong> <bdi>' + esc(value) + '</bdi>' + (why ? '<br><small style="color:var(--mut)">' + why + '</small>' : '') + '</span></li>');
+  }
+  var ua = navigator.userAgent, n = navigator;
+  function browser(){
+    var m;
+    if ((m = ua.match(/Edg\/(\d+)/))) return 'Microsoft Edge ' + m[1];
+    if ((m = ua.match(/OPR\/(\d+)/))) return 'Opera ' + m[1];
+    if ((m = ua.match(/SamsungBrowser\/(\d+)/))) return 'Samsung Internet ' + m[1];
+    if ((m = ua.match(/Firefox\/(\d+)/))) return 'Firefox ' + m[1];
+    if ((m = ua.match(/CriOS\/(\d+)/))) return 'Chrome ' + m[1] + ' (iPhone)';
+    if ((m = ua.match(/Chrome\/(\d+)/))) return 'Chrome ' + m[1];
+    if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+    return 'غير معروف';
+  }
+  function os(){
+    var m;
+    if ((m = ua.match(/iPhone OS ([\d_]+)/))) return 'iPhone · iOS ' + m[1].replace(/_/g, '.');
+    if ((m = ua.match(/iPad.*OS ([\d_]+)/))) return 'iPad · iPadOS ' + m[1].replace(/_/g, '.');
+    if ((m = ua.match(/Android ([\d.]+)/))) { var d = ua.match(/Android [\d.]+; ([^;)]+)/); return 'Android ' + m[1] + (d && d[1] !== 'K' ? ' · ' + d[1] : ''); }
+    if (/Windows NT 10/.test(ua)) return 'Windows 10 أو 11';
+    if ((m = ua.match(/Mac OS X ([\d_]+)/))) return 'macOS';
+    if (/CrOS/.test(ua)) return 'ChromeOS';
+    if (/Linux/.test(ua)) return 'Linux';
+    return 'غير معروف';
+  }
+  var dev = [], loc = [], hw = [];
+  var model = '';
+  try { if (n.userAgentData && n.userAgentData.getHighEntropyValues) { var h = await n.userAgentData.getHighEntropyValues(['model','platformVersion']); if (h.model) model = h.model; } } catch (e) {}
+  row(dev, 'المتصفح', browser(), 'يعرفه كل موقع لكي يعرض الصفحة بشكل صحيح.');
+  row(dev, 'نظام التشغيل', os() + (model ? ' · ' + model : ''), model ? 'بعض المتصفحات تكشف حتى طراز هاتفك.' : '');
+  row(dev, 'نوع الجهاز', /Mobi|Android|iPhone/.test(ua) ? 'هاتف' : /iPad|Tablet/.test(ua) || (n.maxTouchPoints > 1 && /Mac/.test(ua)) ? 'جهاز لوحي' : 'كمبيوتر');
+  row(dev, 'الوضع الداكن', matchMedia('(prefers-color-scheme: dark)').matches ? 'مفعّل' : 'غير مفعّل');
+  row(dev, 'منع التتبع (Do Not Track)', n.doNotTrack === '1' || window.doNotTrack === '1' ? 'مفعّل' : 'غير مفعّل', 'أغلب المواقع تتجاهل هذا الطلب على أي حال.');
+  row(dev, 'ملفات تعريف الارتباط (الكوكيز)', n.cookieEnabled ? 'مسموحة' : 'ممنوعة');
+  row(dev, 'الصفحة التي جئت منها', document.referrer ? new URL(document.referrer).hostname : 'لا شيء (دخلت مباشرة)', 'كل موقع يعرف من أين جئت إليه.');
+
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  row(loc, 'المنطقة الزمنية', tz || 'غير معروفة', 'تكشف دولتك أو منطقتك تقريباً، حتى بدون صلاحية الموقع الجغرافي.');
+  row(loc, 'الوقت على جهازك', new Date().toLocaleString('ar-EG', { dateStyle: 'full', timeStyle: 'short' }));
+  row(loc, 'لغات المتصفح', (n.languages || [n.language]).join('، '), 'تساعد المواقع على تخمين بلدك ولغتك الأم.');
+  var conn = n.connection || n.mozConnection;
+  if (conn && conn.effectiveType) row(loc, 'نوع الاتصال', conn.effectiveType.toUpperCase() + (conn.downlink ? ' · حوالي ' + conn.downlink + ' ميغابت/ث' : ''));
+
+  row(hw, 'دقة الشاشة', screen.width + '×' + screen.height + ' · كثافة البكسل ' + (window.devicePixelRatio || 1), 'مع نوع الجهاز، تضيّق الاحتمالات عن طرازه.');
+  if (n.hardwareConcurrency) row(hw, 'عدد أنوية المعالج', n.hardwareConcurrency);
+  if (n.deviceMemory) row(hw, 'الذاكرة (تقريباً)', n.deviceMemory + ' غيغابايت أو أكثر');
+  row(hw, 'شاشة لمس', n.maxTouchPoints > 0 ? 'نعم (' + n.maxTouchPoints + ' نقاط لمس)' : 'لا');
+  var gpu = '';
+  try { var gl = document.createElement('canvas').getContext('webgl'); var ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); if (ext) gpu = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL); } catch (e) {}
+  if (gpu) row(hw, 'كرت الشاشة', gpu, 'من أقوى عناصر البصمة، لأنه يختلف كثيراً بين الأجهزة.');
+  if (n.getBattery) { try { var b = await n.getBattery(); row(hw, 'البطارية', Math.round(b.level * 100) + '%' + (b.charging ? ' · قيد الشحن' : ''), 'نعم، حتى نسبة بطاريتك.'); } catch (e) {} }
+
+  $('dev').innerHTML = dev.join(''); $('loc').innerHTML = loc.join(''); $('hw').innerHTML = hw.join('');
+
+  // fingerprint
+  var c = document.createElement('canvas'); c.width = 240; c.height = 60; var x = c.getContext('2d');
+  x.textBaseline = 'top'; x.font = '16px Arial'; x.fillStyle = '#f60'; x.fillRect(100, 1, 62, 20); x.fillStyle = '#069'; x.fillText('Techno Fact تكنو فاكت 😀', 2, 15);
+  var src = [ua, n.language, (n.languages || []).join(), tz, screen.width, screen.height, screen.colorDepth, window.devicePixelRatio, n.hardwareConcurrency, n.deviceMemory, n.maxTouchPoints, gpu, c.toDataURL()].join('|');
+  var hash = '';
+  try { var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src)); hash = Array.from(new Uint8Array(buf)).slice(0, 6).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('').toUpperCase(); } catch (e) {}
+  $('fpSub').innerHTML = hash ? 'الرمز: <bdi style="font-family:var(--ffm);color:var(--ink)">' + hash + '</bdi>' : '';
+  $('fpText').textContent = 'جمعنا ' + (dev.length + loc.length + hw.length) + ' معلومة عن جهازك في أقل من ثانية، بدون أي إذن منك. ومن رسم صغير مخفي يرسمه المتصفح بطريقته الخاصة، صنعنا هذا الرمز الذي يتكرر غالباً كلما زرت أي موقع من نفس الجهاز والمتصفح.';
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

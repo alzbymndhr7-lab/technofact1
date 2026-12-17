@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل وضغط الصور | تكنو فاكت</title>
+<meta name="description" content="حوّل الصور بين JPG وPNG وWebP وصغّر حجمها وأبعادها مجاناً، لعدة صور مرة واحدة. يعمل داخل متصفحك بدون رفع الصور.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/image-converter/">
+<meta property="og:title" content="تحويل وضغط الصور | تكنو فاكت">
+<meta property="og:description" content="حوّل صورك بين JPG وPNG وWebP وصغّر حجمها مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/image-converter.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/tinyzip.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تحويل وضغط الصور</h1>
+  <p class="lead">حوّل صورك بين JPG وPNG وWebP، وصغّر حجمها وأبعادها لترفعها على موقع أو ترسلها بسرعة. تعمل على عدة صور مرة واحدة.</p>
+  <div class="card">
+    <label class="drop" id="filesDrop" for="files">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر الصور أو اسحبها هنا</b><small>JPG وPNG وWebP وGIF وBMP</small>
+      <input id="files" type="file" accept="image/*" multiple>
+    </label>
+    <div id="opts" hidden>
+      <div class="grid2" style="margin-top:18px">
+        <div><label for="fmt">حوّل إلى</label><select class="inp" id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP (الأصغر حجماً)</option><option value="image/png">PNG (بدون فقد جودة)</option></select></div>
+        <div><label for="maxw">الحد الأقصى للعرض</label><select class="inp" id="maxw"><option value="0">بدون تغيير الأبعاد</option><option value="2560">2560 بكسل</option><option value="1920" selected>1920 بكسل (Full HD)</option><option value="1280">1280 بكسل</option><option value="1080">1080 بكسل (إنستغرام)</option><option value="800">800 بكسل</option><option value="400">400 بكسل</option></select></div>
+      </div>
+      <div id="qBox" style="margin-top:14px"><label for="q">الجودة: <span id="qv">80</span>%</label><input id="q" type="range" min="30" max="100" value="80"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn pri" type="button" id="go">تحويل الصور</button>
+        <button class="btn" type="button" id="zip" hidden>تحميل الكل (ZIP)</button>
+        <button class="btn" type="button" id="clear">مسح الكل</button>
+      </div>
+      <p id="status" style="color:var(--mut);font-size:14px;margin:12px 0 0" aria-live="polite"></p>
+      <ul class="files" id="list"></ul>
+    </div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الصور تُعالج داخل متصفحك فقط، ولا تُرفع إلى أي سيرفر. ملاحظة: التحويل يزيل بيانات الموقع والكاميرا المخزّنة داخل الصورة، وهذا أفضل لخصوصيتك.</span></div>
+  </div>
+  <section class="prose">
+    <h2>أيّ صيغة أختار؟</h2>
+    <ul>
+      <li><strong>WebP:</strong> أصغر حجم مع جودة ممتازة، ومناسبة للمواقع. تفتحها كل المتصفحات والهواتف الحديثة.</li>
+      <li><strong>JPG:</strong> الأكثر توافقاً مع كل البرامج والأجهزة، ومناسبة للصور الفوتوغرافية.</li>
+      <li><strong>PNG:</strong> للشعارات ولقطات الشاشة والصور ذات الخلفية الشفافة.</li>
+    </ul>
+    <p>جودة 75–85% تكفي في أغلب الحالات، ولا يلاحظ الفرق إلا من يدقق كثيراً.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var items = [];
+  function fmtSize(b){ return b < 1024 ? b + ' بايت' : b < 1048576 ? (b/1024).toFixed(0) + ' ك.ب' : (b/1048576).toFixed(1) + ' م.ب'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function bindDrop(input, zone, cb){
+    input.addEventListener('change', function(){ if (input.files.length) cb(Array.from(input.files)); input.value = ''; });
+    ['dragenter','dragover'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.remove('over'); }); });
+    zone.addEventListener('drop', function(ev){ if (ev.dataTransfer.files.length) cb(Array.from(ev.dataTransfer.files)); });
+  }
+  function save(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  function loadImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){ res({ img: img, url: url, w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+
+  var EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
+  function draw(){
+    $('opts').hidden = !items.length;
+    $('list').innerHTML = items.map(function(it, i){
+      var res = it.out ? ' ← <b style="display:inline;color:var(--ink)">' + fmtSize(it.out.size) + '</b> · ' + '\u2066' + it.ow + '×' + it.oh + '\u2069' + (it.out.size < it.file.size ? ' <span class="ok-t">(-' + Math.round((1 - it.out.size / it.file.size) * 100) + '%)</span>' : '') : '';
+      return '<li><img src="' + it.url + '" alt=""><div class="nm"><b>' + esc(it.file.name) + '</b><small>' + fmtSize(it.file.size) + ' · ' + '\u2066' + it.w + '×' + it.h + '\u2069' + res + '</small></div><div class="acts">' +
+        (it.out ? '<button class="btn sm" data-a="dl" data-i="' + i + '">تحميل</button>' : '') + '<button class="ibtn" data-a="rm" data-i="' + i + '" aria-label="حذف">✕</button></div></li>';
+    }).join('');
+    $('zip').hidden = items.filter(function(it){ return it.out; }).length < 2;
+  }
+  function outName(it){ return it.file.name.replace(/\.[^.]+$/, '') + '.' + EXT[$('fmt').value]; }
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; var it = items[+b.dataset.i];
+    if (b.dataset.a === 'rm') { URL.revokeObjectURL(it.url); items.splice(+b.dataset.i, 1); draw(); }
+    if (b.dataset.a === 'dl') save(it.out, it.outName);
+  });
+  bindDrop($('files'), $('filesDrop'), async function(files){
+    for (var f of files) {
+      if (!/^image\//.test(f.type)) continue;
+      try { var r = await loadImage(f); items.push({ file: f, url: r.url, img: r.img, w: r.w, h: r.h }); } catch (e) { alert('تعذّر فتح الصورة: ' + f.name + (/heic|heif/i.test(f.name) ? ' (صيغة HEIC من الآيفون لا تفتحها أغلب المتصفحات. غيّر إعداد الكاميرا إلى «الأكثر توافقاً»).' : '')); }
+    }
+    draw();
+  });
+  function syncQ(){ $('qBox').hidden = $('fmt').value === 'image/png'; }
+  $('fmt').onchange = function(){ syncQ(); items.forEach(function(it){ it.out = null; }); draw(); };
+  $('maxw').onchange = function(){ items.forEach(function(it){ it.out = null; }); draw(); };
+  $('q').oninput = function(){ $('qv').textContent = this.value; };
+  $('clear').onclick = function(){ items.forEach(function(it){ URL.revokeObjectURL(it.url); }); items = []; draw(); $('status').textContent = ''; };
+  $('go').onclick = async function(){
+    var btn = this, fmt = $('fmt').value, mw = +$('maxw').value, q = +$('q').value / 100, before = 0, after = 0;
+    btn.disabled = true;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i]; $('status').textContent = 'جارٍ تحويل ' + (i + 1) + ' من ' + items.length + '…';
+      var s = mw && it.w > mw ? mw / it.w : 1, w = Math.round(it.w * s), h = Math.round(it.h * s);
+      var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+      if (fmt === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+      x.imageSmoothingQuality = 'high'; x.drawImage(it.img, 0, 0, w, h);
+      it.out = await new Promise(function(r){ c.toBlob(r, fmt, q); });
+      if (!it.out || (fmt === 'image/webp' && it.out.type !== 'image/webp')) { $('status').textContent = 'متصفحك لا يدعم الحفظ بصيغة WebP. اختر JPG.'; btn.disabled = false; return; }
+      it.ow = w; it.oh = h; it.outName = outName(it); before += it.file.size; after += it.out.size;
+    }
+    draw();
+    $('status').textContent = 'تم! الحجم الكلي: ' + fmtSize(before) + ' ← ' + fmtSize(after) + (after < before ? ' (وفّرت ' + Math.round((1 - after / before) * 100) + '%)' : '') + '. اضغط «تحميل» بجانب كل صورة.';
+    if (items.length === 1) save(items[0].out, items[0].outName);
+    btn.disabled = false;
+  };
+  $('zip').onclick = async function(){
+    var files = [], names = {};
+    for (var it of items) if (it.out) { var n = it.outName; while (names[n]) n = n.replace(/(\.\w+)$/, '-1$1'); names[n] = 1; files.push({ name: n, data: new Uint8Array(await it.out.arrayBuffer()) }); }
+    save(tinyZip(files), 'images.zip');
+  };
+  syncQ();
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

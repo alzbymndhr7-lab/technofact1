@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منسّق JSON | تكنو فاكت</title>
+<meta name="description" content="نسّق بيانات JSON واختصرها واكتشف الأخطاء بمكانها، مجاناً وداخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/json-formatter/">
+<meta property="og:title" content="منسّق JSON | تكنو فاكت">
+<meta property="og:description" content="رتّب وافحص واختصر بيانات JSON مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/json-formatter.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>منسّق JSON</h1>
+  <p class="lead">الصق بيانات JSON لترتيبها بشكل مقروء، أو اختصارها في سطر واحد، واكتشف مكان الخطأ إن وُجد.</p>
+  <div class="card">
+    <label for="in">بيانات JSON</label>
+    <textarea id="in" style="direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px;min-height:240px;white-space:pre;overflow:auto" spellcheck="false" placeholder='{"name":"Techno Fact","tools":18}'></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn pri" type="button" id="fmt">تنسيق</button>
+      <button class="btn" type="button" id="min">اختصار</button>
+      <select class="tsel" id="ind" aria-label="المسافة البادئة"><option value="2">مسافتان</option><option value="4">4 مسافات</option><option value="tab">Tab</option></select>
+      <label class="opt" style="min-height:40px;padding:6px 10px"><input type="checkbox" id="sort"> ترتيب المفاتيح أبجدياً</label>
+    </div>
+    <p id="msg" style="margin:12px 0 0" aria-live="polite"></p>
+    <label for="out" style="margin-top:14px">النتيجة</label>
+    <textarea id="out" style="direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px;min-height:240px;white-space:pre;overflow:auto" readonly></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copy">نسخ النتيجة</button><button class="btn" type="button" id="dl">تحميل كملف</button></div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>البيانات تُعالج داخل متصفحك فقط، فتقدر تستخدمها مع بيانات العمل بأمان.</span></div>
+  </div>
+  <section class="prose">
+    <h2>أخطاء JSON الشائعة</h2>
+    <ul>
+      <li>فاصلة زائدة بعد آخر عنصر: <code class="k">[1, 2, 3,]</code></li>
+      <li>علامات تنصيص مفردة بدل المزدوجة: <code class="k">{'a': 1}</code></li>
+      <li>مفتاح بدون علامات تنصيص: <code class="k">{a: 1}</code></li>
+      <li>تعليقات داخل JSON، وهي غير مسموحة.</li>
+    </ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function sortK(v){ if (Array.isArray(v)) return v.map(sortK); if (v && typeof v === 'object') { var o = {}; Object.keys(v).sort().forEach(function(k){ o[k] = sortK(v[k]); }); return o; } return v; }
+  function pos(src, e){
+    var m = String(e.message).match(/position (\d+)/i), p = m ? +m[1] : -1;
+    var lc = String(e.message).match(/line (\d+) column (\d+)/i);
+    if (lc) return { line: +lc[1], col: +lc[2] };
+    if (p < 0) { var tc = /,\s*[\]}]/.exec(src) || /'[^'\n]*'\s*:/.exec(src) || /[{,]\s*[A-Za-z_$][\w$]*\s*:/.exec(src); if (!tc) return null; p = tc.index; } var before = src.slice(0, p).split('\n'); return { line: before.length, col: before[before.length - 1].length + 1, p: p };
+  }
+  function msg(t, cls){ $('msg').textContent = t; $('msg').className = cls || ''; }
+  function run(mode){
+    var src = $('in').value; if (!src.trim()) { msg('الصق بيانات JSON أولاً.', 'warn-t'); return; }
+    try {
+      var v = JSON.parse(src); if ($('sort').checked) v = sortK(v);
+      var ind = $('ind').value === 'tab' ? '\t' : +$('ind').value;
+      $('out').value = mode === 'min' ? JSON.stringify(v) : JSON.stringify(v, null, ind);
+      var keys = 0; (function walk(x){ if (x && typeof x === 'object') { if (!Array.isArray(x)) keys += Object.keys(x).length; Object.keys(x).forEach(function(k){ walk(x[k]); }); } })(v);
+      msg('✓ JSON صحيح · ' + keys + ' مفتاح · ' + new Blob([$('out').value]).size + ' بايت', 'ok-t');
+    } catch (e) {
+      var p = pos(src, e); $('out').value = '';
+      msg('✕ يوجد خطأ' + (p ? ' في السطر ' + p.line + '، العمود ' + p.col : '') + '. تأكد من الفواصل وعلامات التنصيص المزدوجة.', 'bad-t');
+      if (p && p.p != null) { $('in').focus(); $('in').setSelectionRange(p.p, Math.min(p.p + 1, src.length)); }
+    }
+  }
+  $('fmt').onclick = function(){ run('fmt'); };
+  $('min').onclick = function(){ run('min'); };
+  $('copy').onclick = function(){ var b = this; if ($('out').value && navigator.clipboard) navigator.clipboard.writeText($('out').value).then(function(){ b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = 'نسخ النتيجة'; }, 1400); }); };
+  $('dl').onclick = function(){ if (!$('out').value) return; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'application/json' })); a.download = 'data.json'; a.click(); };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

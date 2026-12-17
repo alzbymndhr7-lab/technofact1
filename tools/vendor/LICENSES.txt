@@ -1,0 +1,5 @@
+qrcode.js            — qrcode-generator 1.4.4, (c) Kazuhiko Arase, MIT License
+pdf-lib.min.js       — pdf-lib 1.17.1, (c) Andrew Dillon, MIT License
+pdfjs.min.js         — PDF.js 3.11.174 (legacy build), (c) Mozilla Foundation, Apache License 2.0
+pdfjs.worker.min.js  — PDF.js 3.11.174 worker (legacy build), (c) Mozilla Foundation, Apache License 2.0
+tinyzip.js          — (c) Techno Fact, MIT License

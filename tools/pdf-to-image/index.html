@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى صور | تكنو فاكت</title>
+<meta name="description" content="حوّل صفحات ملف PDF إلى صور JPG أو PNG مجاناً، واختر الصفحات والدقة. يعمل داخل متصفحك بدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-to-image/">
+<meta property="og:title" content="تحويل PDF إلى صور | تكنو فاكت">
+<meta property="og:description" content="استخرج صفحات PDF كصور JPG أو PNG مجاناً، بدون رفع الملف.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/pdf-to-image.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/tinyzip.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تحويل PDF إلى صور</h1>
+  <p class="lead">استخرج صفحات ملف PDF كصور JPG أو PNG، لتنشرها أو ترسلها على واتساب. اختر الصفحات التي تريدها أو حمّلها كلها.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، وتُعرض صفحاته لتختار منها</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="opts" hidden>
+      <p id="info" style="margin:16px 0 0;color:var(--mut)"></p>
+      <div class="grid2" style="margin-top:14px">
+        <div><label for="fmt">صيغة الصور</label><select class="inp" id="fmt"><option value="jpeg">JPG (حجم أصغر)</option><option value="png">PNG (أوضح للنصوص)</option></select></div>
+        <div><label for="scale">الدقة</label><select class="inp" id="scale"><option value="1.5">عادية</option><option value="2.5" selected>عالية</option><option value="4">عالية جداً (للطباعة)</option></select></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" type="button" id="all">تحديد الكل</button>
+        <button class="btn" type="button" id="none">إلغاء التحديد</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn pri" type="button" id="go">تحميل الصفحات المحددة</button>
+        <span id="status" style="color:var(--mut);font-size:14px"></span>
+      </div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُقرأ داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر. إذا اخترت أكثر من صفحة، تُحمَّل كلها في ملف مضغوط (ZIP) واحد.</span></div>
+  </div>
+  <section class="prose">
+    <h2>أيّ صيغة أختار؟</h2>
+    <ul>
+      <li><strong>JPG:</strong> للصفحات التي فيها صور، وللإرسال على واتساب ومواقع التواصل، لأن حجمها أصغر.</li>
+      <li><strong>PNG:</strong> للصفحات التي فيها نصوص وجداول فقط، لأنها تبقى حادة وواضحة.</li>
+    </ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdfjs.worker.min.js';
+  var pdf = null, sel = [], baseName = 'page';
+  function fmtSize(b){ return b < 1024 ? b + ' بايت' : b < 1048576 ? (b/1024).toFixed(0) + ' ك.ب' : (b/1048576).toFixed(1) + ' م.ب'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function bindDrop(input, zone, cb){
+    input.addEventListener('change', function(){ if (input.files.length) cb(Array.from(input.files)); input.value = ''; });
+    ['dragenter','dragover'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(e){ zone.addEventListener(e, function(ev){ ev.preventDefault(); zone.classList.remove('over'); }); });
+    zone.addEventListener('drop', function(ev){ if (ev.dataTransfer.files.length) cb(Array.from(ev.dataTransfer.files)); });
+  }
+  function save(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  function loadImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){ res({ img: img, url: url, w: img.naturalWidth, h: img.naturalHeight }); };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+
+  function upd(){
+    $('thumbs').querySelectorAll('figure').forEach(function(f, i){ f.classList.toggle('sel', sel[i]); f.setAttribute('aria-pressed', sel[i]); });
+    var n = sel.filter(Boolean).length;
+    $('go').disabled = !n; $('status').textContent = n ? 'محدد: ' + n + ' من ' + sel.length : 'اختر صفحة واحدة على الأقل';
+  }
+  async function open(file){
+    $('opts').hidden = true; $('thumbs').innerHTML = '';
+    baseName = file.name.replace(/\.pdf$/i, '').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40) || 'page';
+    try {
+      var data = new Uint8Array(await file.arrayBuffer());
+      pdf = await pdfjsLib.getDocument({ data: data, password: '' }).promise;
+    } catch (e) {
+      alert(e && e.name === 'PasswordException' ? 'هذا الملف محمي بكلمة سر، ولا يمكن فتحه هنا.' : 'تعذّر فتح الملف. تأكد أنه ملف PDF سليم.'); return;
+    }
+    sel = []; $('opts').hidden = false;
+    $('info').textContent = file.name + ' · ' + pdf.numPages + ' صفحة · ' + fmtSize(file.size);
+    for (var i = 1; i <= pdf.numPages; i++) {
+      sel.push(true);
+      var fig = document.createElement('figure'); fig.tabIndex = 0; fig.setAttribute('role', 'button');
+      fig.innerHTML = '<canvas width="1" height="1" style="width:100%;height:auto;border-radius:4px;background:var(--bg2)"></canvas><figcaption>صفحة ' + i + '</figcaption>';
+      (function(idx, f){ var t = function(){ sel[idx] = !sel[idx]; upd(); }; f.onclick = t; f.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; })(i - 1, fig);
+      $('thumbs').appendChild(fig);
+    }
+    upd();
+    for (var p = 1; p <= Math.min(pdf.numPages, 200); p++) {
+      var page = await pdf.getPage(p), vp = page.getViewport({ scale: 1 }), s = 220 / vp.width, v2 = page.getViewport({ scale: s });
+      var cv = $('thumbs').children[p - 1].querySelector('canvas'); cv.width = v2.width; cv.height = v2.height;
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
+    }
+  }
+  bindDrop($('file'), $('fileDrop'), function(files){ var f = files.filter(function(x){ return /pdf$/i.test(x.type) || /\.pdf$/i.test(x.name); })[0]; if (f) open(f); else alert('اختر ملف PDF.'); });
+  $('all').onclick = function(){ sel = sel.map(function(){ return true; }); upd(); };
+  $('none').onclick = function(){ sel = sel.map(function(){ return false; }); upd(); };
+  $('go').onclick = async function(){
+    var pages = []; sel.forEach(function(s, i){ if (s) pages.push(i + 1); }); if (!pages.length) return;
+    var btn = this, fmt = $('fmt').value, scale = +$('scale').value, ext = fmt === 'png' ? 'png' : 'jpg', out = [];
+    btn.disabled = true; $('prog').hidden = false; var bar = $('prog').firstElementChild;
+    try {
+      for (var k = 0; k < pages.length; k++) {
+        $('status').textContent = 'جارٍ تحويل الصفحة ' + pages[k] + '…';
+        var page = await pdf.getPage(pages[k]), vp = page.getViewport({ scale: scale });
+        var cv = document.createElement('canvas'); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+        var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        var blob = await new Promise(function(r){ cv.toBlob(r, 'image/' + fmt, 0.9); });
+        out.push({ name: baseName + '-' + pages[k] + '.' + ext, blob: blob });
+        cv.width = cv.height = 0;
+        bar.style.width = ((k + 1) / pages.length * 100) + '%';
+      }
+      if (out.length === 1) save(out[0].blob, out[0].name);
+      else {
+        var files = []; for (var o of out) files.push({ name: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) });
+        save(tinyZip(files), baseName + '-images.zip');
+      }
+      $('status').textContent = 'تم تحويل ' + out.length + (out.length === 1 ? ' صفحة.' : ' صفحات.') + ' تحقق من مجلد التنزيلات.';
+    } catch (e) { $('status').textContent = 'حدث خطأ أثناء التحويل. جرّب دقة أقل.'; }
+    btn.disabled = false; setTimeout(function(){ $('prog').hidden = true; bar.style.width = 0; }, 800);
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>
