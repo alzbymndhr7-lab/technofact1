@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة علامة مائية إلى PDF | تكنو فاكت</title>
+<meta name="description" content="أضف علامة مائية نصية أو شعاراً إلى ملف PDF مجاناً، مع التحكم بالشفافية والزاوية والحجم. يدعم العربية ويعمل داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/watermark-pdf/">
+<meta property="og:title" content="إضافة علامة مائية إلى PDF | تكنو فاكت">
+<meta property="og:description" content="علامة مائية بالعربي أو بشعارك على ملف PDF، مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/watermark-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>إضافة علامة مائية إلى PDF</h1>
+  <p class="lead">اكتب نصاً مثل «سري» أو «نسخة للعرض فقط»، أو ضع شعارك، وأضفه على كل صفحات الملف بالشفافية والزاوية التي تريدها.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="seg" role="group" aria-label="نوع العلامة" style="margin-top:16px"><button type="button" data-k="text" aria-pressed="true">نص</button><button type="button" data-k="img" aria-pressed="false">صورة أو شعار</button></div>
+      <div id="kText" style="margin-top:14px"><label for="wt">نص العلامة</label><input class="inp" id="wt" type="text" value="نسخة للعرض فقط" dir="auto"></div>
+      <div id="kImg" hidden style="margin-top:14px"><label for="wi">الصورة (PNG بخلفية شفافة أفضل)</label><input class="inp" id="wi" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      <div class="grid2" style="margin-top:14px">
+        <div><label for="wc">اللون</label><select class="inp" id="wc"><option value="#14284b">كحلي</option><option value="#6b7280">رمادي</option><option value="#b91c1c">أحمر</option><option value="#000000">أسود</option></select></div>
+        <div><label for="ws">الحجم</label><select class="inp" id="ws"><option value="0.35">صغير</option><option value="0.6" selected>متوسط</option><option value="0.85">كبير</option></select></div>
+        <div><label for="wr">الزاوية</label><select class="inp" id="wr"><option value="45" selected>مائل 45°</option><option value="0">أفقي</option><option value="-45">مائل للجهة الأخرى</option></select></div>
+        <div><label for="wl">التوزيع</label><select class="inp" id="wl"><option value="c" selected>مرة واحدة في الوسط</option><option value="t">مكرر على كل الصفحة</option></select></div>
+      </div>
+      <label for="wo" style="margin-top:14px">الشفافية: <span id="wov">25</span>%</label><input id="wo" type="range" min="5" max="90" value="25">      <div style="margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px"><small style="color:var(--mut)">معاينة الصفحة الأولى</small><div id="prev" style="max-width:340px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)"></div></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">إضافة العلامة وتحميل الملف</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>متى تستخدمها؟</h2><ul><li>عند إرسال صورة هويتك أو جوازك لجهة ما، اكتب عليها «لغرض كذا فقط» حتى لا يُعاد استخدامها في شيء آخر.</li><li>لحماية تصاميمك أو عروض أسعارك قبل إرسالها للعميل.</li><li>لتمييز المسودات عن النسخ النهائية.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var kind = 'text', logo = null, base = null;
+  document.querySelectorAll('[data-k]').forEach(function(b){ b.onclick = function(){ kind = b.dataset.k; document.querySelectorAll('[data-k]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); $('kText').hidden = kind !== 'text'; $('kImg').hidden = kind !== 'img'; $('wc').disabled = kind !== 'text'; preview(); }; });
+  $('wi').onchange = async function(){
+    var f = this.files[0]; if (!f) return;
+    var im = new Image(); im.src = URL.createObjectURL(f); await im.decode();
+    var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+    var b = await new Promise(function(r){ c.toBlob(r, 'image/png'); }); logo = { bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height, el: im }; preview();
+  };
+  $('wo').oninput = function(){ $('wov').textContent = this.value; preview(); };
+  ['wt','wc','ws','wr','wl'].forEach(function(id){ $(id).addEventListener('input', preview); });
+  async function mark(){
+    if (kind === 'img') { if (!logo) return null; return { bytes: logo.bytes, w: logo.w, h: logo.h, png: true }; }
+    var t = $('wt').value.trim(); if (!t) return null;
+    var im = await T.textPng(t, 60, $('wc').value, 700); return { bytes: im.bytes, w: im.w, h: im.h, png: true };
+  }
+  function layout(pw, ph, w0, h0){
+    var scale = +$('ws').value * Math.min(pw, ph) / Math.max(w0, h0 * 0.6), w = w0 * scale, h = h0 * scale, a = +$('wr').value * Math.PI / 180, out = [];
+    function at(cx, cy){ out.push({ x: cx - (w / 2 * Math.cos(a) - h / 2 * Math.sin(a)), y: cy - (w / 2 * Math.sin(a) + h / 2 * Math.cos(a)), w: w, h: h, cx: cx, cy: cy }); }
+    if ($('wl').value === 'c') at(pw / 2, ph / 2);
+    else { var sw = w * 0.55, sh = h * 0.55; for (var yy = sh * 1.2; yy < ph; yy += sh * 3.2) for (var xx = sw * 0.9; xx < pw + sw; xx += sw * 2.2) out.push({ x: xx - (sw / 2 * Math.cos(a) - sh / 2 * Math.sin(a)), y: yy - (sw / 2 * Math.sin(a) + sh / 2 * Math.cos(a)), w: sw, h: sh, cx: xx, cy: yy }); }
+    return out;
+  }
+  async function onOpen(){ base = await T.render(F.view, 1, 340); preview(); }
+  var ptok = 0;
+  async function preview(){
+    if (!base) return; var my = ++ptok, m = await mark(); if (my !== ptok) return;
+    var c = base.cloneNode(), x = c.getContext('2d'); x.drawImage(base, 0, 0);
+    if (m) {
+      var page = await F.view.getPage(1), vp = page.getViewport({ scale: 1 }), k = c.width / vp.width, im = new Image();
+      im.src = URL.createObjectURL(new Blob([m.bytes], { type: 'image/png' })); await im.decode(); if (my !== ptok) return;
+      x.globalAlpha = +$('wo').value / 100;
+      layout(vp.width, vp.height, m.w, m.h).forEach(function(p){ x.save(); x.translate(p.cx * k, c.height - p.cy * k); x.rotate(-+$('wr').value * Math.PI / 180); x.drawImage(im, -p.w * k / 2, -p.h * k / 2, p.w * k, p.h * k); x.restore(); });
+    }
+    $('prev').innerHTML = ''; $('prev').appendChild(c);
+  }
+  async function run(){
+    var m = await mark(); if (!m) { st(kind === 'img' ? 'اختر صورة العلامة أولاً.' : 'اكتب نص العلامة أولاً.', 'warn-t'); return; }
+    st('جارٍ إضافة العلامة…');
+    var img = await F.doc.embedPng(m.bytes), pages = F.doc.getPages(), op = +$('wo').value / 100, rot = +$('wr').value;
+    pages.forEach(function(pg, i){ var s = pg.getSize(); layout(s.width, s.height, m.w, m.h).forEach(function(p){ pg.drawImage(img, { x: p.x, y: p.y, width: p.w, height: p.h, rotate: PDFLib.degrees(rot), opacity: op }); }); T.bar($('prog'), (i + 1) / pages.length); });
+    var bytes = await F.doc.save(); T.save(bytes, F.base + '-watermarked.pdf');
+    F = await T.open(F.file); st('تمت إضافة العلامة إلى ' + pages.length + ' صفحة.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

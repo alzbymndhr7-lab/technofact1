@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حماية PDF بكلمة سر | تكنو فاكت</title>
+<meta name="description" content="احمِ ملف PDF بكلمة سر وتشفير AES-256 مجاناً، مع منع الطباعة والنسخ. يعمل داخل متصفحك فلا تُرسل كلمة السر لأي مكان.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/protect-pdf/">
+<meta property="og:title" content="حماية PDF بكلمة سر | تكنو فاكت">
+<meta property="og:description" content="ضع كلمة سر على ملف PDF مجاناً بتشفير AES-256.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/protect-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>حماية PDF بكلمة سر</h1>
+  <p class="lead">ضع كلمة سر على ملف PDF حتى لا يفتحه إلا من يعرفها. مناسب لكشوف الحساب والعقود والمستندات الشخصية قبل إرسالها.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="grid2" style="margin-top:16px">
+        <div><label for="p1">كلمة السر</label><div class="pw"><input class="inp" id="p1" type="password" autocomplete="new-password" dir="ltr"><button class="btn sm in-btn" type="button" data-eye="p1">إظهار</button></div></div>
+        <div><label for="p2">أعد كتابة كلمة السر</label><div class="pw"><input class="inp" id="p2" type="password" autocomplete="new-password" dir="ltr"><button class="btn sm in-btn" type="button" data-eye="p2">إظهار</button></div></div>
+      </div>
+      <div class="opts" style="grid-template-columns:1fr">
+        <label class="opt"><input type="checkbox" id="np"> منع الطباعة</label>
+        <label class="opt"><input type="checkbox" id="nc"> منع نسخ النص</label>
+        <label class="opt"><input type="checkbox" id="ne"> منع التعديل</label>
+      </div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">حماية الملف وتحميله</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>التشفير يتم داخل متصفحك ببرنامج QPDF المفتوح المصدر، فلا يُرفع الملف ولا تُرسل كلمة السر لأي مكان.</span></div>
+  </div>
+  <section class="prose">
+    <h2>نصائح مهمة</h2><ul><li><strong>لا ترسل كلمة السر مع الملف في نفس الرسالة.</strong> أرسلها برسالة منفصلة أو اتصال.</li><li>نستخدم تشفير AES-256، وهو أقوى أنواع تشفير ملفات PDF.</li><li><strong>إذا نسيت كلمة السر فلا يمكن فتح الملف أبداً</strong>، لا من عندنا ولا من غيرنا. احتفظ بها في مدير كلمات السر.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  document.querySelectorAll('[data-eye]').forEach(function(b){ b.onclick = function(){ var i = $(b.dataset.eye), s = i.type === 'password'; i.type = s ? 'text' : 'password'; b.textContent = s ? 'إخفاء' : 'إظهار'; }; });
+  var OPEN_OPTS = { preview: false, edit: false };
+  async function run(){
+    var a = $('p1').value, b = $('p2').value;
+    if (a.length < 4) { st('اختر كلمة سر من 4 أحرف على الأقل (والأفضل 10 أو أكثر).', 'warn-t'); return; }
+    if (a !== b) { st('كلمتا السر غير متطابقتين.', 'warn-t'); return; }
+    var own = Array.from(crypto.getRandomValues(new Uint8Array(12)), function(x){ return x.toString(16).padStart(2, '0'); }).join('');
+    var args = ['--encrypt', a, $('np').checked || $('nc').checked || $('ne').checked ? own : a, '256'];
+    if ($('np').checked) args.push('--print=none'); if ($('nc').checked) args.push('--extract=n'); if ($('ne').checked) args.push('--modify=none');
+    args.push('--', 'IN', 'OUT');
+    st('جارٍ التشفير…');
+    var r = await T.qpdf(args, F.bytes);
+    if (!r.out || r.code === 2) { st(/password/i.test(r.err) ? 'هذا الملف محمي بكلمة سر أصلاً. افتح حمايته أولاً.' : 'تعذّرت حماية هذا الملف. جرّب أداة «إصلاح PDF» أولاً.', 'bad-t'); return; }
+    T.save(r.out, F.base + '-protected.pdf'); $('p1').value = $('p2').value = '';
+    st('تمت حماية الملف بكلمة السر. جرّب فتحه للتأكد قبل حذف النسخة الأصلية.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

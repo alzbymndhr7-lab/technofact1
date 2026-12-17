@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إصلاح ملف PDF | تكنو فاكت</title>
+<meta name="description" content="أصلح ملفات PDF التالفة أو التي لا تفتح مجاناً، داخل متصفحك وبدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/repair-pdf/">
+<meta property="og:title" content="إصلاح ملف PDF | تكنو فاكت">
+<meta property="og:description" content="أصلح ملف PDF تالفاً أو لا يفتح، مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/repair-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>إصلاح ملف PDF</h1>
+  <p class="lead">ملف PDF لا يفتح، أو يفتح بصفحات ناقصة، أو يعطي رسالة «الملف تالف»؟ نحاول إعادة بنائه واستعادة ما يمكن منه.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <p style="margin:14px 0 0;color:var(--mut)">اضغط «إصلاح الملف». إذا نجح الإصلاح يُحمَّل ملف جديد سليم، ويبقى ملفك الأصلي كما هو.</p>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">إصلاح الملف</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>ماذا نصلح؟</h2><ul><li>جدول المراجع الداخلي التالف (السبب الأشهر لعدم فتح الملف).</li><li>الملفات التي انقطع تحميلها أو نقلها قبل اكتماله، بقدر ما يمكن.</li><li>الهيكل الداخلي غير المتوافق مع بعض البرامج.</li></ul>
+    <p>إذا كان جزء كبير من الملف مفقوداً، فلا توجد أداة تستطيع إرجاعه. جرّب الحصول على نسخة جديدة من مصدره.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var OPEN_OPTS = { preview: false, edit: false };
+  async function pages(bytes){ try { return (await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true })).getPageCount(); } catch (e) { return 0; } }
+  async function run(){
+    st('جارٍ إصلاح الملف… (المحاولة 1 من 3)');
+    var out = null, how = '';
+    var r = await T.qpdf(['IN', 'OUT'], F.bytes);
+    if (r.out && r.code !== 2 && await pages(r.out)) { out = r.out; how = r.code === 3 ? 'تم الإصلاح مع تصحيح بعض الأخطاء داخل الملف' : 'الملف سليم، وأعدنا بناءه'; }
+    if (!out) {
+      st('جارٍ إصلاح الملف… (المحاولة 2 من 3)');
+      try { var d = await PDFLib.PDFDocument.load(F.bytes, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false }); if (d.getPageCount()) { out = await d.save(); how = 'تم إصلاح الهيكل الداخلي التالف'; } } catch (e) {}
+    }
+    if (!out && window.pdfjsLib) {
+      st('جارٍ إصلاح الملف… (المحاولة 3 من 3: استعادة الصفحات كصور)');
+      try {
+        var v = await pdfjsLib.getDocument({ data: F.bytes.slice(), stopAtErrors: false }).promise, doc = await PDFLib.PDFDocument.create();
+        for (var i = 1; i <= v.numPages; i++) {
+          try {
+            var pg = await v.getPage(i), vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 2 }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+            var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await pg.render({ canvasContext: x, viewport: vp }).promise;
+            var jpg = await new Promise(function(r2){ c.toBlob(r2, 'image/jpeg', 0.85); }), im = await doc.embedJpg(await jpg.arrayBuffer()), p2 = doc.addPage([vp1.width, vp1.height]);
+            p2.drawImage(im, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+          } catch (e) {}
+          T.bar($('prog'), i / v.numPages);
+        }
+        if (doc.getPageCount()) { out = await doc.save(); how = 'استعدنا ' + doc.getPageCount() + ' صفحة كصور (لا يمكن نسخ النص منها)'; }
+      } catch (e) {}
+    }
+    if (!out) { st('تعذّر إصلاح هذا الملف. التلف كبير جداً، أو أن الملف محمي بكلمة سر.', 'bad-t'); return; }
+    T.save(out, F.base + '-repaired.pdf');
+    st(how + ' · ' + (await pages(out)) + ' صفحة · ' + T.size(out.length), 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{
   --a:#14284b; --a2:#14284b; --aink:#fff;
   --bg:#fff; --bg2:#f5f7fa; --card:#fff; --card2:#fff; --line:#e2e6ed; --line2:#c9d0dc;
@@ -103,3 +104,18 @@ mark.flag.bad{background:color-mix(in srgb,var(--bad) 30%,transparent)}
 .inline{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .inline>div{flex:1 1 160px}
 code.k{font-family:var(--ffm);background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:.92em}
+/* page grids for PDF tools */
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin-top:16px}
+.pg{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:8px;text-align:center;user-select:none}
+.pg .im{display:grid;place-items:center;min-height:120px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.pg .im canvas{display:block;max-width:100%;height:auto;transition:transform .2s}
+.pg .no{font-size:13px;color:var(--mut);margin-top:6px}
+.pg .ctl{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.pg .ctl .ibtn{min-width:32px;min-height:32px;font-size:14px}
+.pg.drag{opacity:.4}
+.pg.over{outline:2px dashed var(--a);outline-offset:2px}
+.pg.sel{border-color:var(--a);outline:2px solid var(--a)}
+.pg.blank .im{min-height:150px}
+.pw{position:relative}
+.pw input{padding-inline-end:90px}
+.pw .in-btn{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%)}

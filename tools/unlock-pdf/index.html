@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فك حماية PDF | تكنو فاكت</title>
+<meta name="description" content="أزل كلمة السر وقيود الطباعة والنسخ من ملف PDF تملكه مجاناً، بعد إدخال كلمة السر الحالية. يعمل داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/unlock-pdf/">
+<meta property="og:title" content="فك حماية PDF | تكنو فاكت">
+<meta property="og:description" content="أزل كلمة السر من ملف PDF تملكه، مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/unlock-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>فك حماية PDF</h1>
+  <p class="lead">أزل كلمة السر أو قيود الطباعة والنسخ من ملف PDF تملكه، حتى لا تكتبها كل مرة تفتحه. تحتاج كلمة السر الحالية.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div style="margin-top:16px;max-width:420px"><label for="p1">كلمة السر الحالية للملف</label><div class="pw"><input class="inp" id="p1" type="password" autocomplete="current-password" dir="ltr"><button class="btn sm in-btn" type="button" data-eye="p1">إظهار</button></div>
+        <small style="color:var(--mut)">اتركها فارغة إذا كان الملف يفتح بدون كلمة سر لكنه يمنع الطباعة أو النسخ.</small></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">فك الحماية وتحميل الملف</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>فك الحماية يتم داخل متصفحك ببرنامج QPDF المفتوح المصدر، فلا يُرفع الملف ولا تُرسل كلمة السر لأي مكان.</span></div>
+  </div>
+  <section class="prose">
+    <h2>تنبيه</h2><p>استخدم هذه الأداة لملفاتك أو لملفات لديك إذن بفك حمايتها فقط، مثل كشف حساب بنكي يصلك محمياً برقمك. الأداة لا تكسر كلمات السر ولا تخمّنها، بل تحتاج كلمة السر الصحيحة.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  document.querySelectorAll('[data-eye]').forEach(function(b){ b.onclick = function(){ var i = $(b.dataset.eye), s = i.type === 'password'; i.type = s ? 'text' : 'password'; b.textContent = s ? 'إخفاء' : 'إظهار'; }; });
+  var OPEN_OPTS = { preview: false, edit: false };
+  async function run(){
+    st('جارٍ فك الحماية…');
+    var r = await T.qpdf(['--password=' + $('p1').value, '--decrypt', 'IN', 'OUT'], F.bytes);
+    if (!r.out || r.code === 2) { st('كلمة السر غير صحيحة. تأكد من الأحرف الكبيرة والصغيرة ولغة لوحة المفاتيح.', 'bad-t'); return; }
+    T.save(r.out, F.base + '-unlocked.pdf'); $('p1').value = '';
+    st('تم! الملف الجديد يفتح بدون كلمة سر وبدون قيود.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

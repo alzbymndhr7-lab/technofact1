@@ -3,3 +3,4 @@ pdf-lib.min.js       — pdf-lib 1.17.1, (c) Andrew Dillon, MIT License
 pdfjs.min.js         — PDF.js 3.11.174 (legacy build), (c) Mozilla Foundation, Apache License 2.0
 pdfjs.worker.min.js  — PDF.js 3.11.174 worker (legacy build), (c) Mozilla Foundation, Apache License 2.0
 tinyzip.js          — (c) Techno Fact, MIT License
+qpdf.js / qpdf.wasm   — QPDF (Apache License 2.0) compiled to WebAssembly by @neslinesli93/qpdf-wasm 0.3.1 (ISC License)

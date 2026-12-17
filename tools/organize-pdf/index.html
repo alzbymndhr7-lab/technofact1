@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظيم صفحات PDF | تكنو فاكت</title>
+<meta name="description" content="رتّب صفحات PDF واحذفها ودوّرها وأضف صفحات فارغة مجاناً، بالسحب والإفلات وداخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/organize-pdf/">
+<meta property="og:title" content="تنظيم صفحات PDF | تكنو فاكت">
+<meta property="og:description" content="رتّب واحذف ودوّر صفحات PDF مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/organize-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تنظيم صفحات PDF</h1>
+  <p class="lead">رتّب صفحات ملف PDF كما تريد: اسحبها لتغيير ترتيبها، أو احذف ما لا تحتاجه، أو دوّرها، أو أضف صفحة فارغة.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <p style="margin:14px 0 0;color:var(--mut);font-size:14.5px">اسحب الصفحة لتغيير مكانها (على الكمبيوتر)، أو استخدم الأسهم. ↻ للتدوير، و✕ للحذف، و+ لإضافة صفحة فارغة بعدها.</p>
+      <div class="pages" id="pages"></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">حفظ الملف الجديد</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>متى تحتاجها؟</h2>
+    <ul><li>صفحات ممسوحة بالترتيب الخطأ، أو بالمقلوب.</li><li>حذف صفحات فارغة أو إعلانات من ملف قبل إرساله.</li><li>إضافة صفحة فارغة للتوقيع أو الملاحظات.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var P = [], dragI = -1;
+  async function onOpen(){
+    P = []; cache = {}; for (var i = 0; i < F.count; i++) P.push({ src: i, rot: 0 });
+    draw();
+  }
+  var cache = {};
+  async function thumb(i){ if (!cache[i]) cache[i] = await T.render(F.view, i + 1, 130); return cache[i]; }
+  var tok = 0;
+  async function draw(){
+    var my = ++tok, box = $('pages'); box.innerHTML = '';
+    for (var k = 0; k < P.length; k++) {
+      var p = P[k], el = document.createElement('div'); el.className = 'pg' + (p.blank ? ' blank' : ''); el.draggable = true; el.dataset.k = k;
+      el.innerHTML = '<div class="im"></div><div class="no">' + (k + 1) + (p.blank ? ' · فارغة' : '') + '</div><div class="ctl">' +
+        '<button class="ibtn" data-a="prev" aria-label="قبل"' + (k ? '' : ' disabled') + '>→</button>' +
+        (p.blank ? '' : '<button class="ibtn" data-a="rot" aria-label="تدوير">↻</button>') +
+        '<button class="ibtn" data-a="add" aria-label="صفحة فارغة بعدها">+</button>' +
+        '<button class="ibtn" data-a="del" aria-label="حذف">✕</button>' +
+        '<button class="ibtn" data-a="next" aria-label="بعد"' + (k < P.length - 1 ? '' : ' disabled') + '>←</button></div>';
+      box.appendChild(el);
+      if (!p.blank) { var src = await thumb(p.src); if (my !== tok) return; var c = src.cloneNode(); c.getContext('2d').drawImage(cache[p.src], 0, 0); c.style.transform = 'rotate(' + p.rot + 'deg)'; c.style.maxHeight = '150px'; c.style.width = 'auto'; el.querySelector('.im').appendChild(c); }
+    }
+    info(P.length !== F.count ? 'سيصبح ' + P.length + ' صفحة' : '');
+  }
+  $('pages').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; var k = +b.closest('.pg').dataset.k, a = b.dataset.a;
+    if (a === 'del') { if (P.length === 1) { st('لا يمكن حذف آخر صفحة.', 'warn-t'); return; } P.splice(k, 1); }
+    if (a === 'rot') P[k].rot = (P[k].rot + 90) % 360;
+    if (a === 'add') P.splice(k + 1, 0, { blank: true, after: k });
+    if (a === 'prev' && k > 0) P.splice(k - 1, 0, P.splice(k, 1)[0]);
+    if (a === 'next' && k < P.length - 1) P.splice(k + 1, 0, P.splice(k, 1)[0]);
+    st(''); draw();
+  });
+  $('pages').addEventListener('dragstart', function(e){ var g = e.target.closest('.pg'); if (!g) return; dragI = +g.dataset.k; g.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+  $('pages').addEventListener('dragend', function(e){ var g = e.target.closest('.pg'); if (g) g.classList.remove('drag'); });
+  $('pages').addEventListener('dragover', function(e){ var g = e.target.closest('.pg'); if (!g) return; e.preventDefault(); $('pages').querySelectorAll('.over').forEach(function(x){ x.classList.remove('over'); }); g.classList.add('over'); });
+  $('pages').addEventListener('drop', function(e){ var g = e.target.closest('.pg'); if (!g || dragI < 0) return; e.preventDefault(); var to = +g.dataset.k; P.splice(to, 0, P.splice(dragI, 1)[0]); dragI = -1; draw(); });
+  async function run(){
+    st('جارٍ إنشاء الملف…');
+    var out = await PDFLib.PDFDocument.create(), srcs = P.filter(function(p){ return !p.blank; }).map(function(p){ return p.src; });
+    var copied = await out.copyPages(F.doc, srcs), ci = 0, last = [595.28, 841.89];
+    for (var k = 0; k < P.length; k++) {
+      var p = P[k];
+      if (p.blank) { out.addPage(last); continue; }
+      var pg = copied[ci++]; pg.setRotation(PDFLib.degrees(((pg.getRotation().angle || 0) + p.rot) % 360)); out.addPage(pg);
+      var s = pg.getSize(); last = [s.width, s.height];
+    }
+    var bytes = await out.save(); T.save(bytes, F.base + '-organized.pdf');
+    st('تم! ' + P.length + ' صفحة · ' + T.size(bytes.length), 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

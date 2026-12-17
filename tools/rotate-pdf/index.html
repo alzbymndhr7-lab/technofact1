@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدوير ملفات PDF | تكنو فاكت</title>
+<meta name="description" content="دوّر صفحات ملف PDF كلها أو صفحات معيّنة مجاناً وداخل متصفحك، بدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/rotate-pdf/">
+<meta property="og:title" content="تدوير ملفات PDF | تكنو فاكت">
+<meta property="og:description" content="دوّر صفحات PDF مجاناً بضغطة.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/rotate-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تدوير ملفات PDF</h1>
+  <p class="lead">دوّر كل صفحات الملف مرة واحدة، أو اضغط على صفحات معيّنة لتدويرها وحدها. مفيد للصفحات الممسوحة بالمقلوب أو بالعرض.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="row" style="margin-top:16px"><span style="font-weight:600">تدوير كل الصفحات:</span>
+        <button class="btn sm" type="button" data-all="270">↺ لليسار</button><button class="btn sm" type="button" data-all="90">↻ لليمين</button><button class="btn sm" type="button" data-all="180">قلب 180°</button><button class="btn sm" type="button" data-all="0">إعادة ضبط</button></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:14.5px">أو اضغط على أي صفحة لتدويرها 90° وحدها.</p>
+      <div class="pages" id="pages"></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">حفظ الملف بعد التدوير</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>نصيحة</h2><p>التدوير هنا يغيّر اتجاه الصفحة في الملف نفسه، فتظهر صحيحة على أي جهاز أو برنامج تفتحه فيه.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var R = [];
+  async function onOpen(){
+    R = []; var box = $('pages'); box.innerHTML = '';
+    for (var i = 0; i < F.count; i++) {
+      R.push(0); var el = document.createElement('button'); el.type = 'button'; el.className = 'pg'; el.dataset.i = i; el.style.cursor = 'pointer'; el.style.font = 'inherit'; el.style.color = 'inherit';
+      el.innerHTML = '<div class="im"></div><div class="no">صفحة ' + (i + 1) + ' <span class="r"></span></div>'; box.appendChild(el);
+    }
+    for (var j = 0; j < F.count && j < 300; j++) { var c = await T.render(F.view, j + 1, 130); c.style.maxHeight = '150px'; c.style.width = 'auto'; box.children[j].querySelector('.im').appendChild(c); }
+  }
+  function upd(){ $('pages').querySelectorAll('.pg').forEach(function(el, i){ var c = el.querySelector('canvas'); if (c) c.style.transform = 'rotate(' + R[i] + 'deg)'; el.querySelector('.r').textContent = R[i] ? '· ' + R[i] + '°' : ''; el.classList.toggle('sel', !!R[i]); }); }
+  $('pages').addEventListener('click', function(e){ var g = e.target.closest('.pg'); if (!g) return; var i = +g.dataset.i; R[i] = (R[i] + 90) % 360; upd(); });
+  document.querySelectorAll('[data-all]').forEach(function(b){ b.onclick = function(){ var d = +b.dataset.all; R = R.map(function(r){ return d === 0 ? 0 : (r + d) % 360; }); upd(); }; });
+  async function run(){
+    if (!R.some(Boolean)) { st('لم تدوّر أي صفحة بعد.', 'warn-t'); return; }
+    F.doc.getPages().forEach(function(p, i){ if (R[i]) p.setRotation(PDFLib.degrees(((p.getRotation().angle || 0) + R[i]) % 360)); });
+    var bytes = await F.doc.save(); T.save(bytes, F.base + '-rotated.pdf');
+    F.doc.getPages().forEach(function(p, i){ if (R[i]) p.setRotation(PDFLib.degrees(((p.getRotation().angle || 0) - R[i] + 360) % 360)); });
+    st('تم حفظ الملف بعد التدوير.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

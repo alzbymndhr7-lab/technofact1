@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة أرقام الصفحات | تكنو فاكت</title>
+<meta name="description" content="أضف أرقام الصفحات إلى ملف PDF مجاناً بالأرقام العربية أو الإنجليزية، واختر الشكل والمكان. يعمل داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/page-numbers/">
+<meta property="og:title" content="إضافة أرقام الصفحات | تكنو فاكت">
+<meta property="og:description" content="رقّم صفحات PDF مجاناً بالعربي أو الإنجليزي.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/page-numbers.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>إضافة أرقام الصفحات</h1>
+  <p class="lead">رقّم صفحات ملف PDF بالشكل الذي تريده: بالأرقام العربية أو الإنجليزية، وفي أعلى الصفحة أو أسفلها، مع «صفحة 1 من 10» أو رقم فقط.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="grid2" style="margin-top:16px">
+        <div><label for="fmt">الشكل</label><select class="inp" id="fmt"><option value="n">1</option><option value="nt">1 / 10</option><option value="ar" selected>صفحة 1 من 10</option><option value="ar1">صفحة 1</option><option value="dash">- 1 -</option><option value="en">Page 1 of 10</option></select></div>
+        <div><label for="dig">الأرقام</label><select class="inp" id="dig"><option value="w">1 2 3</option><option value="a">١ ٢ ٣</option></select></div>
+        <div><label for="pos">المكان</label><select class="inp" id="pos"><option value="bc" selected>أسفل الوسط</option><option value="br">أسفل اليمين</option><option value="bl">أسفل اليسار</option><option value="tc">أعلى الوسط</option><option value="tr">أعلى اليمين</option><option value="tl">أعلى اليسار</option></select></div>
+        <div><label for="sz">حجم الخط</label><select class="inp" id="sz"><option value="9">صغير</option><option value="11" selected>متوسط</option><option value="14">كبير</option></select></div>
+        <div><label for="start">ابدأ الترقيم من</label><input class="inp" id="start" type="number" min="0" value="1" dir="ltr"></div>
+        <div><label for="skip">تخطَّ أول</label><select class="inp" id="skip"><option value="0">لا شيء</option><option value="1">صفحة واحدة (الغلاف)</option><option value="2">صفحتين</option></select></div>
+      </div>      <div style="margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px"><small style="color:var(--mut)">معاينة الصفحة الأولى</small><div id="prev" style="max-width:340px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)"></div></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">إضافة الأرقام وتحميل الملف</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>نصيحة</h2><p>إذا كان للملف غلاف، اختر «تخطَّ أول صفحة واحدة» وابدأ الترقيم من 1، فتبدأ الأرقام من الصفحة الثانية.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var AD = '٠١٢٣٤٥٦٧٨٩';
+  function label(n, total){
+    var d = $('dig').value === 'a' ? function(x){ return String(x).replace(/\d/g, function(c){ return AD[c]; }); } : String;
+    var f = $('fmt').value;
+    return f === 'n' ? d(n) : f === 'nt' ? d(n) + ' / ' + d(total) : f === 'ar' ? 'صفحة ' + d(n) + ' من ' + d(total) : f === 'ar1' ? 'صفحة ' + d(n) : f === 'dash' ? '- ' + d(n) + ' -' : 'Page ' + d(n) + ' of ' + d(total);
+  }
+  function place(pos, pw, ph, w, h){ var m = 28, x = pos[1] === 'c' ? (pw - w) / 2 : pos[1] === 'r' ? pw - m - w : m, y = pos[0] === 'b' ? m - h / 4 : ph - m - h * 0.75; return { x: x, y: y }; }
+  var base = null;
+  async function onOpen(){ base = await T.render(F.view, 1, 340); preview(); }
+  async function preview(){
+    if (!base) return; var c = base.cloneNode(), x = c.getContext('2d'); x.drawImage(base, 0, 0);
+    var skip = +$('skip').value, total = F.count - skip + (+$('start').value || 1) - 1;
+    if (skip < 1) {
+      var page = await F.view.getPage(1), vp = page.getViewport({ scale: 1 }), k = c.width / vp.width, size = +$('sz').value;
+      var t = label(+$('start').value || 1, total), img = await T.textPng(t, size, '#14284b', 500), p = place($('pos').value, vp.width, vp.height, img.w, img.h);
+      var im = new Image(); im.src = URL.createObjectURL(new Blob([img.bytes], { type: 'image/png' })); await im.decode();
+      x.drawImage(im, p.x * k, c.height - (p.y + img.h) * k, img.w * k, img.h * k);
+    }
+    $('prev').innerHTML = ''; $('prev').appendChild(c);
+  }
+  ['fmt','dig','pos','sz','start','skip'].forEach(function(id){ $(id).addEventListener('input', preview); });
+  async function run(){
+    var pages = F.doc.getPages(), skip = +$('skip').value, start = +$('start').value || 1, size = +$('sz').value, total = pages.length - skip + start - 1, cache = {};
+    st('جارٍ إضافة الأرقام…');
+    for (var i = skip; i < pages.length; i++) {
+      var t = label(start + i - skip, total);
+      if (!cache[t]) { var im = await T.textPng(t, size, '#14284b', 500); cache[t] = { img: await F.doc.embedPng(im.bytes), w: im.w, h: im.h }; }
+      var pg = pages[i], s = pg.getSize(), p = place($('pos').value, s.width, s.height, cache[t].w, cache[t].h);
+      pg.drawImage(cache[t].img, { x: p.x, y: p.y, width: cache[t].w, height: cache[t].h });
+      T.bar($('prog'), (i + 1) / pages.length);
+    }
+    var bytes = await F.doc.save(); T.save(bytes, F.base + '-numbered.pdf');
+    F = await T.open(F.file); st('تم ترقيم ' + (pages.length - skip) + ' صفحة.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

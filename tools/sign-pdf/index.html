@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقيع ملف PDF | تكنو فاكت</title>
+<meta name="description" content="وقّع ملف PDF مجاناً: ارسم توقيعك أو اكتبه بخط عربي، وضعه في أي مكان على الصفحات. يعمل داخل متصفحك بدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/sign-pdf/">
+<meta property="og:title" content="توقيع ملف PDF | تكنو فاكت">
+<meta property="og:description" content="وقّع ملف PDF مجاناً بتوقيعك المرسوم أو المكتوب.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/sign-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>توقيع ملف PDF</h1>
+  <p class="lead">ارسم توقيعك أو اكتبه، ثم ضعه في المكان الذي تريده على صفحات الملف. لا تحتاج طابعة ولا ماسحاً ضوئياً.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <h2 style="font-size:18px;margin:22px 0 10px">1. توقيعك</h2>
+      <div class="seg" role="group" aria-label="طريقة التوقيع"><button type="button" data-s="draw" aria-pressed="true">ارسم</button><button type="button" data-s="type" aria-pressed="false">اكتب</button></div>
+      <div id="sDraw" style="margin-top:12px">
+        <canvas id="pad" width="900" height="300" style="width:100%;max-width:560px;height:auto;aspect-ratio:3/1;display:block;border:1px dashed var(--line2);border-radius:var(--r);background:#fff;touch-action:none;cursor:crosshair" aria-label="مساحة رسم التوقيع"></canvas>
+        <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="clr">مسح</button><select class="tsel" id="ink" aria-label="لون الحبر"><option value="#14284b">حبر كحلي</option><option value="#111111">حبر أسود</option><option value="#1d4ed8">حبر أزرق</option></select><small style="color:var(--mut)">ارسم بإصبعك أو بالماوس</small></div>
+      </div>
+      <div id="sType" hidden style="margin-top:12px">
+        <div class="grid2"><div><label for="nm">اسمك</label><input class="inp" id="nm" type="text" dir="auto" value="أحمد"></div><div><label for="ff">الخط</label><select class="inp" id="ff"><option value="'Aref Ruqaa', serif">رقعة</option><option value="'Reem Kufi', sans-serif">كوفي</option><option value="'Dancing Script', cursive">Script (إنجليزي)</option></select></div></div>
+        <canvas id="tpad" width="900" height="300" style="width:100%;max-width:560px;height:auto;aspect-ratio:3/1;display:block;margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:#fff"></canvas>
+      </div>
+      <h2 style="font-size:18px;margin:26px 0 10px">2. ضعه على الصفحة</h2>
+      <p style="margin:0 0 10px;color:var(--mut);font-size:14.5px">اضغط على المكان الذي تريد التوقيع فيه، ثم اسحبه لتعديل مكانه.</p>
+      <div class="row"><button class="ibtn" type="button" id="pp" aria-label="الصفحة السابقة">→</button><span id="pn" style="min-width:110px;text-align:center;font-weight:600"></span><button class="ibtn" type="button" id="np" aria-label="الصفحة التالية">←</button>
+        <label for="sw" style="margin:0 10px 0 0">الحجم</label><input id="sw" type="range" min="10" max="60" value="28" style="max-width:160px"><button class="btn sm" type="button" id="rm">إزالة من هذه الصفحة</button></div>
+      <div id="stage" style="position:relative;max-width:560px;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2);cursor:copy;touch-action:none"></div>
+      <p id="placed" style="margin:10px 0 0;color:var(--mut);font-size:14px"></p>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">حفظ الملف الموقّع</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>هل التوقيع بهذه الطريقة رسمي؟</h2><p>هذا توقيع إلكتروني بسيط، مثل توقيعك بالقلم على ورقة ثم تصويرها. يكفي لأغلب الاستخدامات اليومية مثل النماذج والعقود البسيطة. أما المعاملات الحكومية والبنكية التي تشترط «توقيعاً رقمياً موثّقاً» بشهادة، فتحتاج جهة توقيع معتمدة.</p>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var mode = 'draw', cur = 1, P = {}, base = null, drawn = false;
+  var pad = $('pad'), px = pad.getContext('2d'), tpad = $('tpad'), tx = tpad.getContext('2d');
+  px.lineWidth = 5; px.lineCap = 'round'; px.lineJoin = 'round';
+  var down = false, last = null;
+  function pt(e, c){ var r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * c.width / r.width, y: (e.clientY - r.top) * c.height / r.height }; }
+  pad.addEventListener('pointerdown', function(e){ down = true; last = pt(e, pad); pad.setPointerCapture(e.pointerId); px.strokeStyle = $('ink').value; px.beginPath(); px.arc(last.x, last.y, 2, 0, 7); px.fillStyle = $('ink').value; px.fill(); drawn = true; });
+  pad.addEventListener('pointermove', function(e){ if (!down) return; var p = pt(e, pad); px.beginPath(); px.moveTo(last.x, last.y); var m = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 }; px.quadraticCurveTo(last.x, last.y, m.x, m.y); px.lineTo(p.x, p.y); px.stroke(); last = p; });
+  ['pointerup','pointercancel'].forEach(function(ev){ pad.addEventListener(ev, function(){ if (down) { down = false; refresh(); } }); });
+  $('clr').onclick = function(){ px.clearRect(0, 0, pad.width, pad.height); drawn = false; refresh(); };
+  $('ink').onchange = function(){ if (mode === 'type') typed(); };
+  async function typed(){
+    var f = '120px ' + $('ff').value; try { await document.fonts.load(f, $('nm').value || 'ا'); } catch (e) {}
+    tx.clearRect(0, 0, tpad.width, tpad.height); tx.fillStyle = $('ink').value; tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.font = f;
+    var t = $('nm').value.trim(); var w = tx.measureText(t).width; if (w > tpad.width - 60) { tx.font = Math.floor(120 * (tpad.width - 60) / w) + 'px ' + $('ff').value; }
+    tx.direction = /[\u0600-\u06FF]/.test(t) ? 'rtl' : 'ltr'; tx.fillText(t, tpad.width / 2, tpad.height / 2); refresh();
+  }
+  $('nm').oninput = typed; $('ff').onchange = typed;
+  document.querySelectorAll('[data-s]').forEach(function(b){ b.onclick = function(){ mode = b.dataset.s; document.querySelectorAll('[data-s]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); $('sDraw').hidden = mode !== 'draw'; $('sType').hidden = mode !== 'type'; if (mode === 'type') typed(); else refresh(); }; });
+  function sigCanvas(){
+    var c = mode === 'draw' ? pad : tpad, x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data, x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+    for (var y = 0; y < c.height; y += 2) for (var xx = 0; xx < c.width; xx += 2) if (d[(y * c.width + xx) * 4 + 3] > 20) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    x0 = Math.max(0, x0 - 8); y0 = Math.max(0, y0 - 8); x1 = Math.min(c.width, x1 + 8); y1 = Math.min(c.height, y1 + 8);
+    var o = document.createElement('canvas'); o.width = x1 - x0; o.height = y1 - y0; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); return o;
+  }
+  var SIG = null;
+  function refresh(){ SIG = sigCanvas(); show(); }
+  async function onOpen(){ cur = 1; P = {}; if (mode === 'type') typed(); await page(); }
+  async function page(){
+    $('pn').textContent = 'صفحة ' + cur + ' من ' + F.count; $('pp').disabled = cur <= 1; $('np').disabled = cur >= F.count;
+    base = await T.render(F.view, cur, 560); var st2 = $('stage'); st2.innerHTML = ''; st2.appendChild(base); show();
+  }
+  function show(){
+    var stg = $('stage'); var old = stg.querySelector('img'); if (old) old.remove();
+    var p = P[cur]; var n = Object.keys(P).length;
+    $('placed').textContent = n ? 'التوقيع موضوع على ' + (n === 1 ? 'صفحة واحدة' : n + ' صفحات') + ': ' + Object.keys(P).sort(function(a, b){ return a - b; }).join('، ') : 'لم تضع التوقيع على أي صفحة بعد.';
+    if (!p || !SIG) return;
+    var im = document.createElement('img'); im.src = SIG.toDataURL(); im.alt = 'التوقيع'; im.draggable = false;
+    im.style.cssText = 'position:absolute;cursor:move;outline:1px dashed #14284b;outline-offset:2px;width:' + (p.w * 100) + '%;left:' + ((p.cx - p.w / 2) * 100) + '%;top:calc(' + (p.cy * 100) + '% - ' + (p.w * SIG.height / SIG.width / 2 * 100) + 'cqw)';
+    stg.style.containerType = 'inline-size'; stg.appendChild(im);
+  }
+  var drag = false;
+  $('stage').addEventListener('pointerdown', function(e){
+    if (!F) return; if (!SIG) { st('ارسم توقيعك أو اكتبه أولاً.', 'warn-t'); return; }
+    var r = $('stage').getBoundingClientRect(); P[cur] = { cx: (e.clientX - r.left) / r.width, cy: (e.clientY - r.top) / r.height, w: +$('sw').value / 100 };
+    drag = true; $('stage').setPointerCapture(e.pointerId); st(''); show();
+  });
+  $('stage').addEventListener('pointermove', function(e){ if (!drag) return; var r = $('stage').getBoundingClientRect(); P[cur].cx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); P[cur].cy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); show(); });
+  ['pointerup','pointercancel'].forEach(function(ev){ $('stage').addEventListener(ev, function(){ drag = false; }); });
+  $('sw').oninput = function(){ if (P[cur]) { P[cur].w = +this.value / 100; show(); } };
+  $('rm').onclick = function(){ delete P[cur]; show(); };
+  $('pp').onclick = function(){ if (cur > 1) { cur--; page(); } };
+  $('np').onclick = function(){ if (cur < F.count) { cur++; page(); } };
+  async function run(){
+    if (!SIG) { st('ارسم توقيعك أو اكتبه أولاً.', 'warn-t'); return; }
+    var keys = Object.keys(P); if (!keys.length) { st('اضغط على الصفحة لتضع التوقيع في مكانه.', 'warn-t'); return; }
+    var b = await new Promise(function(r){ SIG.toBlob(r, 'image/png'); }), img = await F.doc.embedPng(await b.arrayBuffer()), pages = F.doc.getPages();
+    keys.forEach(function(k){
+      var p = P[k], pg = pages[k - 1], s = pg.getSize(), rot = (pg.getRotation().angle || 0) % 360, W = rot % 180 ? s.height : s.width, H = rot % 180 ? s.width : s.height;
+      var w = p.w * W, h = w * SIG.height / SIG.width, cx = p.cx * W, cy = H - p.cy * H;
+      if (rot === 90) { var t = cx; cx = H - cy; cy = t; } else if (rot === 180) { cx = W - cx; cy = H - cy; } else if (rot === 270) { var t2 = cx; cx = cy; cy = W - t2; }
+      pg.drawImage(img, { x: cx - (rot % 180 ? h : w) / 2, y: cy - (rot % 180 ? w : h) / 2, width: w, height: h, rotate: PDFLib.degrees(rot) });
+    });
+    var bytes = await F.doc.save(); T.save(bytes, F.base + '-signed.pdf');
+    F = await T.open(F.file); st('تم توقيع ' + keys.length + (keys.length === 1 ? ' صفحة.' : ' صفحات.'), 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

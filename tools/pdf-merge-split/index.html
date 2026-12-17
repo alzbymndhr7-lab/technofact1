@@ -104,6 +104,7 @@
     document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
     $('pMerge').hidden = b.dataset.m !== 'merge'; $('pSplit').hidden = b.dataset.m !== 'split'; st('');
   }; });
+  if (/[?&]m=split/.test(location.search)) { var sb = document.querySelector('[data-m=split]'); if (sb) setTimeout(function(){ sb.click(); }, 0); }
   async function loadPdf(file){ return PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: false }); }
   function mdraw(){
     $('mlist').innerHTML = mfiles.map(function(it, i){

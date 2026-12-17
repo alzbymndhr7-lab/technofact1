@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط ملف PDF | تكنو فاكت</title>
+<meta name="description" content="اضغط ملف PDF وصغّر حجمه مجاناً بثلاثة مستويات، وشاهد كم وفّرت. يعمل داخل متصفحك بدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/compress-pdf/">
+<meta property="og:title" content="ضغط ملف PDF | تكنو فاكت">
+<meta property="og:description" content="صغّر حجم ملف PDF مجاناً وداخل متصفحك.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/compress-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>ضغط ملف PDF</h1>
+  <p class="lead">صغّر حجم ملف PDF ليناسب الإيميل أو بوابات التقديم التي تشترط حجماً معيّناً. اختر مستوى الضغط، ونخبرك كم وفّرت.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="opts" role="radiogroup" aria-label="مستوى الضغط" style="grid-template-columns:1fr">
+        <label class="opt"><input type="radio" name="lv" value="lossless" checked> <span><b>ضغط آمن</b> · بدون أي فقد في الجودة، والنص يبقى قابلاً للنسخ. التوفير غالباً صغير.</span></label>
+        <label class="opt"><input type="radio" name="lv" value="mid"> <span><b>ضغط متوسط</b> · جودة جيدة وحجم أصغر بكثير. يحوّل الصفحات إلى صور، فلا يمكن نسخ النص بعدها.</span></label>
+        <label class="opt"><input type="radio" name="lv" value="high"> <span><b>ضغط قوي</b> · أصغر حجم ممكن، مناسب للمستندات الممسوحة. الجودة أقل.</span></label>
+      </div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">ضغط الملف</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>أي مستوى أختار؟</h2>
+    <ul><li><strong>ملف فيه نصوص كُتبت على الكمبيوتر</strong> (عقد، سيرة ذاتية): ابدأ بالضغط الآمن.</li><li><strong>ملف ممسوح أو صور مستندات:</strong> الضغط المتوسط يعطي أفضل توازن.</li><li><strong>بوابة تقديم تشترط حجماً صغيراً جداً:</strong> جرّب الضغط القوي.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  async function run(){
+    var lv = document.querySelector('input[name=lv]:checked').value, orig = F.bytes.length, out;
+    if (lv === 'lossless') {
+      st('جارٍ الضغط…');
+      var r = await T.qpdf(['--object-streams=generate', '--compress-streams=y', '--recompress-flate', '--compression-level=9', 'IN', 'OUT'], F.bytes);
+      out = r.out;
+      if (!out) { st('تعذّر ضغط هذا الملف بالطريقة الآمنة. جرّب الضغط المتوسط.', 'warn-t'); return; }
+    } else {
+      var scale = lv === 'mid' ? 1.6 : 1.1, q = lv === 'mid' ? 0.72 : 0.5, doc = await PDFLib.PDFDocument.create();
+      for (var i = 1; i <= F.count; i++) {
+        st('جارٍ ضغط الصفحة ' + i + ' من ' + F.count + '…'); T.bar($('prog'), i / F.count);
+        var page = await F.view.getPage(i), vp1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: scale });
+        var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: x, viewport: vp }).promise;
+        var jpg = await new Promise(function(r){ c.toBlob(r, 'image/jpeg', q); });
+        var img = await doc.embedJpg(await jpg.arrayBuffer()), pg = doc.addPage([vp1.width, vp1.height]);
+        pg.drawImage(img, { x: 0, y: 0, width: vp1.width, height: vp1.height }); c.width = c.height = 0;
+      }
+      out = await doc.save({ useObjectStreams: true });
+    }
+    if (out.length >= orig) { st('الملف مضغوط أصلاً، ولم نستطع تصغيره أكثر بهذا المستوى (' + T.size(orig) + '). جرّب مستوى أقوى.', 'warn-t'); return; }
+    T.save(out, F.base + '-compressed.pdf');
+    st('تم! ' + T.size(orig) + ' ← ' + T.size(out.length) + ' · وفّرت ' + Math.round((1 - out.length / orig) * 100) + '%', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

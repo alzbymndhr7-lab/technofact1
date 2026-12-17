@@ -20,6 +20,192 @@
     }
   },
   {
+    "id": "organize-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/organize-pdf/",
+    "repo": "",
+    "cover": "images/projects/organize-pdf.webp",
+    "tags": [
+      "PDF",
+      "تنظيم"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تنظيم صفحات PDF",
+      "desc": "رتّب صفحات PDF بالسحب، واحذف ودوّر الصفحات، وأضف صفحات فارغة."
+    },
+    "en": {
+      "title": "Organize PDF",
+      "desc": "Reorder, delete and rotate pages, or add blank ones — by drag and drop."
+    }
+  },
+  {
+    "id": "rotate-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/rotate-pdf/",
+    "repo": "",
+    "cover": "images/projects/rotate-pdf.webp",
+    "tags": [
+      "PDF"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تدوير PDF",
+      "desc": "دوّر كل صفحات الملف أو صفحات معيّنة فقط، وتبقى صحيحة على أي جهاز."
+    },
+    "en": {
+      "title": "Rotate PDF",
+      "desc": "Rotate all pages or just some, permanently."
+    }
+  },
+  {
+    "id": "compress-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/compress-pdf/",
+    "repo": "",
+    "cover": "images/projects/compress-pdf.webp",
+    "tags": [
+      "PDF",
+      "ضغط"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "ضغط PDF",
+      "desc": "صغّر حجم ملف PDF بثلاثة مستويات، من ضغط آمن بدون فقد إلى ضغط قوي للمستندات الممسوحة."
+    },
+    "en": {
+      "title": "Compress PDF",
+      "desc": "Shrink PDFs with three levels, from lossless to strong."
+    }
+  },
+  {
+    "id": "repair-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/repair-pdf/",
+    "repo": "",
+    "cover": "images/projects/repair-pdf.webp",
+    "tags": [
+      "PDF"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "إصلاح PDF",
+      "desc": "يحاول إصلاح ملفات PDF التالفة أو التي لا تفتح بثلاث طرق مختلفة."
+    },
+    "en": {
+      "title": "Repair PDF",
+      "desc": "Fix damaged PDFs that won’t open, using three recovery methods."
+    }
+  },
+  {
+    "id": "pdf-to-text",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-to-text/",
+    "repo": "",
+    "cover": "images/projects/pdf-to-text.webp",
+    "tags": [
+      "PDF",
+      "نص"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تحويل PDF إلى نص",
+      "desc": "استخرج نص الملف بصيغة TXT أو Markdown لنسخه أو استخدامه مع الذكاء الاصطناعي."
+    },
+    "en": {
+      "title": "PDF to Text",
+      "desc": "Extract text as TXT or Markdown."
+    }
+  },
+  {
+    "id": "page-numbers",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/page-numbers/",
+    "repo": "",
+    "cover": "images/projects/page-numbers.webp",
+    "tags": [
+      "PDF"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "أرقام الصفحات",
+      "desc": "رقّم صفحات PDF بالأرقام العربية أو الإنجليزية، بعدة أشكال وأماكن."
+    },
+    "en": {
+      "title": "Add Page Numbers",
+      "desc": "Number pages with Arabic or Western digits, in several styles."
+    }
+  },
+  {
+    "id": "watermark-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/watermark-pdf/",
+    "repo": "",
+    "cover": "images/projects/watermark-pdf.webp",
+    "tags": [
+      "PDF"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "علامة مائية على PDF",
+      "desc": "أضف نصاً عربياً أو شعاراً على كل الصفحات، مع الشفافية والزاوية والتكرار."
+    },
+    "en": {
+      "title": "Watermark PDF",
+      "desc": "Add Arabic text or a logo watermark with opacity, angle and tiling."
+    }
+  },
+  {
+    "id": "sign-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/sign-pdf/",
+    "repo": "",
+    "cover": "images/projects/sign-pdf.webp",
+    "tags": [
+      "PDF",
+      "توقيع"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "توقيع PDF",
+      "desc": "ارسم توقيعك أو اكتبه بخط عربي، وضعه في أي مكان على الصفحات."
+    },
+    "en": {
+      "title": "Sign PDF",
+      "desc": "Draw or type your signature and place it anywhere."
+    }
+  },
+  {
+    "id": "protect-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/protect-pdf/",
+    "repo": "",
+    "cover": "images/projects/protect-pdf.webp",
+    "tags": [
+      "PDF",
+      "أمان"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "حماية PDF بكلمة سر",
+      "desc": "تشفير AES-256 مع منع الطباعة والنسخ والتعديل، داخل متصفحك."
+    },
+    "en": {
+      "title": "Protect PDF",
+      "desc": "AES-256 password protection with print/copy restrictions."
+    }
+  },
+  {
+    "id": "unlock-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/unlock-pdf/",
+    "repo": "",
+    "cover": "images/projects/unlock-pdf.webp",
+    "tags": [
+      "PDF",
+      "أمان"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "فك حماية PDF",
+      "desc": "أزل كلمة السر والقيود من ملف PDF تملكه بعد إدخال كلمة السر الحالية."
+    },
+    "en": {
+      "title": "Unlock PDF",
+      "desc": "Remove the password and restrictions from your own PDF."
+    }
+  },
+  {
     "id": "image-to-pdf",
     "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/image-to-pdf/",
     "repo": "",
