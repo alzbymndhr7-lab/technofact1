@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل HTML أو نص إلى PDF | تكنو فاكت</title>
+<meta name="description" content="حوّل كود HTML أو نصاً عادياً إلى PDF مجاناً بالعربي، داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/html-to-pdf/">
+<meta property="og:title" content="تحويل HTML أو نص إلى PDF | تكنو فاكت">
+<meta property="og:description" content="حوّل HTML أو نصاً إلى PDF مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/html-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/html2canvas.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تحويل HTML أو نص إلى PDF</h1>
+  <p class="lead">الصق كود HTML أو نصاً عادياً، وحوّله إلى ملف PDF مرتب بالعربي. مناسب للتقارير والرسائل والصفحات التي تكتبها.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف HTML أو نص، أو الصق المحتوى بالأسفل</b><small>html أو txt</small>
+      <input id="file" type="file" accept=".html,.htm,.txt,.md,text/html,text/plain">
+    </label>
+    <div id="work" hidden>
+      <div class="opts" role="radiogroup" aria-label="نوع المحتوى" style="margin-top:16px"><label class="opt"><input type="radio" name="md" value="html" checked> كود HTML</label><label class="opt"><input type="radio" name="md" value="text"> نص عادي</label></div>
+      <label for="src" style="margin-top:14px">المحتوى</label>
+      <textarea id="src" style="min-height:200px;direction:ltr;text-align:left;font-family:var(--ffm);font-size:14px" spellcheck="false" placeholder="<h1>عنوان التقرير</h1>
+<p>اكتب أو الصق المحتوى هنا…</p>"></textarea>
+      <div id="pv" style="margin-top:16px;max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#e9edf3;padding:12px" aria-label="معاينة"></div>      <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="go">تحميل PDF</button><button class="btn" type="button" id="pr">طباعة أو حفظ PDF بجودة أعلى</button><button class="btn" type="button" id="again">مسح</button></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">«تحميل PDF» أسرع، لكن النص يصبح صورة. «طباعة أو حفظ» يفتح نافذة الطباعة: اختر منها «حفظ بتنسيق PDF» لتحصل على نص حقيقي قابل للنسخ.</p>
+
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>نصائح</h2><ul><li>لتحويل صفحة موقع: افتح الصفحة في متصفحك، ثم من قائمة المتصفح اختر «طباعة» ثم «حفظ بتنسيق PDF». هذه الأداة للمحتوى الذي تكتبه أو تنسخه بنفسك.</li><li>الأكواد البرمجية (JavaScript) تُحذف تلقائياً من المحتوى لحمايتك.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var NAME = 'document', SLICE = true, PRINTCSS = '';
+  function pages(){ return $('pv').firstElementChild ? [$('pv').firstElementChild] : []; }
+  function clean(html){
+    var d = new DOMParser().parseFromString(html, 'text/html');
+    d.querySelectorAll('script,iframe,object,embed,link,meta,base,form').forEach(function(n){ n.remove(); });
+    d.querySelectorAll('*').forEach(function(n){ Array.from(n.attributes).forEach(function(a){ if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name); }); });
+    var css = Array.from(d.querySelectorAll('style')).map(function(s){ return s.textContent.replace(/@import[^;]+;/g, ''); }).join('\n');
+    return { css: css, body: d.body.innerHTML };
+  }
+  function render(){
+    var v = $('src').value, mode = document.querySelector('input[name=md]:checked').value, page = document.createElement('div');
+    page.style.cssText = 'width:794px;min-height:1123px;background:#fff;margin:0 auto;padding:56px;box-sizing:border-box;color:#14284b;font:15px/1.8 "IBM Plex Sans Arabic",Arial,sans-serif;direction:rtl;text-align:right;overflow-wrap:anywhere';
+    if (mode === 'text') { page.style.whiteSpace = 'pre-wrap'; page.textContent = v; }
+    else { var c = clean(v); var sh = page; sh.innerHTML = (c.css ? '<style>' + c.css.replace(/(^|})\s*([^{}@]+)\{/g, function(m, b, sel){ return b + sel.split(',').map(function(x){ return '.hp ' + x.trim(); }).join(',') + '{'; }) + '</style>' : '') + c.body; page.className = 'hp'; page.querySelectorAll('img').forEach(function(i){ i.style.maxWidth = '100%'; }); }
+    $('pv').innerHTML = ''; $('pv').appendChild(page);
+  }
+  async function onFiles(files){ var f = files[0]; if (!f) return; $('src').value = await f.text(); NAME = f.name.replace(/\.\w+$/, '') || 'document'; var isHtml = /\.html?$/i.test(f.name); document.querySelector('input[name=md][value=' + (isHtml ? 'html' : 'text') + ']').checked = true; render(); }
+  $('work').hidden = false;
+  $('src').addEventListener('input', render);
+  document.querySelectorAll('input[name=md]').forEach(function(r){ r.onchange = render; });
+  function reset(){ $('src').value = ''; render(); st(''); }
+  $('again').onclick = reset;
+  $('pr').onclick = function(){ if (pages().length) T.printEl($('pv'), NAME, PRINTCSS); };
+  $('go').onclick = async function(){
+    var ps = pages(); if (!ps.length) return; var b = this; b.disabled = true;
+    try { var bytes = await T.elementToPdf(null, { pages: ps, slice: SLICE, progress: function(p){ T.bar($('prog'), p); st('جارٍ إنشاء الصفحة ' + (Math.round(p * ps.length) + 1) + '…'); } });
+      T.save(bytes, NAME + '.pdf'); st('تم! ' + T.size(bytes.length), 'ok-t'); }
+    catch (e) { console.error(e); st('حدث خطأ أثناء التحويل. جرّب «طباعة أو حفظ PDF».', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false;
+  };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

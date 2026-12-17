@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقارنة ملفي PDF | تكنو فاكت</title>
+<meta name="description" content="قارن بين ملفي PDF مجاناً وشاهد النص المضاف والمحذوف والمتغير، داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/compare-pdf/">
+<meta property="og:title" content="مقارنة ملفي PDF | تكنو فاكت">
+<meta property="og:description" content="قارن بين نسختين من ملف PDF مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/compare-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../tfpdf.js"></script>
+<style>.dl{display:flex;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line)}.dl small{color:var(--mut);flex:none;min-width:34px;font-size:12px;padding-top:4px}.dl.ch{background:rgba(255,196,0,.08)}.dl.ad{background:rgba(31,157,85,.07)}.dl.rm{background:rgba(214,64,64,.06)}#diff ins{background:#dcf3e3;color:#0d5a2c;text-decoration:none;border-radius:3px}#diff del{background:#fbe0e0;color:#8d1c1c;border-radius:3px}[data-theme=dark] #diff ins{background:#1d4a30;color:#cdf3da}[data-theme=dark] #diff del{background:#5a2222;color:#ffd6d6}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>مقارنة ملفي PDF</h1>
+  <p class="lead">اكتشف الفرق بين نسختين من نفس المستند: ما الذي أُضيف، وما الذي حُذف، وما الذي تغيّر.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر الملفين معاً (القديم والجديد)</b><small>أو اختر ملفاً ثم الآخر</small>
+      <input id="file" type="file" accept="application/pdf,.pdf" multiple>
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="flist" style="margin-top:6px"></ul>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="swap">تبديل القديم والجديد</button><button class="btn" type="button" id="again">ملفات أخرى</button></div>
+      <p id="sum" style="margin:16px 0 0;font-weight:600"></p>
+      <div class="opts" style="margin-top:10px"><label class="opt"><input type="checkbox" id="onlyCh" checked> إظهار التغييرات فقط</label></div>
+      <div id="diff" style="margin-top:12px;border:1px solid var(--line);border-radius:var(--r);max-height:70vh;overflow:auto;font-size:15px;line-height:1.9"></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>كيف نقارن؟</h2><ul><li>نقارن <strong>النص</strong> سطراً سطراً، ثم نبيّن الكلمات المتغيّرة داخل كل سطر. <span style="background:#dcf3e3;padding:0 4px">الأخضر</span> مضاف، و<span style="background:#fbe0e0;text-decoration:line-through;padding:0 4px">الأحمر</span> محذوف.</li><li>لا نقارن الصور والألوان والتنسيق. والملفات الممسوحة ضوئياً تحتاج استخراج نصها أولاً بأداة OCR.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var A = null, B = null;
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdfjs.worker.min.js';
+  async function load(f){ var v = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, lines = [];
+    for (var i = 1; i <= v.numPages; i++) { var l = await T.pageLines(v, i); l.forEach(function(t){ lines.push({ t: t, p: i }); }); }
+    return { name: f.name, size: f.size, pages: v.numPages, lines: lines }; }
+  function lcs(a, b, eq){
+    var n = a.length, m = b.length, s = 0; while (s < n && s < m && eq(a[s], b[s])) s++;
+    var e = 0; while (e < n - s && e < m - s && eq(a[n - 1 - e], b[m - 1 - e])) e++;
+    var A2 = a.slice(s, n - e), B2 = b.slice(s, m - e), N = A2.length, M = B2.length, ops = [];
+    for (var i = 0; i < s; i++) ops.push(['=', a[i], b[i]]);
+    if (N * M > 9e6) { A2.forEach(function(x){ ops.push(['-', x]); }); B2.forEach(function(x){ ops.push(['+', null, x]); }); }
+    else {
+      var D = new Uint32Array((N + 1) * (M + 1));
+      for (var i2 = N - 1; i2 >= 0; i2--) for (var j = M - 1; j >= 0; j--) D[i2 * (M + 1) + j] = eq(A2[i2], B2[j]) ? D[(i2 + 1) * (M + 1) + j + 1] + 1 : Math.max(D[(i2 + 1) * (M + 1) + j], D[i2 * (M + 1) + j + 1]);
+      var x = 0, y = 0;
+      while (x < N && y < M) { if (eq(A2[x], B2[y])) { ops.push(['=', A2[x], B2[y]]); x++; y++; } else if (D[(x + 1) * (M + 1) + y] >= D[x * (M + 1) + y + 1]) { ops.push(['-', A2[x]]); x++; } else { ops.push(['+', null, B2[y]]); y++; } }
+      while (x < N) ops.push(['-', A2[x++]]); while (y < M) ops.push(['+', null, B2[y++]]);
+    }
+    for (var k = n - e; k < n; k++) ops.push(['=', a[k], b[k - n + m]]);
+    return ops;
+  }
+  function words(o, nw){ var a = o.split(/(\s+)/), b = nw.split(/(\s+)/), ops = lcs(a, b, function(p, q){ return p === q; });
+    return ops.map(function(op){ return op[0] === '=' ? T.esc(op[1]) : op[0] === '-' ? '<del>' + T.esc(op[1]) + '</del>' : '<ins>' + T.esc(op[2]) + '</ins>'; }).join(''); }
+  function row(cls, html, p){ return '<div class="dl ' + cls + '"><small>ص ' + p + '</small><span>' + html + '</span></div>'; }
+  function show(){
+    var ops = lcs(A.lines, B.lines, function(p, q){ return p.t === q.t; }), html = [], add = 0, del = 0, ch = 0, only = $('onlyCh').checked;
+    for (var i = 0; i < ops.length; i++) {
+      var o = ops[i];
+      if (o[0] === '=') { if (!only) html.push(row('', T.esc(o[2].t), o[2].p)); continue; }
+      var dels = [], adds = []; while (i < ops.length && ops[i][0] !== '=') { if (ops[i][0] === '-') dels.push(ops[i][1]); else adds.push(ops[i][2]); i++; } i--;
+      var k = Math.min(dels.length, adds.length);
+      for (var j = 0; j < k; j++) { ch++; html.push(row('ch', words(dels[j].t, adds[j].t), adds[j].p)); }
+      dels.slice(k).forEach(function(d){ del++; html.push(row('rm', '<del>' + T.esc(d.t) + '</del>', d.p)); });
+      adds.slice(k).forEach(function(a){ add++; html.push(row('ad', '<ins>' + T.esc(a.t) + '</ins>', a.p)); });
+    }
+    $('diff').innerHTML = html.join('') || '<p style="padding:16px;margin:0">لا توجد فروق في النص بين الملفين.</p>';
+    $('sum').textContent = (add + del + ch) ? ch + ' سطر متغيّر · ' + add + ' سطر مضاف · ' + del + ' سطر محذوف' : 'الملفان متطابقان في النص ✓';
+    $('flist').innerHTML = [['القديم', A], ['الجديد', B]].map(function(x){ return '<li><div class="nm"><b>' + x[0] + ': ' + T.esc(x[1].name) + '</b><small>' + x[1].pages + ' صفحة · ' + T.size(x[1].size) + '</small></div></li>'; }).join('');
+  }
+  async function onFiles(files){
+    files = files.filter(T.isPdf); if (!files.length) { st('اختر ملفات PDF.', 'warn-t'); return; }
+    st('جارٍ قراءة الملفات…');
+    try {
+      if (files.length >= 2) { A = await load(files[0]); B = await load(files[1]); }
+      else if (!A) { A = await load(files[0]); st('تم اختيار الملف القديم: ' + A.name + '. اختر الآن الملف الجديد.', 'ok-t'); $('fileDrop').querySelector('b').textContent = 'اختر الملف الجديد'; return; }
+      else B = await load(files[0]);
+    } catch (e) { st(e && e.name === 'PasswordException' ? 'أحد الملفين محمي بكلمة سر. افتح حمايته أولاً.' : 'تعذّر قراءة أحد الملفين.', 'bad-t'); return; }
+    if (!A.lines.length || !B.lines.length) st('أحد الملفين بلا نص (قد يكون ممسوحاً ضوئياً). استخرج نصه بأداة OCR أولاً.', 'warn-t'); else st('');
+    $('work').hidden = false; $('fileDrop').hidden = true; show();
+  }
+  $('onlyCh').onchange = function(){ if (A && B) show(); };
+  $('swap').onclick = function(){ var t = A; A = B; B = t; show(); };
+  $('again').onclick = function(){ A = B = null; $('work').hidden = true; $('fileDrop').hidden = false; $('fileDrop').querySelector('b').textContent = 'اختر الملفين معاً (القديم والجديد)'; st(''); };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل PDF وإضافة نص | تكنو فاكت</title>
+<meta name="description" content="أضف نصاً عربياً أو صورة أو غطِّ أخطاء في ملف PDF مجاناً داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/edit-pdf/">
+<meta property="og:title" content="تعديل PDF وإضافة نص | تكنو فاكت">
+<meta property="og:description" content="عدّل PDF وأضف نصاً أو صورة مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/edit-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تعديل PDF وإضافة نص</h1>
+  <p class="lead">أضف نصاً أو صورة أو مربعاً أبيض يغطي كلمة خاطئة، في أي مكان من صفحات ملف PDF.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="opts" role="radiogroup" aria-label="الأداة" style="margin-top:14px"><label class="opt"><input type="radio" name="tool" value="text" checked> نص</label><label class="opt"><input type="radio" name="tool" value="img"> صورة</label><label class="opt"><input type="radio" name="tool" value="white"> تغطية بالأبيض</label></div>
+      <div id="tOpts" class="grid2" style="margin-top:12px"><div style="grid-column:1/-1"><label for="txt">النص</label><input class="inp" id="txt" value="" placeholder="اكتب النص ثم اضغط مكانه على الصفحة"></div>
+      <div><label for="tsize">الحجم</label><input class="inp" id="tsize" type="number" min="6" max="72" value="14"></div><div><label for="tcol">اللون</label><input class="inp" id="tcol" type="color" value="#14284b" style="height:44px;padding:4px"></div>
+      <div><label for="tw">السماكة</label><select class="inp" id="tw"><option value="500">عادي</option><option value="700">عريض</option></select></div></div>
+      <div id="iOpts" hidden style="margin-top:12px"><label for="img">اختر صورة (شعار، ختم، توقيع…)</label><input class="inp" id="img" type="file" accept="image/png,image/jpeg"></div>
+      <div class="row" style="margin-top:14px;align-items:center;justify-content:space-between"><div class="row" style="gap:6px"><button class="btn" type="button" id="prev" aria-label="الصفحة السابقة">→</button><button class="btn" type="button" id="next" aria-label="الصفحة التالية">←</button></div><b id="plabel" style="font-size:14.5px"></b></div>
+      <div id="stage" style="margin:12px auto 0;max-width:560px;border:1px solid var(--line);cursor:crosshair;user-select:none;-webkit-user-select:none"></div>
+      <p id="hint" style="margin:10px 0 0;color:var(--mut);font-size:14px">اضغط على الصفحة لوضع العنصر، واسحبه لتحريكه. لحذف عنصر اضغط عليه مرتين.</p>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">حفظ وتحميل</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>حدود الأداة</h2><ul><li>الأداة تضيف فوق الصفحة ولا تعدّل النص الأصلي نفسه. لتصحيح كلمة: غطّها بمربع أبيض ثم اكتب الكلمة الصحيحة فوقه.</li><li>تغطية الأبيض لا تحذف النص الأصلي من داخل الملف. لإخفاء معلومات سرية فعلياً استخدم أداة «تعتيم PDF».</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var IT = {}, nav = null, IMG = null, drag = null;
+  function tool(){ return document.querySelector('input[name=tool]:checked').value; }
+  document.querySelectorAll('input[name=tool]').forEach(function(r){ r.onchange = function(){ $('tOpts').hidden = tool() !== 'text'; $('iOpts').hidden = tool() !== 'img'; $('hint').textContent = tool() === 'white' ? 'اسحب مستطيلاً على الجزء الذي تريد تغطيته بالأبيض.' : 'اضغط على الصفحة لوضع العنصر، واسحبه لتحريكه. لحذف عنصر اضغط عليه مرتين.'; }; });
+  $('img').onchange = async function(){ var f = this.files[0]; if (!f) return; var b = new Uint8Array(await f.arrayBuffer()), u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); IMG = { bytes: b, png: f.type === 'image/png', url: u, ar: im.naturalHeight / im.naturalWidth }; st('اضغط على الصفحة لوضع الصورة.'); };
+  function pageW(){ var c = $('stage').querySelector('canvas'); return c ? c.getBoundingClientRect().width : 560; }
+  function ptW(){ var p = F.doc.getPage(nav.n - 1), s = p.getSize(); return (p.getRotation().angle % 180) ? s.height : s.width; }
+  function draw(){
+    var s = $('stage'); s.querySelectorAll('.it').forEach(function(b){ b.remove(); });
+    (IT[nav.n] || []).forEach(function(o, i){
+      var el = document.createElement(o.type === 'white' ? 'div' : 'img'); el.className = 'it'; el.dataset.keep = '1'; el.draggable = false;
+      el.style.cssText = 'position:absolute;cursor:move;touch-action:none;left:' + o.x * 100 + '%;top:' + o.y * 100 + '%;width:' + o.w * 100 + '%;' + (o.type === 'white' ? 'height:' + o.h * 100 + '%;background:#fff;outline:1px dashed #9aa6bb' : 'height:auto;outline:1px dashed rgba(59,111,216,.6)');
+      if (o.type !== 'white') el.src = o.url;
+      el.ondblclick = function(){ IT[nav.n].splice(i, 1); draw(); };
+      el.onpointerdown = function(e){ e.stopPropagation(); e.preventDefault(); var p = T.frac(s, e); drag = { o: o, dx: p.x - o.x, dy: p.y - o.y, el: el }; s.setPointerCapture(e.pointerId); };
+      s.appendChild(el);
+    });
+  }
+  $('stage').addEventListener('pointermove', function(e){ if (!drag) return; var p = T.frac(this, e); drag.o.x = Math.max(0, Math.min(1 - drag.o.w, p.x - drag.dx)); drag.o.y = Math.max(0, p.y - drag.dy); drag.el.style.left = drag.o.x * 100 + '%'; drag.el.style.top = drag.o.y * 100 + '%'; });
+  $('stage').addEventListener('pointerup', function(){ drag = null; });
+  $('stage').addEventListener('click', async function(e){
+    if (e.target.closest('.it') || tool() === 'white' || !F) return;
+    var p = T.frac(this, e), list = (IT[nav.n] = IT[nav.n] || []);
+    if (tool() === 'text') {
+      var t = $('txt').value.trim(); if (!t) { st('اكتب النص أولاً في خانة «النص».', 'warn-t'); $('txt').focus(); return; }
+      var png = await T.textPng(t, +$('tsize').value || 14, $('tcol').value, +$('tw').value), url = URL.createObjectURL(new Blob([png.bytes], { type: 'image/png' })), w = png.w / ptW();
+      list.push({ type: 'text', bytes: png.bytes, png: true, url: url, w: w, x: Math.max(0, p.x - w / 2), y: Math.max(0, p.y - (png.h / ptW()) * (pageW() / $('stage').getBoundingClientRect().height) / 2) });
+    } else {
+      if (!IMG) { st('اختر صورة أولاً.', 'warn-t'); return; }
+      list.push({ type: 'img', bytes: IMG.bytes, png: IMG.png, url: IMG.url, w: 0.25, x: Math.max(0, p.x - 0.125), y: p.y });
+    }
+    draw(); st('');
+  });
+  T.rectDraw($('stage'), 'background:#fff;outline:1px dashed #3B6FD8', function(r){ if (tool() !== 'white') return; (IT[nav.n] = IT[nav.n] || []).push({ type: 'white', x: r.x, y: r.y, w: r.w, h: r.h }); draw(); });
+  // rectDraw should only run in white mode
+  $('stage').addEventListener('pointerdown', function(e){ if (tool() !== 'white' && !e.target.closest('.it')) e.stopImmediatePropagation(); }, true);
+  async function onOpen(){ IT = {};
+    nav = T.nav($('prev'), $('next'), $('plabel'), function(){ return F.count; }, async function(n){ var c = await T.render(F.view, n, 560), s = $('stage'); s.querySelectorAll('canvas').forEach(function(x){ x.remove(); }); s.style.position = 'relative'; s.prepend(c); draw(); });
+    nav.go(1); }
+  function onReset(){ IT = {}; $('stage').innerHTML = ''; }
+  async function run(){
+    var keys = Object.keys(IT).filter(function(k){ return IT[k].length; }); if (!keys.length) { st('لم تُضف شيئاً بعد. اضغط على الصفحة لإضافة نص أو صورة.', 'warn-t'); return; }
+    var doc = await PDFLib.PDFDocument.load(F.bytes), cache = new Map();
+    for (var k of keys) { var page = doc.getPage(+k - 1), H = page.getRotation().angle % 180 ? page.getSize().width : page.getSize().height, W = page.getRotation().angle % 180 ? page.getSize().height : page.getSize().width;
+      for (var o of IT[k]) {
+        if (o.type === 'white') { var q = T.place(page, o); page.drawRectangle({ x: q.x, y: q.y, width: q.width, height: q.height, rotate: q.rotate, color: PDFLib.rgb(1, 1, 1) }); continue; }
+        var im = cache.get(o.bytes); if (!im) { im = o.png ? await doc.embedPng(o.bytes) : await doc.embedJpg(o.bytes); cache.set(o.bytes, im); }
+        var hFrac = o.w * W * (im.height / im.width) / H, q2 = T.place(page, { x: o.x, y: o.y, w: o.w, h: hFrac });
+        page.drawImage(im, q2);
+      } }
+    T.save(await doc.save(), F.base + '-edited.pdf'); st('تم حفظ التعديلات.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

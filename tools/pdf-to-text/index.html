@@ -61,10 +61,7 @@
     TXT = [];
     for (var i = 1; i <= F.count; i++) {
       T.bar($('prog'), i / F.count);
-      var page = await F.view.getPage(i), tc = await page.getTextContent(), lines = [], y = null, cur = '';
-      tc.items.forEach(function(it){ if (!('str' in it)) return; var yy = Math.round(it.transform[5]); if (y !== null && Math.abs(yy - y) > 2) { lines.push(cur.trim()); cur = ''; } cur += it.str + (it.hasEOL ? '\n' : ''); y = yy; });
-      if (cur.trim()) lines.push(cur.trim());
-      TXT.push(lines.join('\n').replace(/\n{3,}/g, '\n\n').trim());
+      TXT.push((await T.pageLines(F.view, i)).join('\n'));
     }
     T.bar($('prog'), null);
   }

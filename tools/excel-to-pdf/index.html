@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل Excel إلى PDF | تكنو فاكت</title>
+<meta name="description" content="حوّل ملفات Excel وCSV إلى PDF مجاناً داخل متصفحك، مع اختيار الأوراق واتجاه الصفحة.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/excel-to-pdf/">
+<meta property="og:title" content="تحويل Excel إلى PDF | تكنو فاكت">
+<meta property="og:description" content="حوّل جداول Excel إلى PDF مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/excel-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/xlsx.full.min.js"></script>
+<script src="../vendor/html2canvas.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تحويل Excel إلى PDF</h1>
+  <p class="lead">حوّل جداول Excel (.xlsx أو .xls أو .csv) إلى ملف PDF مرتب، لتطبعها أو ترسلها، بدون برنامج Excel.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف Excel أو اسحبه هنا</b><small>xlsx أو xls أو csv</small>
+      <input id="file" type="file" accept=".xlsx,.xls,.csv,.ods">
+    </label>
+    <div id="work" hidden>
+      <div id="sheets" class="opts" style="margin-top:14px"></div>
+      <div class="grid2" style="margin-top:12px"><div><label for="orient">اتجاه الصفحة</label><select class="inp" id="orient"><option value="p">طولي</option><option value="l">عرضي (للجداول العريضة)</option></select></div>
+      <div><label for="grid">خطوط الجدول</label><select class="inp" id="grid"><option value="1">ظاهرة</option><option value="0">مخفية</option></select></div></div>      <div id="pv" style="margin-top:16px;max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#e9edf3;padding:12px" aria-label="معاينة"></div>      <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="go">تحميل PDF</button><button class="btn" type="button" id="pr">طباعة أو حفظ PDF بجودة أعلى</button><button class="btn" type="button" id="again">ملف آخر</button></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">«تحميل PDF» أسرع، لكن النص يصبح صورة. «طباعة أو حفظ» يفتح نافذة الطباعة: اختر منها «حفظ بتنسيق PDF» لتحصل على نص حقيقي قابل للنسخ.</p>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>حدود الأداة</h2>
+    <ul><li>تنتقل القيم والنصوص كما تظهر في الخلايا. الألوان والرسوم البيانية والصور داخل الملف لا تنتقل.</li>
+    <li>الجداول الطويلة تُقسَّم تلقائياً على عدة صفحات. وللجداول العريضة اختر الاتجاه «عرضي».</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var NAME = 'sheet', SLICE = false, WB = null, PRINTCSS = '.xl-page{box-shadow:none!important;margin:0!important;page-break-after:always;width:auto!important;padding:0!important}';
+  function pages(){ return Array.from($('pv').querySelectorAll('.xl-page')); }
+  function build(){
+    var land = $('orient').value === 'l', W = land ? 1123 : 794, H = land ? 794 : 1123, grid = $('grid').value === '1';
+    $('pv').innerHTML = '';
+    var pick = Array.from($('sheets').querySelectorAll('input:checked')).map(function(c){ return c.value; });
+    pick.forEach(function(name){
+      var html = XLSX.utils.sheet_to_html(WB.Sheets[name], { header: '', footer: '' }), tmp = document.createElement('div'); tmp.innerHTML = html;
+      var table = tmp.querySelector('table'); if (!table) return;
+      table.style.cssText = 'border-collapse:collapse;width:100%;font:12px "IBM Plex Sans Arabic",Arial,sans-serif;color:#14284b';
+      table.querySelectorAll('td,th').forEach(function(td){ td.style.cssText = 'padding:4px 6px;vertical-align:top;' + (grid ? 'border:1px solid #c9d0dc;' : '') + (/[\u0600-\u06FF]/.test(td.textContent) ? 'text-align:right;direction:rtl' : (isFinite(td.textContent.replace(/[,\s%]/g, '')) && td.textContent.trim() ? 'text-align:left;direction:ltr' : '')); });
+      var rows = Array.from(table.rows), headH = 46, page = null, used = 0;
+      function newPage(){ page = document.createElement('div'); page.className = 'xl-page'; page.style.cssText = 'width:' + W + 'px;min-height:' + H + 'px;background:#fff;margin:0 auto 12px;padding:40px;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.15)';
+        page.innerHTML = '<div style="font:600 14px \'IBM Plex Sans Arabic\',Arial;color:#5c6a84;margin-bottom:10px">' + T.esc(name) + '</div><table style="' + table.style.cssText + '"><tbody></tbody></table>'; $('pv').appendChild(page); used = headH; }
+      newPage();
+      rows.forEach(function(r){
+        page.querySelector('tbody').appendChild(r);
+        if (page.scrollHeight > H && page.querySelector('tbody').rows.length > 1) { r.remove(); newPage(); page.querySelector('tbody').appendChild(r); }
+      });
+    });
+  }
+  async function onFiles(files){
+    var f = files[0]; if (!f) return;
+    NAME = f.name.replace(/\.\w+$/, '').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40) || 'sheet';
+    st('جارٍ قراءة الملف…');
+    WB = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: true });
+    $('sheets').innerHTML = WB.SheetNames.map(function(n, i){ return '<label class="opt"><input type="checkbox" value="' + T.esc(n) + '"' + (i === 0 || WB.SheetNames.length <= 3 ? ' checked' : '') + '> ' + T.esc(n) + '</label>'; }).join('');
+    $('sheets').querySelectorAll('input').forEach(function(c){ c.onchange = build; });
+    $('work').hidden = false; $('fileDrop').hidden = true; build();
+    st(WB.SheetNames.length + (WB.SheetNames.length === 1 ? ' ورقة' : ' أوراق') + ' · ' + pages().length + ' صفحة PDF', 'ok-t');
+  }
+  $('orient').onchange = build; $('grid').onchange = build;
+  function reset(){ $('work').hidden = true; $('fileDrop').hidden = false; $('pv').innerHTML = ''; st(''); }
+  $('again').onclick = reset;
+  $('pr').onclick = function(){ if (pages().length) T.printEl($('pv'), NAME, PRINTCSS); };
+  $('go').onclick = async function(){
+    var ps = pages(); if (!ps.length) return; var b = this; b.disabled = true;
+    try { var bytes = await T.elementToPdf(null, { pages: ps, slice: SLICE, progress: function(p){ T.bar($('prog'), p); st('جارٍ إنشاء الصفحة ' + (Math.round(p * ps.length) + 1) + '…'); } });
+      T.save(bytes, NAME + '.pdf'); st('تم! ' + T.size(bytes.length), 'ok-t'); }
+    catch (e) { console.error(e); st('حدث خطأ أثناء التحويل. جرّب «طباعة أو حفظ PDF».', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false;
+  };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

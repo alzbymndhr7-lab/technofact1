@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تلخيص وترجمة PDF بالذكاء الاصطناعي | تكنو فاكت</title>
+<meta name="description" content="لخّص أو ترجم ملفات PDF مجاناً: نستخرج النص ونجهّز طلباً مكتوباً بعناية لتفتحه في Claude أو ChatGPT.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/ai-pdf/">
+<meta property="og:title" content="تلخيص وترجمة PDF بالذكاء الاصطناعي | تكنو فاكت">
+<meta property="og:description" content="لخّص وترجم ملفات PDF بالذكاء الاصطناعي.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/ai-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تلخيص وترجمة PDF بالذكاء الاصطناعي</h1>
+  <p class="lead">استخرج نص الملف وجهّزه مع طلب جاهز، ثم افتحه في Claude أو ChatGPT بضغطة لتلخيصه أو ترجمته أو طرح أسئلة عنه.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <label for="task" style="margin-top:14px">ماذا تريد؟</label>
+      <select class="inp" id="task"><option value="sum">تلخيص الملف بالعربي</option><option value="points">أهم النقاط في قائمة</option><option value="ar">ترجمة كاملة إلى العربية</option><option value="en">ترجمة كاملة إلى الإنجليزية</option><option value="simple">شرح الملف بلغة بسيطة</option><option value="qa">أسئلة وأجوبة للمراجعة والدراسة</option><option value="act">استخراج المهام والمواعيد والأرقام المهمة</option></select>
+      <div class="grid2" style="margin-top:12px"><div><label for="from">من صفحة</label><input class="inp" id="from" type="number" min="1" value="1"></div><div><label for="to">إلى صفحة</label><input class="inp" id="to" type="number" min="1" value="1"></div></div>
+      <label for="out" style="margin-top:14px">الطلب الجاهز (تستطيع تعديله)</label>
+      <textarea id="out" style="min-height:180px" spellcheck="false"></textarea>
+      <p id="meta" style="margin:8px 0 0;color:var(--mut);font-size:13.5px"></p>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" id="claude">افتح في Claude</button><button class="btn" type="button" id="gpt">افتح في ChatGPT</button><button class="btn" type="button" id="copy">نسخ</button></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">تجهيز الطلب</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>كيف تعمل الأداة؟</h2><ul><li>نستخرج نص الملف داخل متصفحك ونضيف إليه تعليمات مكتوبة بعناية. لا نرسل الملف إلى أي مكان.</li><li>عند الضغط على «افتح في Claude» أو «افتح في ChatGPT» يُفتح الموقع وفيه الطلب جاهزاً. إذا كان النص طويلاً ننسخه لك، وما عليك إلا لصقه هناك.</li><li>النص يذهب إلى الخدمة التي تختارها، لذلك لا تستخدمها مع ملفات سرية.</li><li>الملفات الممسوحة ضوئياً لا نص فيها. استخرج نصها أولاً بأداة «استخراج النص من الصور (OCR)».</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var PAGES = [];
+  var ASK = {
+    sum: 'لخّص المستند التالي باللغة العربية. ابدأ بفقرة قصيرة تشرح موضوعه، ثم أهم الأفكار في نقاط، ثم الخلاصة. لا تضف معلومات غير موجودة في المستند.',
+    points: 'استخرج أهم النقاط من المستند التالي في قائمة مرقمة باللغة العربية، كل نقطة في سطر أو سطرين، ورتبها حسب الأهمية.',
+    ar: 'ترجم المستند التالي إلى العربية الفصحى ترجمة دقيقة وسلسة. حافظ على العناوين والفقرات والقوائم كما هي، واترك أسماء الأعلام والمصطلحات التقنية مع كتابتها الأصلية بين قوسين عند أول ظهور.',
+    en: 'Translate the following document into clear, natural English. Keep the headings, paragraphs and lists as they are. Do not summarize.',
+    simple: 'اشرح المستند التالي بالعربية بلغة بسيطة يفهمها أي شخص غير متخصص، مع أمثلة قصيرة عند الحاجة، ووضّح المصطلحات الصعبة.',
+    qa: 'اكتب من المستند التالي 10 أسئلة مع إجاباتها باللغة العربية لمساعدتي على المراجعة والدراسة. نوّع بين أسئلة الفهم والتفاصيل، واعتمد فقط على ما في المستند.',
+    act: 'استخرج من المستند التالي، بالعربية: المهام المطلوبة، والمواعيد والتواريخ، والمبالغ والأرقام المهمة، والأشخاص أو الجهات المذكورة. اعرضها في جدول أو قوائم واضحة.'
+  };
+  function build(){
+    if (!PAGES.length) return;
+    var a = Math.max(1, +$('from').value || 1), b = Math.min(PAGES.length, Math.max(a, +$('to').value || PAGES.length));
+    var text = PAGES.slice(a - 1, b).map(function(t, i){ return t ? '[صفحة ' + (a + i) + ']\n' + t : ''; }).filter(Boolean).join('\n\n');
+    $('out').value = ASK[$('task').value] + '\n\n"""\n' + text + '\n"""';
+    var n = $('out').value.length, words = text.split(/\s+/).filter(Boolean).length;
+    $('meta').textContent = words.toLocaleString('ar') + ' كلمة تقريباً' + (n > 7000 ? ' · النص طويل، سننسخه لك لتلصقه بنفسك.' : '') + (words > 60000 ? ' · قد يكون أطول من المسموح في بعض الخدمات، اختر نطاق صفحات أصغر.' : '');
+  }
+  async function onOpen(){
+    PAGES = []; var empty = 0;
+    for (var i = 1; i <= F.count; i++) { T.bar($('prog'), i / F.count); var l = await T.pageLines(F.view, i); if (!l.length) empty++; PAGES.push(l.join('\n')); }
+    T.bar($('prog'), null); $('from').max = $('to').max = F.count; $('from').value = 1; $('to').value = F.count; build();
+    if (empty === F.count) st('لم نجد نصاً في هذا الملف، يبدو أنه صور ممسوحة ضوئياً. استخدم أداة «استخراج النص من الصور (OCR)» أولاً.', 'warn-t');
+    else st('الطلب جاهز. اختر أين تريد فتحه.', 'ok-t');
+  }
+  ['task', 'from', 'to'].forEach(function(id){ $(id).addEventListener('input', build); });
+  function onReset(){ PAGES = []; $('out').value = ''; $('meta').textContent = ''; }
+  async function copy(){ try { await navigator.clipboard.writeText($('out').value); return true; } catch (e) { $('out').select(); try { return document.execCommand('copy'); } catch (e2) { return false; } } }
+  async function openIn(base){
+    var v = $('out').value; if (!v) return;
+    if (v.length <= 7000) { window.open(base + encodeURIComponent(v), '_blank', 'noopener'); return; }
+    var ok = await copy(); window.open(base.replace(/\?q=$/, ''), '_blank', 'noopener');
+    st(ok ? 'نسخنا الطلب كاملاً. الصقه في خانة الكتابة في الصفحة التي فُتحت.' : 'انسخ الطلب من المربع ثم الصقه في الصفحة التي فُتحت.', ok ? 'ok-t' : 'warn-t');
+  }
+  $('claude').onclick = function(){ openIn('https://claude.ai/new?q='); };
+  $('gpt').onclick = function(){ openIn('https://chatgpt.com/?q='); };
+  $('copy').onclick = async function(){ var b = this; if (await copy()) { b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); } };
+  async function run(){ build(); $('out').focus(); st('الطلب جاهز في المربع.', 'ok-t'); }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

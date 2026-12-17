@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قص PDF | تكنو فاكت</title>
+<meta name="description" content="قص صفحات PDF وإزالة الهوامش مجاناً داخل متصفحك، لصفحة واحدة أو لكل الصفحات.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/crop-pdf/">
+<meta property="og:title" content="قص PDF | تكنو فاكت">
+<meta property="og:description" content="قص صفحات PDF مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/crop-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>قص PDF</h1>
+  <p class="lead">حدّد الجزء الذي تريد إبقاءه من الصفحة بسحب مستطيل، وأزل الهوامش الزائدة من صفحة واحدة أو من كل الصفحات.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="row" style="margin-top:14px;align-items:center;justify-content:space-between"><div class="row" style="gap:6px"><button class="btn" type="button" id="prev" aria-label="الصفحة السابقة">→</button><button class="btn" type="button" id="next" aria-label="الصفحة التالية">←</button></div><b id="plabel" style="font-size:14.5px"></b></div>
+      <div id="stage" style="margin:12px auto 0;max-width:560px;border:1px solid var(--line);cursor:crosshair;user-select:none;-webkit-user-select:none"></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:14px" id="hint">اسحب بإصبعك أو بالماوس على الصفحة لتحديد المنطقة التي تريد إبقاءها.</p>
+      <div class="opts" role="radiogroup" aria-label="تطبيق على" style="margin-top:12px"><label class="opt"><input type="radio" name="sc" value="all" checked> كل الصفحات</label><label class="opt"><input type="radio" name="sc" value="one"> هذه الصفحة فقط</label></div>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">قص وتحميل</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>ملاحظات</h2><ul><li>القص يخفي الأجزاء خارج المنطقة المحددة عند العرض والطباعة. المحتوى المخفي يبقى داخل الملف ويمكن استرجاعه ببرامج التحرير، لذلك لإخفاء معلومات سرية استخدم أداة «تعتيم PDF».</li><li>عند اختيار «كل الصفحات» تُطبَّق نفس النسبة على كل صفحة، وهذا مناسب للملفات التي صفحاتها بنفس المقاس.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var R = null, nav = null, box = null;
+  function mark(){ if (box) box.remove(); box = null; if (!R) return; box = document.createElement('div'); box.style.cssText = 'position:absolute;outline:2px solid #3B6FD8;box-shadow:0 0 0 9999px rgba(20,40,75,.45);pointer-events:none;left:' + R.x * 100 + '%;top:' + R.y * 100 + '%;width:' + R.w * 100 + '%;height:' + R.h * 100 + '%'; $('stage').appendChild(box); }
+  async function onOpen(){
+    R = null; $('stage').style.overflow = 'hidden';
+    nav = T.nav($('prev'), $('next'), $('plabel'), function(){ return F.count; }, async function(n){ await T.render; var c = await T.render(F.view, n, 560); var st0 = $('stage'); st0.querySelectorAll('canvas').forEach(function(x){ x.remove(); }); st0.style.position = 'relative'; st0.prepend(c); mark(); });
+    nav.go(1);
+  }
+  T.rectDraw($('stage'), 'outline:2px dashed #3B6FD8;background:rgba(59,111,216,.12)', function(r){ R = r; mark(); st('المنطقة المحددة: ' + Math.round(r.w * 100) + '٪ × ' + Math.round(r.h * 100) + '٪ من الصفحة.'); });
+  function onReset(){ R = null; $('stage').innerHTML = ''; }
+  async function run(){
+    if (!R) { st('حدّد أولاً المنطقة التي تريد إبقاءها بسحب مستطيل على الصفحة.', 'warn-t'); return; }
+    var pages = F.doc.getPages(), list = document.querySelector('input[name=sc]:checked').value === 'one' ? [nav.n - 1] : pages.map(function(p, i){ return i; });
+    list.forEach(function(i){ var p = pages[i], r = T.toPdfRect(p, R), mb = p.getMediaBox(); p.setCropBox(r.x + mb.x, r.y + mb.y, r.w, r.h); p.setTrimBox(r.x + mb.x, r.y + mb.y, r.w, r.h); p.setMediaBox(r.x + mb.x, r.y + mb.y, r.w, r.h); });
+    var out = await F.doc.save(); T.save(out, F.base + '-cropped.pdf'); st('تم القص' + (list.length > 1 ? ' في ' + list.length + ' صفحة.' : '.'), 'ok-t');
+    F = await T.open(F.file);
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

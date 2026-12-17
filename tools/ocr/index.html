@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج النص من الصور (OCR) | تكنو فاكت</title>
+<meta name="description" content="حوّل الصور وملفات PDF الممسوحة ضوئياً إلى نص عربي وإنجليزي مجاناً، داخل متصفحك وبدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/ocr/">
+<meta property="og:title" content="استخراج النص من الصور (OCR) | تكنو فاكت">
+<meta property="og:description" content="استخرج النص العربي من الصور مجاناً.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/ocr.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/tesseract/tesseract.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>استخراج النص من الصور (OCR)</h1>
+  <p class="lead">حوّل صورة أو ملف PDF ممسوح ضوئياً إلى نص تستطيع نسخه وتعديله، بالعربي والإنجليزي.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر صورة أو ملف PDF ممسوحاً</b><small>صور JPG وPNG، أو PDF من السكانر</small>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,application/pdf,.pdf" multiple>
+    </label>
+    <div id="work" hidden>
+      <div class="opts" style="margin-top:6px" aria-label="لغة النص"><label class="opt"><input type="checkbox" id="lAr" checked> عربي</label><label class="opt"><input type="checkbox" id="lEn" checked> إنجليزي</label></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="go">استخراج النص</button><button class="btn" type="button" id="again">ملف آخر</button></div>
+      <ul class="files" id="flist" style="margin-top:12px"></ul>
+      <label for="out" style="margin-top:14px">النص المستخرج</label>
+      <textarea id="out" style="min-height:240px" placeholder="سيظهر النص هنا…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" id="copy">نسخ النص</button><button class="btn" type="button" id="txt">تحميل ملف نصي</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>للحصول على أفضل نتيجة</h2><ul><li>صوّر الورقة في مكان مضاء، من فوقها مباشرة، وبدون ظلال.</li><li>الخط المطبوع يُقرأ بدقة عالية. الخط اليدوي والصور الضبابية والخطوط المزخرفة تقل دقتها كثيراً.</li><li>في أول استخدام نحمّل ملفات القراءة (حوالي 5 ميغابايت)، ثم تعمل الأداة أسرع في المرات التالية.</li><li>راجع النص بعد استخراجه، فقد تحتاج بعض الكلمات إلى تصحيح بسيط.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var FILES = [], W = null, WL = '';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdfjs.worker.min.js';
+  function langs(){ var l = []; if ($('lAr').checked) l.push('ara'); if ($('lEn').checked) l.push('eng'); return l.length ? l : ['ara']; }
+  async function worker(){
+    var l = langs().join('+'); if (W && WL === l) return W; if (W) { await W.terminate(); W = null; }
+    var base = new URL('../vendor/tesseract/', location.href).href;
+    st('جارٍ تجهيز القارئ (أول مرة فقط قد تأخذ دقيقة)…');
+    W = await Tesseract.createWorker(langs(), 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base + 'lang', gzip: true, workerBlobURL: false,
+      logger: function(m){ if (m.status === 'recognizing text') T.bar($('prog'), (CUR + m.progress) / TOTAL); } });
+    await W.setParameters({ preserve_interword_spaces: '1' });
+    WL = l; return W;
+  }
+  var CUR = 0, TOTAL = 1;
+  async function images(f){
+    if (!T.isPdf(f)) return [f];
+    var v = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, out = [];
+    for (var i = 1; i <= v.numPages; i++) { var page = await v.getPage(i), vp = page.getViewport({ scale: 2.4, rotation: page.rotate }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await page.render({ canvasContext: x, viewport: vp }).promise; out.push(c); }
+    return out;
+  }
+  async function onFiles(files){
+    FILES = files.filter(function(f){ return /^image\//.test(f.type) || T.isPdf(f); }); if (!FILES.length) { st('اختر صورة أو ملف PDF.', 'warn-t'); return; }
+    $('flist').innerHTML = FILES.map(function(f){ return '<li><div class="nm"><b>' + T.esc(f.name) + '</b><small>' + T.size(f.size) + '</small></div></li>'; }).join('');
+    $('work').hidden = false; $('fileDrop').hidden = true; $('out').value = ''; st('اختر لغة النص ثم اضغط «استخراج النص».');
+  }
+  $('go').onclick = async function(){
+    if (!FILES.length) return; var b = this; b.disabled = true;
+    try {
+      var all = []; for (var f of FILES) { st('جارٍ تجهيز ' + f.name + '…'); (await images(f)).forEach(function(im){ all.push(im); }); }
+      TOTAL = all.length; CUR = 0; var w = await worker(), parts = [];
+      for (CUR = 0; CUR < all.length; CUR++) { st('جارٍ قراءة ' + (all.length > 1 ? 'الصفحة ' + (CUR + 1) + ' من ' + all.length : 'الصورة') + '…');
+        var r = await w.recognize(all[CUR]); parts.push((all.length > 1 ? '--- ' + (CUR + 1) + ' ---\n' : '') + r.data.text.replace(/[\u200E\u200F\u202A-\u202E]/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim());
+        $('out').value = parts.join('\n\n'); if (all[CUR].width) all[CUR].width = 0; }
+      var txt = $('out').value.trim();
+      st(txt ? 'تم! راجع النص وصحّح ما يلزم.' : 'لم نتمكن من قراءة نص واضح. جرّب صورة أوضح أو غيّر اللغة.', txt ? 'ok-t' : 'warn-t');
+      $('out').dir = /[\u0600-\u06FF]/.test(txt) ? 'rtl' : 'ltr';
+    } catch (e) { console.error(e); st('حدث خطأ أثناء القراءة. تأكد من اتصالك بالإنترنت في أول استخدام ثم أعد المحاولة.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false;
+  };
+  $('copy').onclick = function(){ var b = this; navigator.clipboard && navigator.clipboard.writeText($('out').value).then(function(){ b.textContent = 'تم النسخ ✓'; setTimeout(function(){ b.textContent = 'نسخ النص'; }, 1500); }); };
+  $('txt').onclick = function(){ if ($('out').value) T.save(new Blob([$('out').value], { type: 'text/plain;charset=utf-8' }), (FILES[0] ? T.base(FILES[0].name) : 'text') + '.txt'); };
+  $('again').onclick = function(){ FILES = []; $('work').hidden = true; $('fileDrop').hidden = false; $('out').value = ''; st(''); };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

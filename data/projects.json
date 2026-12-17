@@ -20,6 +20,221 @@
     }
   },
   {
+    "id": "word-to-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/word-to-pdf/",
+    "repo": "",
+    "cover": "images/projects/word-to-pdf.webp",
+    "tags": [
+      "PDF",
+      "Word",
+      "تحويل"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "Word إلى PDF",
+      "desc": "حوّل ملفات Word إلى PDF مباشرة من متصفحك، مع معاينة وخيار حفظ بجودة عالية."
+    },
+    "en": {
+      "title": "Word to PDF",
+      "desc": "Convert .docx files to PDF in your browser — no Word needed."
+    }
+  },
+  {
+    "id": "excel-to-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/excel-to-pdf/",
+    "repo": "",
+    "cover": "images/projects/excel-to-pdf.webp",
+    "tags": [
+      "PDF",
+      "Excel",
+      "تحويل"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "Excel إلى PDF",
+      "desc": "حوّل جداول Excel وCSV إلى صفحات PDF مرتبة، مع اختيار الأوراق واتجاه الصفحة."
+    },
+    "en": {
+      "title": "Excel to PDF",
+      "desc": "Turn xlsx and csv sheets into clean, paginated PDF pages."
+    }
+  },
+  {
+    "id": "pdf-to-word",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-to-word/",
+    "repo": "",
+    "cover": "images/projects/pdf-to-word.webp",
+    "tags": [
+      "PDF",
+      "Word",
+      "تحويل"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "PDF إلى Word",
+      "desc": "استخرج نص ملف PDF إلى مستند Word قابل للتعديل، مع دعم كامل لاتجاه العربية."
+    },
+    "en": {
+      "title": "PDF to Word",
+      "desc": "Extract a PDF’s text into an editable Word document, with right-to-left Arabic."
+    }
+  },
+  {
+    "id": "html-to-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/html-to-pdf/",
+    "repo": "",
+    "cover": "images/projects/html-to-pdf.webp",
+    "tags": [
+      "PDF",
+      "HTML",
+      "تحويل"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "HTML إلى PDF",
+      "desc": "الصق كود HTML أو نصاً عادياً وحوّله إلى ملف PDF مرتب بالعربي."
+    },
+    "en": {
+      "title": "HTML to PDF",
+      "desc": "Paste HTML or plain text and get a tidy A4 PDF."
+    }
+  },
+  {
+    "id": "scan-to-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/scan-to-pdf/",
+    "repo": "",
+    "cover": "images/projects/scan-to-pdf.webp",
+    "tags": [
+      "PDF",
+      "كاميرا",
+      "مسح"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "مسح المستندات بالكاميرا",
+      "desc": "صوّر أوراقك بكاميرا الجوال، حسّن وضوحها كالسكانر، واجمعها في ملف PDF واحد."
+    },
+    "en": {
+      "title": "Scan to PDF",
+      "desc": "Photograph documents with your phone, clean them up and save as one PDF."
+    }
+  },
+  {
+    "id": "ocr",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/ocr/",
+    "repo": "",
+    "cover": "images/projects/ocr.webp",
+    "tags": [
+      "OCR",
+      "نص",
+      "صور"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "استخراج النص من الصور (OCR)",
+      "desc": "حوّل صورة أو ملف PDF ممسوحاً ضوئياً إلى نص عربي وإنجليزي قابل للنسخ."
+    },
+    "en": {
+      "title": "Image to text (OCR)",
+      "desc": "Read Arabic and English text from photos and scanned PDFs."
+    }
+  },
+  {
+    "id": "edit-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/edit-pdf/",
+    "repo": "",
+    "cover": "images/projects/edit-pdf.webp",
+    "tags": [
+      "PDF",
+      "تعديل"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تعديل PDF",
+      "desc": "أضف نصاً عربياً أو صورة أو غطِّ كلمة خاطئة بالأبيض، في أي صفحة من ملف PDF."
+    },
+    "en": {
+      "title": "Edit PDF",
+      "desc": "Add Arabic text, images or white-out boxes anywhere on a PDF."
+    }
+  },
+  {
+    "id": "crop-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/crop-pdf/",
+    "repo": "",
+    "cover": "images/projects/crop-pdf.webp",
+    "tags": [
+      "PDF",
+      "قص"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "قص PDF",
+      "desc": "حدّد الجزء الذي تريده من الصفحة بسحب مستطيل، وأزل الهوامش من صفحة أو من كل الصفحات."
+    },
+    "en": {
+      "title": "Crop PDF",
+      "desc": "Drag a box to keep part of the page and trim the margins."
+    }
+  },
+  {
+    "id": "redact-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/redact-pdf/",
+    "repo": "",
+    "cover": "images/projects/redact-pdf.webp",
+    "tags": [
+      "PDF",
+      "خصوصية"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تعتيم PDF",
+      "desc": "غطِّ الأرقام والأسماء الحساسة بمربعات سوداء، ويُحذف النص تحتها فعلياً من الملف."
+    },
+    "en": {
+      "title": "Redact PDF",
+      "desc": "Black out sensitive details — the hidden text is really removed."
+    }
+  },
+  {
+    "id": "compare-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/compare-pdf/",
+    "repo": "",
+    "cover": "images/projects/compare-pdf.webp",
+    "tags": [
+      "PDF",
+      "مقارنة"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "مقارنة ملفي PDF",
+      "desc": "قارن نسختين من نفس المستند واعرف النص المضاف والمحذوف والمتغيّر."
+    },
+    "en": {
+      "title": "Compare PDF",
+      "desc": "See what was added, removed or changed between two versions."
+    }
+  },
+  {
+    "id": "ai-pdf",
+    "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/ai-pdf/",
+    "repo": "",
+    "cover": "images/projects/ai-pdf.webp",
+    "tags": [
+      "PDF",
+      "ذكاء اصطناعي"
+    ],
+    "featured": false,
+    "ar": {
+      "title": "تلخيص وترجمة PDF",
+      "desc": "استخرج نص الملف مع طلب مكتوب بعناية، وافتحه في Claude أو ChatGPT لتلخيصه أو ترجمته."
+    },
+    "en": {
+      "title": "Summarize & translate PDF",
+      "desc": "Get a ready-made prompt with your PDF’s text to summarize or translate it in Claude or ChatGPT."
+    }
+  },
+  {
     "id": "organize-pdf",
     "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/organize-pdf/",
     "repo": "",

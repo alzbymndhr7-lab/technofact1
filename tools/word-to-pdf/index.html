@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل Word إلى PDF | تكنو فاكت</title>
+<meta name="description" content="حوّل ملف Word (docx) إلى PDF مجاناً داخل متصفحك، بدون برنامج Word وبدون رفع الملف.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/word-to-pdf/">
+<meta property="og:title" content="تحويل Word إلى PDF | تكنو فاكت">
+<meta property="og:description" content="حوّل Word إلى PDF مجاناً وبدون رفع الملف.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/word-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/jszip.min.js"></script>
+<script src="../vendor/docx-preview.min.js"></script>
+<script src="../vendor/html2canvas.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تحويل Word إلى PDF</h1>
+  <p class="lead">حوّل ملفات Word (.docx) إلى PDF مباشرة من متصفحك، بدون برنامج Word وبدون رفع الملف.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف Word أو اسحبه هنا</b><small>صيغة .docx (Word 2007 وما بعده)</small>
+      <input id="file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    </label>
+    <div id="work" hidden>
+      <div id="pv" style="margin-top:16px;max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#e9edf3;padding:12px" aria-label="معاينة"></div>      <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="go">تحميل PDF</button><button class="btn" type="button" id="pr">طباعة أو حفظ PDF بجودة أعلى</button><button class="btn" type="button" id="again">ملف آخر</button></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">«تحميل PDF» أسرع، لكن النص يصبح صورة. «طباعة أو حفظ» يفتح نافذة الطباعة: اختر منها «حفظ بتنسيق PDF» لتحصل على نص حقيقي قابل للنسخ.</p>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>حدود الأداة</h2>
+    <ul><li>تدعم ملفات <strong>.docx</strong>. الملفات القديمة <strong>.doc</strong> افتحها في Word أو Google Docs واحفظها بصيغة .docx أولاً.</li>
+    <li>المستندات العادية (نصوص، جداول، صور، عناوين) تتحول بشكل جيد. التنسيقات المعقدة جداً، مثل مربعات النص المتداخلة والمعادلات، قد تختلف قليلاً عن الأصل.</li>
+    <li>إذا كان الخط المستخدم غير موجود على جهازك، يُستبدل بخط قريب منه.</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var NAME = 'document', SLICE = true, PRINTCSS = '.docx-wrapper{background:none!important;padding:0!important}.docx-wrapper>section.docx{box-shadow:none!important;margin:0 auto!important;page-break-after:always}';
+  function pages(){ return Array.from($('pv').querySelectorAll('section.docx')); }
+  async function onFiles(files){
+    var f = files[0]; if (!f) return;
+    if (/\.doc$/i.test(f.name)) { st('هذا ملف .doc قديم. افتحه في Word أو Google Docs واحفظه بصيغة .docx ثم أعد المحاولة.', 'warn-t'); return; }
+    if (!/\.docx$/i.test(f.name)) { st('اختر ملفاً بصيغة .docx.', 'warn-t'); return; }
+    NAME = f.name.replace(/\.docx$/i, '').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40) || 'document';
+    st('جارٍ فتح المستند…'); $('pv').innerHTML = '';
+    var styles = document.createElement('div'); document.head.appendChild(styles);
+    await docx.renderAsync(f, $('pv'), styles, { inWrapper: true, breakPages: true, ignoreLastRenderedPageBreak: false, experimental: true, renderHeaders: true, renderFooters: true });
+    styles.querySelectorAll('style').forEach(function(s){ s.dataset.print = '1'; document.head.appendChild(s); });
+    $('work').hidden = false; $('fileDrop').hidden = true;
+    st(pages().length + (pages().length === 1 ? ' صفحة جاهزة.' : ' صفحات جاهزة.') + ' راجع المعاينة ثم اختر طريقة التحميل.', 'ok-t');
+  }
+  function reset(){ $('work').hidden = true; $('fileDrop').hidden = false; $('pv').innerHTML = ''; st(''); }
+  $('again').onclick = reset;
+  $('pr').onclick = function(){ if (pages().length) T.printEl($('pv'), NAME, PRINTCSS); };
+  $('go').onclick = async function(){
+    var ps = pages(); if (!ps.length) return; var b = this; b.disabled = true;
+    try { var bytes = await T.elementToPdf(null, { pages: ps, slice: SLICE, progress: function(p){ T.bar($('prog'), p); st('جارٍ إنشاء الصفحة ' + (Math.round(p * ps.length) + 1) + '…'); } });
+      T.save(bytes, NAME + '.pdf'); st('تم! ' + T.size(bytes.length), 'ok-t'); }
+    catch (e) { console.error(e); st('حدث خطأ أثناء التحويل. جرّب «طباعة أو حفظ PDF».', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false;
+  };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

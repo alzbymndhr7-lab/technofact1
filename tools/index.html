@@ -153,6 +153,17 @@ footer{padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
   function svg(d){ return '<svg class="g" viewBox="0 0 40 40" ' + S + ' aria-hidden="true">' + d + '</svg>'; }
   var DOC = function(x, y){ return '<path d="M' + (x + 1) + ' ' + y + 'h9l5 5v14a1 1 0 0 1-1 1H' + (x + 1) + 'a1 1 0 0 1-1-1V' + (y + 1) + 'a1 1 0 0 1 1-1z"/><path d="M' + (x + 10) + ' ' + y + 'v5h5"/>'; };
   var G = {
+    'word-to-pdf': '<rect x="4" y="5" width="16" height="20" rx="1.5"/><path d="M7.5 10l1.8 8 2.2-6 2.2 6 1.8-8"/><path d="M14 29h4m-1.5-1.5L18 29l-1.5 1.5"/>' + DOC(21, 16),
+    'excel-to-pdf': '<rect x="4" y="5" width="16" height="20" rx="1.5"/><path d="M4 11h16M4 17h16M10 5v20"/><path d="M14 29h4m-1.5-1.5L18 29l-1.5 1.5"/>' + DOC(21, 16),
+    'pdf-to-word': DOC(4, 4) + '<path d="M22 13h4m-1.5-1.5L26 13l-1.5 1.5"/><rect x="20" y="19" width="16" height="17" rx="1.5"/><path d="M23 23l1.5 8 2-5.5 2 5.5 1.5-8"/>',
+    'html-to-pdf': '<path d="M10 9l-6 6 6 6M20 9l6 6-6 6M16.5 7l-3 16"/><path d="M14 29h4m-1.5-1.5L18 29l-1.5 1.5"/>' + DOC(21, 16),
+    'scan-to-pdf': '<path d="M4 12V8a2 2 0 0 1 2-2h4M30 6h4a2 2 0 0 1 2 2v4M36 28v4a2 2 0 0 1-2 2h-4M10 34H6a2 2 0 0 1-2-2v-4"/><path d="M4 20h32"/><rect x="12" y="10" width="16" height="20" rx="1" opacity=".5"/>',
+    'ocr': '<path d="M4 11V7a2 2 0 0 1 2-2h4M30 5h4a2 2 0 0 1 2 2v4M36 29v4a2 2 0 0 1-2 2h-4M10 35H6a2 2 0 0 1-2-2v-4"/><path d="M11 14h18M20 14v14M16 28h8"/>',
+    'edit-pdf': DOC(4, 4) + '<path d="M34 17l3 3-12 12h-3v-3z"/><path d="M31 20l3 3"/>',
+    'crop-pdf': '<path d="M11 4v25h25"/><path d="M4 11h25v25"/>',
+    'redact-pdf': DOC(9, 4) + '<rect x="13" y="16" width="14" height="4" fill="currentColor"/><path d="M13 24h9M13 28h12"/><rect x="13" y="31" width="8" height="3" fill="currentColor"/>',
+    'compare-pdf': DOC(2, 6) + DOC(20, 6) + '<path d="M13 16h-5M13 20h-3M31 16h-5M31 20h-4" /><path d="M20 34v4M16 36l4-3 4 3" opacity="0"/>',
+    'ai-pdf': DOC(4, 4) + '<path d="M29 18l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M34 30l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z"/>',
     'merge-pdf': DOC(3, 4) + DOC(21, 4) + '<path d="M11 28v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3M20 34v4"/>',
     'split-pdf': DOC(12, 3) + '<path d="M20 26v3M20 29l-8 5M20 29l8 5"/><rect x="6" y="33" width="8" height="5" rx="1"/><rect x="26" y="33" width="8" height="5" rx="1"/>',
     'organize-pdf': '<rect x="5" y="5" width="12" height="14" rx="1.5"/><rect x="23" y="5" width="12" height="14" rx="1.5"/><rect x="5" y="23" width="12" height="14" rx="1.5"/><rect x="23" y="23" width="12" height="14" rx="1.5" stroke-dasharray="3 2.5"/><path d="M17 30h6m-2-2l2 2-2 2"/>',
@@ -183,7 +194,7 @@ footer{padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
     'color-contrast': '<circle cx="20" cy="20" r="14"/><path d="M20 6a14 14 0 0 1 0 28z" fill="currentColor"/>',
     'qr-generator': '<rect x="5" y="5" width="12" height="12" rx="1"/><rect x="23" y="5" width="12" height="12" rx="1"/><rect x="5" y="23" width="12" height="12" rx="1"/><path d="M9.5 9.5h3v3h-3zM27.5 9.5h3v3h-3zM9.5 27.5h3v3h-3z" fill="currentColor" stroke="none"/><path d="M23 23h5v5M35 23v5M23 32v3h4M31 31h4v4h-4z"/>'
   };
-  var NEW = { 'organize-pdf':1,'rotate-pdf':1,'compress-pdf':1,'repair-pdf':1,'pdf-to-text':1,'page-numbers':1,'watermark-pdf':1,'sign-pdf':1,'protect-pdf':1,'unlock-pdf':1,'split-pdf':1,'merge-pdf':1 };
+  var NEW = { 'word-to-pdf':1,'excel-to-pdf':1,'pdf-to-word':1,'html-to-pdf':1,'scan-to-pdf':1,'ocr':1,'edit-pdf':1,'crop-pdf':1,'redact-pdf':1,'compare-pdf':1,'ai-pdf':1 };
   var INTENTS = [
     ['عندي صور مستندات وبدي أجمعها في ملف PDF', 'image-to-pdf'],
     ['ملف PDF حجمه كبير وما بقبل يترفع', 'compress-pdf'],
@@ -193,9 +204,14 @@ footer{padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
     ['بدي أطلّع صفحة واحدة من ملف PDF طويل', 'split-pdf'],
     ['حدا بعتلي رابط ومش متأكد منه', 'link-checker'],
     ['بدي أبعت صورة هويتي بس لغرض معيّن', 'watermark-pdf'],
+    ['عندي ملف Word وبدهم إياه PDF', 'word-to-pdf'],
+    ['صوّرت ورقة وبدي النص اللي فيها', 'ocr'],
+    ['بدي أبعت مستند بس أخبّي رقم الهوية أو الحساب', 'redact-pdf'],
+    ['ملف طويل بالإنجليزي وبدي ملخصه بالعربي', 'ai-pdf'],
+    ['بعتولي نسخة معدّلة من العقد، شو اللي تغيّر؟', 'compare-pdf'],
     ['بدي برومبت جاهز للدراسة أو الشغل', 'prompt-library']
   ];
-  var ALIAS = { 'merge-pdf':'دمج جمع ملفات pdf بي دي اف', 'split-pdf':'تقسيم فصل استخراج صفحه pdf', 'organize-pdf':'ترتيب تنظيم حذف صفحات pdf', 'rotate-pdf':'تدوير قلب مقلوب pdf', 'compress-pdf':'ضغط تصغير حجم pdf', 'repair-pdf':'اصلاح تالف خربان لا يفتح pdf', 'image-to-pdf':'صوره صور jpg png pdf بي دي اف تحويل مستند', 'pdf-to-image':'pdf بي دي اف صور jpg png استخراج', 'pdf-to-text':'نص كتابه نسخ txt markdown استخراج pdf', 'image-converter':'صوره صور ضغط تصغير حجم jpg png webp تحويل', 'page-numbers':'ارقام ترقيم صفحات pdf', 'watermark-pdf':'علامه مائيه شعار ختم هويه pdf', 'sign-pdf':'توقيع امضاء عقد pdf', 'protect-pdf':'حمايه قفل كلمه سر باسورد تشفير pdf', 'unlock-pdf':'فك ازاله كلمه سر باسورد pdf', 'scam-message-checker':'رساله نصب احتيال sms واتساب كود', 'link-checker':'رابط لينك تصيد مشبوه', 'password-leak-checker':'كلمه سر باسورد تسريب هكر', 'password-checker':'كلمه سر باسورد قوه', 'password-generator':'كلمه سر باسورد توليد', 'security-checklist':'حساب حمايه فيسبوك واتساب جوجل', 'privacy-check':'خصوصيه تتبع بصمه', 'security-answers':'سوال امان', 'prompt-generator':'برومبت ذكاء اصطناعي chatgpt claude gemini', 'prompt-library':'برومبت ذكاء اصطناعي chatgpt جاهز', 'json-formatter':'json برمجه', 'encoder':'base64 url uuid ترميز برمجه', 'color-contrast':'الوان لون تباين hex rgb تصميم', 'qr-generator':'qr كيو ار باركود واي فاي wifi' };
+  var ALIAS = { 'word-to-pdf':'وورد word docx تحويل pdf مستند', 'excel-to-pdf':'اكسل excel xlsx csv جدول شيت تحويل pdf', 'pdf-to-word':'وورد word docx تحويل تعديل pdf', 'html-to-pdf':'html كود صفحه نص تحويل pdf', 'scan-to-pdf':'سكانر مسح كاميرا تصوير ورقه مستند جوال pdf', 'ocr':'ocr نص صوره قراءه استخراج نسخ سكانر ممسوح', 'edit-pdf':'تعديل تحرير كتابه اضافه نص صوره تصحيح pdf', 'crop-pdf':'قص هوامش اقتصاص pdf', 'redact-pdf':'تعتيم اخفاء حجب شطب معلومات سريه pdf', 'compare-pdf':'مقارنه فرق اختلاف نسختين تغييرات pdf', 'ai-pdf':'تلخيص ملخص ترجمه ذكاء اصطناعي chatgpt claude pdf', 'merge-pdf':'دمج جمع ملفات pdf بي دي اف', 'split-pdf':'تقسيم فصل استخراج صفحه pdf', 'organize-pdf':'ترتيب تنظيم حذف صفحات pdf', 'rotate-pdf':'تدوير قلب مقلوب pdf', 'compress-pdf':'ضغط تصغير حجم pdf', 'repair-pdf':'اصلاح تالف خربان لا يفتح pdf', 'image-to-pdf':'صوره صور jpg png pdf بي دي اف تحويل مستند', 'pdf-to-image':'pdf بي دي اف صور jpg png استخراج', 'pdf-to-text':'نص كتابه نسخ txt markdown استخراج pdf', 'image-converter':'صوره صور ضغط تصغير حجم jpg png webp تحويل', 'page-numbers':'ارقام ترقيم صفحات pdf', 'watermark-pdf':'علامه مائيه شعار ختم هويه pdf', 'sign-pdf':'توقيع امضاء عقد pdf', 'protect-pdf':'حمايه قفل كلمه سر باسورد تشفير pdf', 'unlock-pdf':'فك ازاله كلمه سر باسورد pdf', 'scam-message-checker':'رساله نصب احتيال sms واتساب كود', 'link-checker':'رابط لينك تصيد مشبوه', 'password-leak-checker':'كلمه سر باسورد تسريب هكر', 'password-checker':'كلمه سر باسورد قوه', 'password-generator':'كلمه سر باسورد توليد', 'security-checklist':'حساب حمايه فيسبوك واتساب جوجل', 'privacy-check':'خصوصيه تتبع بصمه', 'security-answers':'سوال امان', 'prompt-generator':'برومبت ذكاء اصطناعي chatgpt claude gemini', 'prompt-library':'برومبت ذكاء اصطناعي chatgpt جاهز', 'json-formatter':'json برمجه', 'encoder':'base64 url uuid ترميز برمجه', 'color-contrast':'الوان لون تباين hex rgb تصميم', 'qr-generator':'qr كيو ار باركود واي فاي wifi' };
   var tool = {}; D.tools.forEach(function(t){ tool[t[0]] = t; });
   var catName = {}; D.cats.forEach(function(c){ catName[c[0]] = c[1]; });
   var ARR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6-6l-6 6 6 6"/></svg>';

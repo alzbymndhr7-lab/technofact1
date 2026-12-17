@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسح المستندات إلى PDF بالكاميرا | تكنو فاكت</title>
+<meta name="description" content="صوّر المستندات بكاميرا الجوال وحسّن وضوحها واجمعها في ملف PDF مجاناً، بدون تطبيقات وبدون رفع الصور.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/scan-to-pdf/">
+<meta property="og:title" content="مسح المستندات إلى PDF بالكاميرا | تكنو فاكت">
+<meta property="og:description" content="حوّل صور المستندات من الكاميرا إلى PDF.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/scan-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>مسح المستندات إلى PDF بالكاميرا</h1>
+  <p class="lead">صوّر أوراقك بكاميرا الجوال، حسّن وضوحها لتبدو كالمسح الضوئي، واجمعها في ملف PDF واحد.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>التقط صورة أو اختر من المعرض</b><small>يمكنك إضافة عدة صفحات</small>
+      <input id="file" type="file" accept="image/*" multiple>
+    </label>
+    <div id="work" hidden>
+      <div class="row" style="margin-top:4px"><label class="btn pri" for="cam" style="cursor:pointer">التقاط صفحة بالكاميرا<input id="cam" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" for="more2" style="cursor:pointer">إضافة من المعرض<input id="more2" type="file" accept="image/*" multiple hidden></label></div>
+      <div class="opts" role="radiogroup" aria-label="التحسين" style="margin-top:14px"><label class="opt"><input type="radio" name="fx" value="doc" checked> مستند واضح</label><label class="opt"><input type="radio" name="fx" value="bw"> أبيض وأسود</label><label class="opt"><input type="radio" name="fx" value="gray"> رمادي</label><label class="opt"><input type="radio" name="fx" value="none"> الأصل</label></div>
+      <div class="thumbs" id="th" style="margin-top:14px"></div>
+      <div class="grid2" style="margin-top:12px"><div><label for="psz">حجم الصفحة</label><select class="inp" id="psz"><option value="a4">A4</option><option value="fit">بحجم الصورة</option></select></div><div><label for="q">الجودة</label><select class="inp" id="q"><option value="0.82">متوازنة</option><option value="0.92">عالية</option><option value="0.65">حجم أصغر</option></select></div></div>
+      <div class="row" style="margin-top:16px"><button class="btn pri" type="button" id="go">إنشاء PDF</button><button class="btn" type="button" id="again">البدء من جديد</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الصور تُعالج داخل متصفحك فقط، ولا تُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>نصائح للتصوير</h2><ul><li>ضع الورقة على سطح داكن، وصوّر من فوقها مباشرة في إضاءة جيدة.</li><li>«مستند واضح» يبيّض الخلفية ويقوّي الكتابة، و«أبيض وأسود» يعطي أصغر حجم للملف.</li><li>اضغط على أي صفحة لتدويرها، أو على ✕ لحذفها.</li><li>لتحويل الملف بعد ذلك إلى نص قابل للنسخ، استخدم أداة «استخراج النص من الصور (OCR)».</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+
+  var PG = [];
+  function fx(){ return document.querySelector('input[name=fx]:checked').value; }
+  async function bitmap(f){ try { return await createImageBitmap(f, { imageOrientation: 'from-image' }); } catch (e) { var u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); return im; } }
+  function process(src, rot, mode, max){
+    var w = src.width, h = src.height, s = Math.min(1, max / Math.max(w, h)); w = Math.round(w * s); h = Math.round(h * s);
+    var c = document.createElement('canvas'), sw = rot % 180 ? h : w, sh = rot % 180 ? w : h; c.width = sw; c.height = sh;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, sw, sh); x.translate(sw / 2, sh / 2); x.rotate(rot * Math.PI / 180); x.drawImage(src, -w / 2, -h / 2, w, h); x.setTransform(1, 0, 0, 1, 0, 0);
+    if (mode === 'none') return c;
+    var d = x.getImageData(0, 0, sw, sh), p = d.data, n = p.length / 4, g = new Uint8ClampedArray(n), hist = new Uint32Array(256);
+    for (var i = 0; i < n; i++) { var v = (p[i * 4] * 299 + p[i * 4 + 1] * 587 + p[i * 4 + 2] * 114) / 1000; g[i] = v; hist[g[i]]++; }
+    var lo = 0, hi = 255, acc = 0; while (acc < n * 0.02 && lo < 254) acc += hist[lo++]; acc = 0; while (acc < n * 0.35 && hi > lo + 1) acc += hist[hi--];
+    var lut = new Uint8ClampedArray(256);
+    for (var k = 0; k < 256; k++) { var t = (k - lo) / (hi - lo); t = Math.max(0, Math.min(1, t)); if (mode === 'doc') t = Math.pow(t, 1.6); lut[k] = mode === 'bw' ? (t > 0.6 ? 255 : 0) : Math.round(t * 255); }
+    if (mode === 'gray') for (var k2 = 0; k2 < 256; k2++) lut[k2] = k2;
+    for (var j = 0; j < n; j++) { var o = lut[g[j]]; p[j * 4] = p[j * 4 + 1] = p[j * 4 + 2] = o; }
+    x.putImageData(d, 0, 0); return c;
+  }
+  function thumbs(){
+    $('th').innerHTML = '';
+    PG.forEach(function(pg, i){
+      var d = document.createElement('div'); d.className = 'thumb'; d.style.cssText = 'position:relative;cursor:pointer';
+      var c = process(pg.src, pg.rot, fx(), 300); c.style.cssText = 'width:100%;height:auto;display:block;border:1px solid var(--line)'; c.title = 'اضغط للتدوير';
+      c.onclick = function(){ pg.rot = (pg.rot + 90) % 360; thumbs(); };
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'ibtn'; x.textContent = '✕'; x.setAttribute('aria-label', 'حذف الصفحة ' + (i + 1)); x.style.cssText = 'position:absolute;top:4px;left:4px';
+      x.onclick = function(e){ e.stopPropagation(); PG.splice(i, 1); thumbs(); if (!PG.length) reset(); };
+      var n = document.createElement('small'); n.textContent = i + 1; n.style.cssText = 'display:block;text-align:center;color:var(--mut)';
+      d.append(c, x, n); $('th').appendChild(d);
+    });
+    st(PG.length ? PG.length + (PG.length === 1 ? ' صفحة' : ' صفحات') : '');
+  }
+  async function add(files){ for (var f of files.filter(function(f){ return /^image\//.test(f.type); })) PG.push({ src: await bitmap(f), rot: 0, name: f.name }); $('work').hidden = false; $('fileDrop').hidden = true; thumbs(); }
+  async function onFiles(files){ await add(files); }
+  $('cam').onchange = function(){ add(Array.from(this.files)); this.value = ''; };
+  $('more2').onchange = function(){ add(Array.from(this.files)); this.value = ''; };
+  document.querySelectorAll('input[name=fx]').forEach(function(r){ r.onchange = thumbs; });
+  function reset(){ PG = []; $('work').hidden = true; $('fileDrop').hidden = false; $('th').innerHTML = ''; st(''); }
+  $('again').onclick = reset;
+  $('go').onclick = async function(){
+    if (!PG.length) return; var b = this; b.disabled = true;
+    try {
+      var doc = await PDFLib.PDFDocument.create(), A4 = [595.28, 841.89], q = +$('q').value;
+      for (var i = 0; i < PG.length; i++) { T.bar($('prog'), (i + 1) / PG.length); st('جارٍ تجهيز الصفحة ' + (i + 1) + '…');
+        var c = process(PG[i].src, PG[i].rot, fx(), 2200), blob = await new Promise(function(r){ c.toBlob(r, 'image/jpeg', q); }), im = await doc.embedJpg(await blob.arrayBuffer());
+        if ($('psz').value === 'fit') { var w = c.width * 72 / 200, h = c.height * 72 / 200; doc.addPage([w, h]).drawImage(im, { x: 0, y: 0, width: w, height: h }); }
+        else { var land = c.width > c.height, P = land ? [A4[1], A4[0]] : A4, m = 18, s = Math.min((P[0] - 2 * m) / c.width, (P[1] - 2 * m) / c.height); doc.addPage(P).drawImage(im, { x: (P[0] - c.width * s) / 2, y: (P[1] - c.height * s) / 2, width: c.width * s, height: c.height * s }); }
+        c.width = c.height = 0; }
+      var out = await doc.save(); T.save(out, 'scan-' + new Date().toISOString().slice(0, 10) + '.pdf'); st('تم! ' + PG.length + ' صفحة · ' + T.size(out.length), 'ok-t');
+    } catch (e) { console.error(e); st('حدث خطأ أثناء إنشاء الملف.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false;
+  };
+  T.drop($('file'), $('fileDrop'), async function(files){ try { await onFiles(files); } catch (e) { console.error(e); st('تعذّر فتح الملف. تأكد من نوعه وأنه غير تالف.', 'bad-t'); } });
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعتيم PDF وإخفاء المعلومات | تكنو فاكت</title>
+<meta name="description" content="أخفِ المعلومات الحساسة في PDF بمربعات سوداء تحذف النص فعلياً، مجاناً داخل متصفحك.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/redact-pdf/">
+<meta property="og:title" content="تعتيم PDF وإخفاء المعلومات | تكنو فاكت">
+<meta property="og:description" content="تعتيم حقيقي للمعلومات الحساسة في PDF.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/redact-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../tfpdf.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../../"><i>TF</i>تكنو فاكت</a>
+  <nav aria-label="الأدوات" id="tnav"></nav>
+</div></header>
+<main>
+  <span class="kick">أداة مجانية</span>
+  <h1>تعتيم PDF وإخفاء المعلومات</h1>
+  <p class="lead">غطِّ الأرقام والأسماء والمعلومات الحساسة بمربعات سوداء، وتُحذف فعلياً من الملف ولا يمكن نسخها أو استرجاعها.</p>
+  <div class="card">
+    <label class="drop" id="fileDrop" for="file">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>اختر ملف PDF أو اسحبه هنا</b><small>ملف واحد، ويبقى على جهازك</small>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div id="work" hidden>
+      <ul class="files" id="info"></ul>
+      <div class="row" style="margin-top:14px;align-items:center;justify-content:space-between"><div class="row" style="gap:6px"><button class="btn" type="button" id="prev" aria-label="الصفحة السابقة">→</button><button class="btn" type="button" id="next" aria-label="الصفحة التالية">←</button></div><b id="plabel" style="font-size:14.5px"></b></div>
+      <div id="stage" style="margin:12px auto 0;max-width:560px;border:1px solid var(--line);cursor:crosshair;user-select:none;-webkit-user-select:none"></div>
+      <p style="margin:10px 0 0;color:var(--mut);font-size:14px">اسحب على الجزء الذي تريد إخفاءه. لحذف مربع اضغط عليه مرتين.</p>
+      <p id="cnt" style="margin:6px 0 0;font-weight:600;font-size:14.5px"></p>
+      <div class="row" style="margin-top:18px"><button class="btn pri" type="button" id="go">تعتيم وتحميل</button><button class="btn" type="button" id="reset">ملف آخر</button></div>
+      <div class="prog" id="prog" hidden><b></b></div>
+    </div>
+    <p id="status" style="color:var(--mut);font-size:14.5px;margin:14px 0 0" aria-live="polite"></p>
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الملف يُعالج داخل متصفحك فقط، ولا يُرفع إلى أي سيرفر.</span></div>
+  </div>
+  <section class="prose">
+    <h2>لماذا هذا التعتيم آمن؟</h2><ul><li>كثير من الناس يضعون مربعاً أسود فوق النص فقط، فيبقى النص تحته ويمكن نسخه. هنا تتحول الصفحات التي فيها تعتيم إلى صورة بعد التغطية، فيُحذف النص الأصلي منها نهائياً.</li><li>بسبب ذلك يصبح نص الصفحات المعتّمة غير قابل للتحديد أو البحث، أما باقي الصفحات فتبقى كما هي.</li><li>نحذف أيضاً بيانات الملف الوصفية (العنوان والمؤلف والبرنامج المستخدم).</li></ul>
+    <h2>أدوات أخرى</h2>
+    <div class="more" id="tmore"></div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, T = TFPDF, F = null, busy = false;
+  function st(t, c){ $('status').textContent = t || ''; $('status').className = c || ''; }
+  function info(extra){ $('info').innerHTML = '<li><div class="nm"><b>' + T.esc(F.name) + '</b><small>' + (F.count ? F.count + ' صفحة · ' : '') + T.size(F.file.size) + (extra ? ' · ' + extra : '') + '</small></div></li>'; }
+
+  var BOX = {}, nav = null;
+  function count(){ var n = 0, p = 0; Object.keys(BOX).forEach(function(k){ if (BOX[k].length) { n += BOX[k].length; p++; } }); $('cnt').textContent = n ? n + ' منطقة معتّمة في ' + p + ' صفحة' : ''; }
+  function drawBoxes(){
+    var s = $('stage'); s.querySelectorAll('.rd').forEach(function(b){ b.remove(); });
+    (BOX[nav.n] || []).forEach(function(r, i){ var b = document.createElement('div'); b.className = 'rd'; b.dataset.keep = '1'; b.title = 'اضغط مرتين للحذف';
+      b.style.cssText = 'position:absolute;background:#000;cursor:pointer;left:' + r.x * 100 + '%;top:' + r.y * 100 + '%;width:' + r.w * 100 + '%;height:' + r.h * 100 + '%';
+      b.ondblclick = function(){ BOX[nav.n].splice(i, 1); drawBoxes(); count(); }; s.appendChild(b); });
+  }
+  async function onOpen(){ BOX = {}; count();
+    nav = T.nav($('prev'), $('next'), $('plabel'), function(){ return F.count; }, async function(n){ var c = await T.render(F.view, n, 560), s = $('stage'); s.querySelectorAll('canvas').forEach(function(x){ x.remove(); }); s.style.position = 'relative'; s.prepend(c); drawBoxes(); });
+    nav.go(1); }
+  T.rectDraw($('stage'), 'background:rgba(0,0,0,.55)', function(r){ (BOX[nav.n] = BOX[nav.n] || []).push(r); drawBoxes(); count(); });
+  function onReset(){ BOX = {}; $('stage').innerHTML = ''; count(); }
+  async function run(){
+    var keys = Object.keys(BOX).filter(function(k){ return BOX[k].length; });
+    if (!keys.length) { st('حدّد أولاً ما تريد إخفاءه بسحب مستطيل على الصفحة.', 'warn-t'); return; }
+    var out = await PDFLib.PDFDocument.create(), src = await PDFLib.PDFDocument.load(F.bytes, { ignoreEncryption: true });
+    for (var i = 1; i <= F.count; i++) {
+      T.bar($('prog'), i / F.count);
+      if (!BOX[i] || !BOX[i].length) { var cp = await out.copyPages(src, [i - 1]); out.addPage(cp[0]); continue; }
+      st('جارٍ تعتيم الصفحة ' + i + '…');
+      var page = await F.view.getPage(i), vp1 = page.getViewport({ scale: 1, rotation: page.rotate }), vp = page.getViewport({ scale: 200 / 72, rotation: page.rotate });
+      var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      ctx.fillStyle = '#000'; BOX[i].forEach(function(r){ ctx.fillRect(Math.floor(r.x * c.width) - 1, Math.floor(r.y * c.height) - 1, Math.ceil(r.w * c.width) + 2, Math.ceil(r.h * c.height) + 2); });
+      var jpg = await new Promise(function(r2){ c.toBlob(r2, 'image/jpeg', 0.9); }), im = await out.embedJpg(await jpg.arrayBuffer());
+      out.addPage([vp1.width, vp1.height]).drawImage(im, { x: 0, y: 0, width: vp1.width, height: vp1.height }); c.width = c.height = 0;
+    }
+    out.setTitle(''); out.setAuthor(''); out.setSubject(''); out.setKeywords([]); out.setProducer('Techno Fact'); out.setCreator('');
+    T.save(await out.save(), F.base + '-redacted.pdf'); st('تم! حُذف المحتوى المعتّم من ' + keys.length + ' صفحة نهائياً.', 'ok-t');
+  }
+  T.drop($('file'), $('fileDrop'), async function(files){
+    var f = files.filter(T.isPdf)[0]; if (!f) { st('اختر ملف PDF.', 'warn-t'); return; }
+    st('جارٍ فتح الملف…');
+    try { F = await T.open(f, typeof OPEN_OPTS !== 'undefined' ? OPEN_OPTS : {}); }
+    catch (e) { F = null; $('work').hidden = true; if (typeof onOpenError === 'function' && onOpenError(e, f)) return; st(T.openError(e), 'bad-t'); return; }
+    $('work').hidden = false; $('fileDrop').hidden = true; info(); st('');
+    if (typeof onOpen === 'function') await onOpen();
+  });
+  $('reset').onclick = function(){ F = null; $('work').hidden = true; $('fileDrop').hidden = false; st(''); if (typeof onReset === 'function') onReset(); };
+  $('go').onclick = async function(){
+    if (!F || busy) return; busy = true; var b = this; b.disabled = true;
+    try { await run(); } catch (e) { console.error(e); st('حدث خطأ أثناء المعالجة. جرّب ملفاً آخر.', 'bad-t'); }
+    T.bar($('prog'), null); b.disabled = false; busy = false;
+  };
+})();
+</script>
+<script src="../tools.js"></script>
+</body>
+</html>
