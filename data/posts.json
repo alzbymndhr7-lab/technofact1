@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-youtube-channel",
+    "date": "2026-12-18",
+    "tags": [
+      "youtube",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-youtube-channel.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع قناة يوتيوب مخترقة: الخطوات الرسمية لكل حالة",
+      "excerpt": "استرجاع قناة يوتيوب مخترقة يبدأ باستعادة حساب جوجل المرتبط بها، ثم تنظيف القناة والاستئناف إن أُغلقت. إليك الخطوات."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-18"
+  },
+  {
     "slug": "whatsapp-messages-not-arriving-until-opened",
     "date": "2026-12-18",
     "tags": [
