@@ -1,5 +1,28 @@
 [
   {
+    "slug": "whatsapp-messages-not-arriving-until-opened",
+    "date": "2026-12-18",
+    "tags": [
+      "whatsapp",
+      "notifications",
+      "android",
+      "iphone"
+    ],
+    "cover": "images/2026/cover-whatsapp-messages-not-arriving-until-opened.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "رسائل الواتساب لا تصل إلا عند فتح التطبيق؟ الحل لكل هاتف",
+      "excerpt": "رسائل الواتساب لا تصل إلا عند فتح التطبيق لأن الهاتف يقيّده في الخلفية غالبًا: الحل خطوة بخطوة على سامسونج وشاومي والآيفون."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-18"
+  },
+  {
     "slug": "tiktok-eu-fine-addictive-design",
     "date": "2026-12-18",
     "tags": [
