@@ -1,5 +1,28 @@
 [
   {
+    "slug": "recover-hacked-gmail-account",
+    "date": "2026-12-19",
+    "tags": [
+      "gmail",
+      "google",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-gmail-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب جيميل مخترق: الحل حتى لو تغيّر رقم الهاتف",
+      "excerpt": "استرجاع حساب جيميل مخترق يبدأ بصفحة الاسترداد الرسمية من جهاز معتاد، ثم طرد الأجهزة الغريبة وفحص التحويل والفلاتر."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-19"
+  },
+  {
     "slug": "recover-hacked-youtube-channel",
     "date": "2026-12-18",
     "tags": [
