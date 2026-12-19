@@ -1,5 +1,28 @@
 [
   {
+    "slug": "ai-guess-phone-pin-from-video",
+    "date": "2026-12-19",
+    "tags": [
+      "ai",
+      "openai",
+      "privacy",
+      "security"
+    ],
+    "cover": "images/2026/cover-ai-guess-phone-pin-from-video.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هل يكشف الذكاء الاصطناعي رمز قفل هاتفك من فيديو؟",
+      "excerpt": "نموذج GPT-6.3 Astra خمّن رمز قفل الهاتف في 4 مقاطع من 5 دون رؤية الشاشة، ثم فشل في اختبار لاحق. إليك الحقيقة وكيف تحمي رمزك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-19"
+  },
+  {
     "slug": "recover-hacked-gmail-account",
     "date": "2026-12-19",
     "tags": [
