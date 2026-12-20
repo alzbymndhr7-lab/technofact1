@@ -1,5 +1,28 @@
 [
   {
+    "slug": "stop-popup-ads-android",
+    "date": "2026-12-20",
+    "tags": [
+      "android",
+      "ads",
+      "samsung",
+      "xiaomi"
+    ],
+    "cover": "images/2026/cover-stop-popup-ads-android.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف أوقف الإعلانات المنبثقة في الأندرويد؟ الحل حسب السبب",
+      "excerpt": "كيف أوقف الإعلانات المنبثقة في الأندرويد؟ احذف التطبيق المسبب عبر الوضع الآمن، ثم أوقف نوافذ كروم وإشعاراته، مع خطوات سامسونج وشاومي."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-20"
+  },
+  {
     "slug": "ai-guess-phone-pin-from-video",
     "date": "2026-12-19",
     "tags": [
