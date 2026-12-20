@@ -32,6 +32,7 @@ header .w{display:flex;gap:18px;align-items:center;min-height:60px}header a{text
 .one{display:inline-flex;align-items:center;gap:8px;font-size:60px;font-weight:700;line-height:1;color:#fff}.one svg{width:56px;height:56px}
 section{padding-block:36px}section+section{border-top:1px solid var(--line)}
 .check{display:flex;gap:12px;align-items:flex-start;padding-block:8px;cursor:pointer}.check input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--ink)}
+#gf{max-width:520px}#gf>label[for=nm]{display:block;font-weight:700;margin-top:14px}#nm{width:100%;font:inherit;min-height:52px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;color:inherit;background:#fff;margin-bottom:8px}.pick{display:flex;gap:14px;align-items:center;cursor:pointer;font-weight:700}.pick small{display:block;font-weight:400;color:var(--soft);font-size:15px}#pv{width:76px;height:76px;font-size:32px;background:var(--tint);border:1px solid var(--ink)}#pv img{width:100%;height:100%;object-fit:cover}#ph{position:absolute;opacity:0;width:1px;height:1px}.pick:has(+#ph:focus-visible){outline:3px solid var(--cup);outline-offset:4px}.err{color:#b3261e;margin:6px 0;font-weight:500}.err:empty{display:none}
 #play h2{font-size:clamp(24px,5.5vw,34px);margin-block:18px 20px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opts button{min-height:72px;font-size:19px}
 .opts button.ok{background:var(--ink);color:#fff}.opts button.no{text-decoration:line-through;opacity:.6}
@@ -53,7 +54,7 @@ footer{background:var(--tint);padding-block:24px;font-size:15px}.link{border:0;b
 <section id="main"><p>جاري التحميل…</p></section>
 <section id="list" hidden><h2>ترتيب اللاعبين</h2><p class="small" id="cnt"></p><ol class="board" id="board"></ol></section>
 </main>
-<footer><div class="w row"><span>تحدي قناة «اتحداك» من تكنو فاكت</span><a href="../privacy/">الخصوصية</a><button class="link" id="out" hidden>تسجيل خروج</button><button class="link" id="del" hidden>احذف حسابي وبياناتي</button></div></footer>
+<footer><div class="w row"><span>تحدي قناة «اتحداك» من تكنو فاكت</span><a href="../privacy/">الخصوصية</a><button class="link" id="out" hidden>تسجيل خروج</button><button class="link" id="del" hidden>احذف مشاركتي وبياناتي</button></div></footer>
 <script src="../academy/config.js"></script>
 <script src="supabase.js"></script>
 <script src="app.js"></script>
