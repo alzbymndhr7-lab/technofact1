@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(fonts/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:L;src:url(fonts/lalezar-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:P;font-weight:700;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:L;color:#fff}
+#bg,#s,#fx{position:absolute;inset:0}#s>*{position:absolute}i.b{position:absolute;border-radius:50%}
+#o{position:absolute;width:800px;transform-origin:50% 60%}#o svg{display:block;width:100%;overflow:visible}
+.h{inset-inline:70px;text-align:center;line-height:1.06}
+.q{right:80px;width:860px;text-align:right;line-height:1.14;font-size:104px;top:640px;height:215px;display:flex;align-items:center}
+.op{right:80px;width:860px;height:150px;border-radius:30px;background:#fff;color:#0f0f0f;font:700 62px P;display:flex;align-items:center;gap:30px;padding:16px;box-shadow:0 14px 0 #b9b9b9}
+.op b{font:400 72px/1 L;width:104px;height:118px;border-radius:20px;background:#ff0033;color:#fff;display:grid;place-items:center;padding-top:8px}
+.tm{left:150px;top:260px;width:230px;height:230px}.tm span{position:absolute;inset:0;display:grid;place-items:center;font-size:130px;padding-top:14px}
+</style><body><div id="bg"></div><div id="s"></div><div id="o"></div><canvas id="fx" width="1080" height="1920"></canvas>
+<script>window.matchMedia=()=>({matches:true})</script><script src="octo.js"></script><script>
+const $=i=>document.getElementById(i),C=Math.min,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),back=x=>{x=cl(x);return 1+2.7*(x-1)**3+1.7*(x-1)**2},ease=x=>{x=cl(x);return x*x*(3-2*x)};
+Octo.put($('o'));let D,cur=-1,bub=[];for(let i=0;i<16;i++)bub.push([(i*71)%100*10.8,(i*37)%90+26,(i*211)%1900,60+(i*29)%90]);
+const g=$('fx').getContext('2d');function blob(x,y,r,p){g.beginPath();for(let i=0;i<=160;i++){const a=i/160*6.2832,q=r*(1+.1*Math.sin(a*5+p)+.06*Math.sin(a*11-p*2));g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
+const L=['أ','ب','ج'];
+function html(s){
+ if(s.k=='hook')return `<div class="h" style="top:150px;font-size:190px" data-in="0">${s.a}</div><div class="h" style="top:1420px;font-size:120px;color:#0f0f0f" data-in=".35">${s.b}</div>`;
+ if(s.k=='q')return `<div class="q" data-in="0">${s.q}</div>`+s.o.map((o,i)=>`<div class="op" id="op${i}" style="top:${880+i*178}px" data-in="${.12+i*.1}"><b>${L[i]}</b>${o}</div>`).join('')+`<div class="tm" id="tm" data-in=".1"><svg viewBox="0 0 100 100" width="230"><circle cx="50" cy="50" r="43" fill="none" stroke="#3a3a3a" stroke-width="9"/><circle id="rg" cx="50" cy="50" r="43" fill="none" stroke="#ff0033" stroke-width="9" stroke-linecap="round" stroke-dasharray="270.2" transform="rotate(-90 50 50)"/></svg><span id="nm"></span></div>${s.open?'<div class="h" id="cm" style="top:1418px;font-size:84px;color:#ffc53d">اكتب جوابك بالتعليقات</div>':''}`;
+ return `<div class="h" style="top:130px;font-size:270px;color:#0f0f0f" dir="ltr" data-in="0">10/10</div><div class="h" style="top:410px;font-size:84px" data-in=".25">وبحط اسمك بالفيديو الجاي</div><div id="ch" style="left:375px;top:1075px;width:330px;height:330px;border-radius:50%;border:12px solid #fff;overflow:hidden"><img src="channel.png" width="306" height="306"></div><div id="rp" style="left:375px;top:1075px;width:330px;height:330px;border-radius:50%;border:10px solid #fff"></div><div class="h" id="lk" style="top:1430px;font-size:72px">اكبس صورة القناة، والرابط هناك</div>`}
+window.render=t=>{let i=D.s.findIndex(s=>t<s.t+s.d);if(i<0)i=D.s.length-1;const s=D.s[i],e=t-s.t;
+ if(i!==cur){cur=i;$('s').innerHTML=html(s);$('bg').style.background=s.k=='q'?'#0f0f0f':'#ff0033'}
+ $('bg').innerHTML=s.k=='q'?'':bub.map(([x,r,y,v])=>`<i class="b" style="left:${x-r/2}px;top:${((y-t*v)%2100+2100)%2100-100}px;width:${r}px;height:${r}px;background:#d1002a"></i>`).join('');
+ document.querySelectorAll('[data-in]').forEach(n=>{const u=(e-n.dataset.in)/.38;n.style.opacity=cl(u*3);n.style.transform=`translateY(${(1-back(u))*110}px) rotate(${(1-back(u))*4}deg)`});
+ let m='idle',x=140,y=440,w=800;
+ if(s.k=='hook'){const u=back(e/.45);y=440+(1-u)*700;m='happy'}
+ if(s.k=='q'){x=560;y=210;w=400;const a=e-s.v,n=3;m='think';$('rg').style.strokeDashoffset=270.2*cl(a/n);$('nm').textContent=Math.max(0,n-Math.floor(Math.max(0,a)));
+  if(a>2)m='panic';if(a>=n){m=s.open?'happy':'happy';if(!s.open){const z=a-n;s.o.forEach((_,j)=>{const b=$('op'+j);if(j===s.c){b.style.background='#ffc53d';b.style.transform=`scale(${1+.07*Math.sin(cl(z/.35)*Math.PI)})`}else b.style.opacity=1-.65*cl(z/.2)})}$('tm').style.opacity=1-cl((a-n)/.15)}
+  if(s.open){const z=(a-n)/.35;$('cm').style.opacity=cl(z*3);$('cm').style.transform=`scale(${.6+.4*back(z)}) rotate(${Math.sin(t*9)*1.5}deg)`}}
+ if(s.k=='cta'){m='happy';x=265;y=545;w=550;const z=e-s.p;$('ch').style.transform=`scale(${back(z/.4)*(1-.1*Math.max(0,Math.sin((z-.5)*5)**9))})`;$('ch').style.opacity=cl(z*9);const r=((z-.75)%1.257+1.257)%1.257;$('rp').style.opacity=z>.75?cl(1-r/.7):0;$('rp').style.transform=`scale(${1+r*.8})`;$('lk').style.opacity=cl(z*6-1.5);$('lk').style.transform=`translateY(${(1-back((z-.25)/.4))*90}px)`}
+ $('o').style.cssText=`left:${x}px;top:${y}px;width:${w}px`;if(window.mm!==m)Octo.mood(window.mm=m);Octo.draw(t);
+ if(s.k!='q'){const h=8+(D.env[Math.round(t*30)]||0)*34;document.querySelector('#o-mouth').setAttribute('d',`M168 212h64q-2 ${h} -32 ${h}t-32 -${h}z`);document.querySelector('#o-mouth').setAttribute('fill','#0f0f0f')}
+ g.clearRect(0,0,1080,1920);for(const k of D.ink){const z=t-k.t;if(z<-.26||z>.34)continue;g.fillStyle=k.c;if(z<0){const u=(z+.26)/.26;blob(k.x,k.y,2300*u*u,k.t);for(let j=0;j<12;j++){g.beginPath();g.arc(k.x+Math.cos(j*2.4)*(300+j*130)*Math.sqrt(u)*1.2,k.y+Math.sin(j*2.4)*(300+j*130)*Math.sqrt(u)*1.2,20+j*5,0,7);g.fill()}}else{g.fillRect(0,0,1080,1920);g.globalCompositeOperation='destination-out';blob(k.x,k.y,2300*z/.34,k.t+2);g.globalCompositeOperation='source-over'}}};
+</script></body></html>
