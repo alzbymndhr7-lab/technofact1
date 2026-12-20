@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-linkedin-account",
+    "date": "2026-12-20",
+    "tags": [
+      "linkedin",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-linkedin-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب لينكد إن مخترق: الحل حتى لو تغيّر الإيميل والرقم",
+      "excerpt": "استرجاع حساب لينكد إن مخترق يبدأ بـ«نسيت كلمة السر؟»، وإن تغيّر الإيميل فبإثبات هويتك بوثيقة رسمية ثم تأمين الحساب."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-20"
+  },
+  {
     "slug": "stop-popup-ads-android",
     "date": "2026-12-20",
     "tags": [
