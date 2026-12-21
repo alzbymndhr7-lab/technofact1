@@ -99,6 +99,20 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 #arui .arbar{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:0 12px;pointer-events:auto;scroll-snap-type:x mandatory}
 #arui .arbar button{flex:none;height:52px;padding:0 18px;border:0;border-radius:16px;background:rgba(20,20,22,.75);color:#fff;font-size:15px;font-weight:600;scroll-snap-align:start}
 #arui .arbar button.on{background:#00b8d4;color:#00262c}
+.fig{clip-path:inset(-60px)}
+.holo.enter .fig{animation:mat 1.3s cubic-bezier(.3,.7,.2,1) both}
+.holo .scanl{position:absolute;left:-10%;right:-10%;height:3px;bottom:0;background:#e6fdff;box-shadow:0 0 14px 4px #00e5ff;pointer-events:none;opacity:0}
+.holo.enter .scanl{animation:scanup 1.3s cubic-bezier(.3,.7,.2,1) both}
+.vh .scanl{background:#f1e8ff;box-shadow:0 0 14px 4px #9a6bff}
+.holo.enter .cap{animation:capin .6s .9s both}
+@keyframes capin{from{opacity:0;transform:translateY(12px)}}
+.an .tail{transform-box:fill-box;transform-origin:100% 85%;animation:sway 2.6s ease-in-out infinite alternate}
+.an .trunk{transform-box:fill-box;transform-origin:20% 0;animation:sway 3.2s ease-in-out infinite alternate}
+.recent{display:flex;gap:6px;overflow-x:auto}.recent:empty{display:none}
+.recent button{flex:none;max-width:180px;height:34px;padding:0 12px;border:0;border-radius:999px;background:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes mat{from{clip-path:inset(100% -60px -60px -60px)}}
+@keyframes scanup{0%{bottom:0;opacity:1}85%{opacity:1}100%{bottom:100%;opacity:0}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes flick{0%,100%{opacity:.9}47%{opacity:.55}48%{opacity:.9}}
 @keyframes scan{to{background-position:0 60px}}
@@ -107,6 +121,8 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .hud{position:fixed;z-index:40;background:rgba(28,28,30,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff}
 #launch{left:50%;top:45%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:.2s;display:grid;grid-template-columns:repeat(4,64px);gap:16px 14px;padding:20px;border-radius:28px}
 #launch.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#launch.show button{animation:pop .42s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(14px)}}
 #launch button{border:0;background:none;color:#fff;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px}
 #launch .ic{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center}
 #launch .ic svg{width:28px;height:28px}
@@ -232,6 +248,9 @@ const MV=new THREE.Matrix4();
 function render(){
   const f=focal(); root3.style.perspective=f+'px'; camera.updateMatrixWorld();
   for(const o of wins()){
+    const an=o.userData.anim; if(an){const k=Math.min(1,(performance.now()-an.t0)/an.dur),e2=an.back?1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2):1-Math.pow(1-k,3);
+      o.scale.setScalar(Math.max(.01,an.from+(an.to-an.from)*e2)); if(k>=1){delete o.userData.anim;an.done&&an.done()}}
+    if(!o.parent) continue;
     o.updateMatrixWorld(); MV.multiplyMatrices(camera.matrixWorldInverse,o.matrixWorld); const e=MV.elements;
     if(e[14]>-60){o.el.style.visibility='hidden';continue} o.el.style.visibility='';
     const m=new Array(16); for(let c=0;c<4;c++)for(let r=0;r<4;r++){const v=e[c*4+r];m[c*4+r]=((r===1)!==(c===1))?-v:v}
@@ -434,8 +453,13 @@ addEventListener('pointerup',e=>{if(e.pointerId!==tid)return;release();tid=null}
 /* ---------- windows ---------- */
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
 const wins=()=>[...document.querySelectorAll('.win')].map(w=>w._obj);
+function blip(up){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.setValueAtTime(up?520:780,t);o.frequency.exponentialRampToValueAtTime(up?1040:380,t+.14);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.2)}catch{}}
+function closeWin(o,a){ if(o.userData.closing) return; o.userData.closing=1; blip(false); a&&a.close&&a.close(o.el);
+  o.userData.anim={t0:performance.now(),from:o.scale.x,to:.01,dur:240,done:()=>{o.parent&&o.parent.remove(o);o.el.remove()}} }
 function open(id){
-  if(id==='close'){for(const o of wins()){o.parent.remove(o);o.el.remove()}launch.classList.remove('show');return}
+  if(id==='close'){for(const o of wins())closeWin(o,o.userData.app);launch.classList.remove('show');return}
   const a=typeof id==='string'?APPS[id]:id, w=document.createElement('div'); w.className='win'+(a.cls?' '+a.cls:'');
   w.style.width=a.w+'px'; w.style.height=a.h+'px';
   w.innerHTML=`<div class="bar"><button class="pin on" title="تثبيت">${PIN}</button><span>${a.t}</span><button class="near">قرّب</button><button class="far">بعّد</button><button class="x">×</button></div><div class="body">${a.html}</div><div class="rz"></div>`;
@@ -448,10 +472,12 @@ function open(id){
   pin.onclick=()=>{ if(o.parent===scene){camera.attach(o);pin.classList.remove('on');toast('النافذة بتمشي معك')} else {scene.attach(o);pin.classList.add('on');toast('النافذة ثابتة بالغرفة')} };
   const dist=f=>{const L=o.position.length()*f;if(L<focal()*.7||L>focal()*5)return;o.position.multiplyScalar(f);o.lookAt(0,0,0)};
   w.querySelector('.near').onclick=()=>dist(.85); w.querySelector('.far').onclick=()=>dist(1.18);
-  w.querySelector('.x').onclick=()=>{o.parent.remove(o);w.remove();a.close&&a.close(w)};
+  w.querySelector('.x').onclick=()=>closeWin(o,a);
+  o.userData.app=a; o.scale.setScalar(.01); o.userData.anim={t0:performance.now(),from:.01,to:1,dur:420,back:1};
+  w.classList.add('enter'); setTimeout(()=>w.classList.remove('enter'),1500); blip(true);
   a.init(w.querySelector('.body'),w); launch.classList.remove('show');
 }
-launch.querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.app));
+launch.querySelectorAll('button').forEach((b,i)=>{b.style.setProperty('--i',i);b.onclick=()=>open(b.dataset.app)});
 
 /* YouTube */
 let ytP=null;
@@ -538,7 +564,7 @@ const WM='https://upload.wikimedia.org/wikipedia/commons/';
 const ANIMALS=[
  {n:'الأسد',w:460,h:520,snd:WM+'7/7d/Lion_raring-sound1TamilNadu178.ogg',syn:'roar',b:'ملك الغابة. زئيره بيوصل لمسافة كيلومترات، وبيستعمله ليحمي منطقته ويجمع قطيعه.',
   svg:`<svg viewBox="0 0 300 220"><defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b46c"/><stop offset="1" stop-color="#b98443"/></linearGradient><radialGradient id="lm"><stop offset=".5" stop-color="#8a4f1f"/><stop offset="1" stop-color="#5a3010"/></radialGradient></defs>
-  <g stroke="rgba(0,0,0,.3)" stroke-width="1.2"><path d="M64 118 C34 112 22 86 30 66" stroke="#c99554" stroke-width="7" fill="none"/><circle cx="30" cy="64" r="9" fill="#6b3a14"/>
+  <g stroke="rgba(0,0,0,.3)" stroke-width="1.2"><g class="tail"><path d="M64 118 C34 112 22 86 30 66" stroke="#c99554" stroke-width="7" fill="none"/><circle cx="30" cy="64" r="9" fill="#6b3a14"/></g>
   <rect x="78" y="138" width="20" height="64" rx="9" fill="#b98443"/><rect x="104" y="140" width="20" height="62" rx="9" fill="#c99554"/><rect x="170" y="140" width="20" height="62" rx="9" fill="#b98443"/><rect x="196" y="138" width="20" height="64" rx="9" fill="#c99554"/>
   <ellipse cx="88" cy="203" rx="14" ry="6" fill="#a8763a"/><ellipse cx="206" cy="203" rx="14" ry="6" fill="#a8763a"/>
   <ellipse cx="142" cy="122" rx="84" ry="42" fill="url(#lb)"/>
@@ -553,7 +579,7 @@ const ANIMALS=[
   <rect x="64" y="130" width="30" height="76" rx="12" fill="#7d8083"/><rect x="100" y="134" width="30" height="72" rx="12" fill="#8d9093"/><rect x="164" y="134" width="30" height="72" rx="12" fill="#7d8083"/><rect x="196" y="130" width="30" height="76" rx="12" fill="#8d9093"/>
   <ellipse cx="140" cy="106" rx="94" ry="62" fill="url(#eb)"/>
   <circle cx="228" cy="88" r="46" fill="#9b9ea1"/>
-  <path d="M262 100 C284 128 280 170 270 200 C266 208 254 206 256 198 C264 168 264 136 244 116 Z" fill="#94979a"/>
+  <path class="trunk" d="M262 100 C284 128 280 170 270 200 C266 208 254 206 256 198 C264 168 264 136 244 116 Z" fill="#94979a"/>
   <path d="M248 120 C262 132 270 136 280 134" stroke="#f3eee0" stroke-width="6" fill="none" stroke-linecap="round"/>
   <ellipse cx="206" cy="94" rx="32" ry="44" fill="#86898c"/><ellipse cx="210" cy="96" rx="22" ry="32" fill="#c9a5a0" opacity=".45"/>
   <ellipse cx="246" cy="80" rx="4" ry="3" fill="#fff"/><circle cx="247" cy="80" r="2" fill="#2a2a2a"/></g></svg>`},
@@ -599,7 +625,7 @@ function animalSound(a,svgEl){
 }
 function openAnimal(a){
   open({t:a.n,w:a.w,h:a.h,cls:'holo an',dy:-.06,ang:0,d:1.35,
-    html:`<div class="fig">${a.svg}<div class="base"></div></div><div class="cap"><b>${a.n}</b><div>${a.b}</div><button>اسمع صوته</button><div class="credit">التسجيل الصوتي: ويكيميديا كومنز</div></div>`,
+    html:`<div class="fig">${a.svg}<div class="base"></div><div class="scanl"></div></div><div class="cap"><b>${a.n}</b><div>${a.b}</div><button>اسمع صوته</button><div class="credit">التسجيل الصوتي: ويكيميديا كومنز</div></div>`,
     init(b){const sv=b.querySelector('.fig svg'),go=()=>animalSound(a,sv);b.querySelector('.cap button').onclick=go;setTimeout(go,500)},
     close(){if(curAudio){curAudio.pause();curAudio=null}}});
 }
@@ -693,7 +719,7 @@ function speak(t){
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch{}
 function openHolo(p){
   open({t:p.n,w:300,h:640,cls:'holo',dy:-.05,ang:0,d:1.35,
-    html:`<div class="fig">${figure(p)}<div class="base"></div></div><div class="cap"><b>${p.n}</b><small>${p.y}</small><div>${p.b}</div><button>احكي</button></div>`,
+    html:`<div class="fig">${figure(p)}<div class="base"></div><div class="scanl"></div></div><div class="cap"><b>${p.n}</b><small>${p.y}</small><div>${p.b}</div><button>احكي</button></div>`,
     init(b){const say=()=>speak(p.n+'. '+p.b);b.querySelector('.cap button').onclick=say;setTimeout(say,600)},
     close(){try{speechSynthesis.cancel()}catch{}}});
 }
@@ -702,7 +728,7 @@ const APPS={
     html:`<div class="people">${ANIMALS.map((a,i)=>`<button data-i="${i}">${a.n}<small>${['زئير','تبويق','تغريد','صياح'][i]}</small></button>`).join('')}</div><p class="hint">اختار حيوان ليطلع كهولوغرام ويسمعك صوته</p>`,
     init(b,w){b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{w.querySelector('.x').click();openAnimal(ANIMALS[+x.dataset.i])})}},
   vholo:{t:'هولوغرام فيديو',w:340,h:660,cls:'holo vh',ang:0,d:1.4,
-    html:`<div class="fig"><canvas class="vc"></canvas><canvas class="pc"></canvas><p class="empty">اختار فيديو لشخص واقف قدّام خلفية خضراء أو سوداء، وبيطلع هون كهولوغرام</p><div class="base"></div></div>
+    html:`<div class="fig"><canvas class="vc"></canvas><canvas class="pc"></canvas><p class="empty">اختار فيديو لشخص واقف قدّام خلفية خضراء أو سوداء، وبيطلع هون كهولوغرام</p><div class="base"></div><div class="scanl"></div></div>
       <div class="ctl" style="margin-top:20px"><label class="pick">اختار فيديو<input type="file" accept="video/*" hidden></label><button data-k="p">تشغيل / إيقاف</button></div>
       <div class="ctl"><button data-m="green" class="on">خلفية خضراء</button><button data-m="black">خلفية سوداء</button><button data-m="none">بدون</button></div>`,
     init(b){
@@ -742,10 +768,15 @@ const APPS={
     init(b,w){b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{w.querySelector('.x').click();openHolo(PEOPLE[+x.dataset.i])})}},
   yt:{t:'يوتيوب',w:480,h:400,
     html:`<div class="row"><input class="url" placeholder="رابط فيديو يوتيوب" inputmode="url"><button class="ps">لصق</button><button class="go">تشغيل</button></div>
+      <div class="recent"></div>
       <div class="vid"><div class="yt"></div><p class="ph">انسخ رابط فيديو من تطبيق يوتيوب، اضغط «لصق» ثم «تشغيل»</p></div>
       <div class="ctl"><button data-k="b">‎−10</button><button data-k="p">تشغيل / إيقاف</button><button data-k="f">‎+10</button><button data-k="m">الصوت</button></div>`,
     init(b){
-      let pl=null; const inp=b.querySelector('.url'), ph=b.querySelector('.ph');
+      let pl=null; const inp=b.querySelector('.url'), ph=b.querySelector('.ph'), rec=b.querySelector('.recent');
+      const KEY='hs-yt-recent', load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
+      const draw=()=>{rec.innerHTML='';for(const v of load()){const x=document.createElement('button');x.textContent=v.t||v.id;x.onclick=()=>{inp.value=v.id;b.querySelector('.go').click()};rec.appendChild(x)}};
+      const remember=()=>{try{const d=pl.getVideoData(),id=d.video_id;if(!id)return;const L=load().filter(v=>v.id!==id);L.unshift({id,t:d.title});localStorage.setItem(KEY,JSON.stringify(L.slice(0,8)));draw()}catch{}};
+      draw();
       b.querySelector('.ps').onclick=()=>paste(inp);
       let last='';inp.addEventListener('input',()=>{const id=ytId(inp.value);if(id&&id!==last){last=id;b.querySelector('.go').click()}});
       b.querySelector('.go').onclick=async()=>{
@@ -753,7 +784,7 @@ const APPS={
         ph.textContent='جاري التحميل…'; await loadYT();
         if(pl&&pl.loadVideoById){pl.loadVideoById(id);return}
         pl=new YT.Player(b.querySelector('.yt'),{videoId:id,playerVars:{playsinline:1,rel:0,origin:location.origin},
-          events:{onReady:e=>{ph.style.display='none';e.target.playVideo()},onError:e=>{ph.style.display='grid';ph.textContent=e.data==101||e.data==150?'صاحب الفيديو منع تشغيله خارج يوتيوب — جرّب فيديو ثاني':'ما زبط تشغيل الفيديو ('+e.data+')'}}});
+          events:{onReady:e=>{ph.style.display='none';e.target.playVideo()},onStateChange:e=>{if(e.data===1)remember()},onError:e=>{ph.style.display='grid';ph.textContent=e.data==101||e.data==150?'صاحب الفيديو منع تشغيله خارج يوتيوب — جرّب فيديو ثاني':'ما زبط تشغيل الفيديو ('+e.data+')'}}});
       };
       b.querySelectorAll('.ctl button').forEach(x=>x.onclick=()=>{ if(!pl||!pl.getPlayerState) return; const k=x.dataset.k;
         if(k==='p') pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo();
