@@ -1,5 +1,27 @@
 [
   {
+    "slug": "forgot-messenger-pin",
+    "date": "2026-12-21",
+    "tags": [
+      "messenger",
+      "security",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-forgot-messenger-pin.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "نسيت رمز PIN في ماسنجر؟ كيف تستعيد رسائلك المشفرة",
+      "excerpt": "نسيت رمز PIN في ماسنجر؟ أعد تعيينه من جهاز ما زال حسابك مفتوحًا عليه، وتعرّف إلى الحل إن لم يبقَ لديك أي جهاز."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-21"
+  },
+  {
     "slug": "recover-hacked-linkedin-account",
     "date": "2026-12-20",
     "tags": [
