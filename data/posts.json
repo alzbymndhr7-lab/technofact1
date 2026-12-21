@@ -1,5 +1,28 @@
 [
   {
+    "slug": "fix-moisture-in-charging-port",
+    "date": "2026-12-21",
+    "tags": [
+      "samsung",
+      "iphone",
+      "charging",
+      "android"
+    ],
+    "cover": "images/2026/cover-fix-moisture-in-charging-port.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حل مشكلة الرطوبة في منفذ الشحن: سامسونج وآيفون",
+      "excerpt": "حل مشكلة الرطوبة في منفذ الشحن: افصل الكابل وجفف الهاتف 30 دقيقة على الأقل، ثم امسح ذاكرة USB المؤقتة إن بقي التحذير على سامسونج."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-21"
+  },
+  {
     "slug": "openai-eim1-agents-wedding",
     "date": "2026-12-21",
     "tags": [
