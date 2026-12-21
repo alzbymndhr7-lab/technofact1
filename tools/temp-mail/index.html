@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14284b">
+<title>بريد مؤقت مجاني بدون تسجيل | تكنو فاكت</title>
+<meta name="description" content="عنوان بريد مؤقت جاهز فوراً لاستقبال رسائل التفعيل وأكواد التحقق، بدون تسجيل وبدون كشف بريدك الحقيقي.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/temp-mail/">
+<meta property="og:title" content="بريد مؤقت مجاني بدون تسجيل | تكنو فاكت">
+<meta property="og:description" content="بريدك الحقيقي ليس للجميع. خذ عنواناً مؤقتاً جاهزاً واستقبل عليه كود التفعيل.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/temp-mail.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#14284b;--n2:#1e3763;--n3:#0f1f3c;--fold:#4a628f;--pale:#c3cee2;--ink:#14284b;--mut:#56647e;--line:#dfe4ec;--bad:#a3262a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7f95c9;outline-offset:3px}
+.wrap{max-width:820px;margin:auto;padding:0 20px}
+.link{background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+.hero{background:var(--n);color:#fff;overflow:hidden}
+.top{max-width:1180px;margin:auto;padding:0 20px;min-height:70px;display:flex;align-items:center;gap:24px}
+.top a{color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;margin-inline-end:auto}
+.logo i{font-style:normal;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:#fff;color:var(--n);font-size:14px;font-weight:700}
+.top .all{padding:10px 0;color:var(--pale)}
+h1{margin:clamp(34px,6vw,64px) auto 0;padding:0 16px;text-align:center;font-weight:700;font-size:clamp(46px,7.4vw,92px);line-height:1.2;text-wrap:balance}
+html[lang=en] h1{font-size:clamp(42px,6.6vw,84px);line-height:1.06;letter-spacing:-.02em}
+.sub{margin:clamp(20px,2.6vw,34px) auto 0;padding:0 24px;max-width:34em;text-align:center;color:var(--pale);font-size:clamp(17px,2vw,20px);text-wrap:balance}
+
+/* الظرف: ظهره، ثم الرسالة، ثم جيبه الأمامي */
+.env{position:relative;width:min(820px,100% - 24px);margin:clamp(38px,6vw,64px) auto 0;padding-bottom:26px}
+.env::before{content:"";position:absolute;inset:auto 0 0;height:clamp(150px,24vw,210px);background:var(--n3);border-radius:8px 8px 0 0}
+.letter{position:relative;margin:0 clamp(12px,3.4vw,34px);background:#fff;color:var(--ink);border-radius:3px 3px 0 0;padding:clamp(20px,4vw,38px) clamp(18px,4.4vw,42px) clamp(92px,13vw,120px)}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;min-height:84px}
+.lhead p{margin:0;font-size:18px;font-weight:600;color:var(--mut)}
+.stamp{position:relative;flex:none;width:64px;height:78px}
+.stamp svg{display:block}
+.pm{position:absolute;top:22px;inset-inline-end:34px;color:var(--ink)}
+#addr{direction:ltr;margin-top:14px;font-size:clamp(18px,5.35vw,42px);line-height:1.3;font-weight:700;overflow-wrap:anywhere;user-select:all;min-height:1.3em}
+html[dir=rtl] #addr{text-align:right}
+.actions{display:flex;gap:10px;margin:18px 0 12px}
+.btn{min-height:54px;padding:0 20px;border-radius:6px;border:1.5px solid var(--n);background:#fff;font-weight:600;white-space:nowrap}
+.btn:not(:disabled):hover{background:#eef2f8}
+.btn.main{background:var(--n);color:#fff;flex:1;font-size:18px}
+.btn.main:not(:disabled):hover{background:var(--n2)}
+.hint{color:var(--mut);font-size:15px;line-height:1.65;margin:0}
+.error{border:1.5px solid var(--bad);color:var(--bad);border-radius:6px;padding:12px 16px;margin:16px 0 0}
+#codeBox{display:grid;grid-template-rows:1fr;animation:open .5s cubic-bezier(.2,.8,.2,1)}
+#codeBox>div{overflow:hidden}
+#codeBox .in{margin-top:22px;border-top:1.5px dashed #aab6cc;padding-top:18px;display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+#codeFrom{margin:0;color:var(--mut);font-size:16px}
+#code{direction:ltr;unicode-bidi:isolate;display:block;font-size:clamp(52px,15vw,92px);line-height:1.1;font-weight:700;font-feature-settings:"tnum"}
+@keyframes open{from{grid-template-rows:0fr}}
+.pocket{position:absolute;inset:auto 0 0;height:clamp(104px,15vw,140px);width:100%;display:block}
+
+main{padding:44px 0 0}
+.inbox-head{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0;font-weight:700}
+#list{list-style:none;margin:0;padding:0}
+#list button{width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+#list button:hover .sub2{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#list .from{font-size:16px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list time{font-size:15px;color:var(--mut)}
+#list .sub2{grid-column:1/-1;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+html[dir=rtl] #list .sub2{text-align:right}
+html[dir=ltr] #list .sub2{text-align:left}
+#list .unread .sub2{font-weight:700}
+#empty{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+#empty p{margin:0}
+#empty p:first-child{font-size:19px}
+.bar{display:flex;flex-wrap:wrap;gap:0 24px}
+#msg h3{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:10px 0 4px;overflow-wrap:anywhere}
+#msg .meta{color:var(--mut);font-size:15px;margin:0 0 16px;overflow-wrap:anywhere}
+#plain{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;padding:16px 0;border-top:1px solid var(--line)}
+iframe{width:100%;height:64vh;border:1px solid var(--line);border-radius:3px;background:#fff}
+
+.how{margin-top:76px}
+.how ol{list-style:none;counter-reset:s;margin:20px 0 0;padding:0}
+.how li{counter-increment:s;display:grid;grid-template-columns:clamp(58px,12vw,104px) 1fr;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font-size:clamp(56px,11vw,92px);line-height:1;font-weight:700}
+.how b{display:block;font-size:21px;line-height:1.45}
+.how span{color:var(--mut)}
+.faq{margin:64px 0 80px}
+.faq h2{margin-bottom:14px}
+details{border-top:1px solid var(--line)}
+summary{padding:18px 0;font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1.1;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 20px;color:var(--mut);max-width:62ch}
+footer{background:var(--n);color:var(--pale);padding:26px 0;font-size:15px;text-align:center}
+footer a{color:#fff}
+#toast{position:fixed;z-index:5;bottom:22px;left:20px;right:20px;margin:auto;width:fit-content;max-width:calc(100% - 40px);background:var(--ink);color:#fff;border:1px solid var(--fold);border-radius:6px;padding:10px 18px;box-shadow:0 8px 24px rgba(15,31,60,.35)}
+@media(max-width:480px){#copyCode{flex:1 1 100%}.btn{padding:0 16px}.top{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="top">
+    <a class="logo" href="https://alzbymndhr7-lab.github.io/technofact1/"><i>TF</i><span data-t="brand">تكنو فاكت</span></a>
+    <a class="all" href="https://alzbymndhr7-lab.github.io/technofact1/tools/" data-t="tools">كل الأدوات</a>
+    <button class="link" id="lang">English</button>
+  </header>
+  <h1 data-t="big">بريدك الحقيقي ليس للجميع</h1>
+  <p class="sub" data-t="sub">خذ هذا العنوان بدلاً منه. استقبل عليه رسالة التفعيل، واترك بريدك بعيداً عن الإعلانات.</p>
+
+  <div class="env">
+    <div class="letter">
+      <div class="lhead">
+        <p data-t="title">عنوانك المؤقت</p>
+        <div class="stamp" aria-hidden="true">
+          <svg width="64" height="78" viewBox="0 0 64 78"><defs><mask id="perf"><rect width="64" height="78" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"><path d="M4 0H64M4 78H64M0 3V78M64 3V78"/></g></mask></defs>
+          <g mask="url(#perf)"><rect width="64" height="78" fill="#14284b"/><rect x="7" y="7" width="50" height="64" fill="none" stroke="#fff" stroke-width="1.2"/></g>
+          <path d="M17 30h30v20H17zM17 30l15 12 15-12" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="pm" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="30" cy="30" r="27" fill="#fff"/><circle cx="30" cy="30" r="21.5" stroke-width="1"/>
+          <g stroke="none" fill="currentColor" text-anchor="middle" font-family="inherit" font-weight="700"><text id="pmDay" x="30" y="32" font-size="14"></text><text id="pmMon" x="30" y="43" font-size="9"></text></g></svg>
+        </div>
+      </div>
+      <div id="addr" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn main" id="copy" data-t="copy" disabled>نسخ العنوان</button>
+        <button class="btn" id="fresh" data-t="fresh">عنوان جديد</button>
+      </div>
+      <p class="hint" data-t="warn">للتسجيلات السريعة فقط. لا تستخدمه للبنوك أو لحساب تحتاج استرجاعه لاحقاً.</p>
+      <div class="error" id="err" role="alert" hidden></div>
+      <div id="codeBox" role="status" hidden><div><div class="in">
+        <div><p id="codeFrom"></p><bdi id="code"></bdi></div>
+        <button class="btn" id="copyCode" data-t="copyCode">نسخ الكود</button>
+      </div></div></div>
+    </div>
+    <svg class="pocket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L47 58Q50 61.500 53 58L100 0V100H0Z" fill="#1e3763"/><path d="M0 0L47 58Q50 61.500 53 58L100 0M0 100L42 52M100 100L58 52" fill="none" stroke="#4a628f" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section id="inbox">
+      <div class="inbox-head"><h2 data-t="inbox">الوارد</h2><button class="link" id="refresh" data-t="refresh">تحديث</button></div>
+      <ul id="list"></ul>
+      <div id="empty"><p data-t="empty">لا توجد رسائل بعد. انسخ العنوان واستخدمه، وستظهر الرسالة هنا.</p><p class="hint" id="status"></p></div>
+      <button class="link" id="wipe" data-t="wipe" hidden>حذف كل الرسائل</button>
+    </section>
+    <article id="msg" hidden>
+      <div class="bar"><button class="link" id="back" data-t="back">رجوع للوارد</button><button class="link" id="del" data-t="del">حذف الرسالة</button><button class="link" id="imgs" data-t="imgs" hidden>إظهار الصور</button></div>
+      <h3 id="mSub"></h3>
+      <p class="meta" id="mMeta"></p>
+      <pre id="plain" hidden></pre>
+      <iframe id="frame" title="" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
+      <p class="hint" id="att" hidden></p>
+    </article>
+
+    <section class="how">
+      <h2 data-t="how">ثلاث خطوات وتنتهي</h2>
+      <ol>
+        <li><div><b data-t="s1">انسخ العنوان</b><span data-t="d1">جاهز منذ فتحت الصفحة، بدون تسجيل ولا كلمة سر.</span></div></li>
+        <li><div><b data-t="s2">الصقه في الموقع الذي تسجّل فيه</b><span data-t="d2">ضعه في خانة البريد الإلكتروني كأي عنوان عادي.</span></div></li>
+        <li><div><b data-t="s3">خذ الكود من هنا</b><span data-t="d3">يظهر بخط كبير على الرسالة فور وصوله، وتنسخه بضغطة.</span></div></li>
+      </ol>
+    </section>
+    <section class="faq">
+      <h2 data-t="faq">أسئلة شائعة</h2>
+      <details><summary data-t="q1">كم تبقى الرسائل؟</summary><p data-t="a1">تُحذف الرسالة تلقائياً بعد 30 يوماً من وصولها، ويمكنك حذفها قبل ذلك من هذه الصفحة.</p></details>
+      <details><summary data-t="q2">هل يستطيع أحد قراءة رسائلي؟</summary><p data-t="a2">العنوان الظاهر لك لاستقبال الرسائل فقط، ومعرفته لا تكفي لفتح الصندوق. مع ذلك تمر الرسائل عبر خدمة خارجية، فلا تستقبل عليه أي شيء حساس.</p></details>
+      <details><summary data-t="q3">ماذا لو أغلقت الصفحة؟</summary><p data-t="a3">يبقى العنوان محفوظاً في هذا المتصفح. إذا مسحت بيانات المتصفح أو استخدمت جهازاً آخر فلن تستطيع استرجاعه.</p></details>
+      <details><summary data-t="q4">لماذا رفض موقع ما هذا العنوان؟</summary><p data-t="a4">بعض المواقع تمنع البريد المؤقت. جرّب عنواناً جديداً، وإذا رفضه أيضاً فاستخدم بريدك العادي.</p></details>
+    </section>
+  </div>
+</main>
+<footer><span data-t="by">استقبال الرسائل عبر</span> <a href="https://grabmail.io/" target="_blank" rel="noopener">grabmail.io</a></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+const T = {
+ar: { lang:'English', brand:'تكنو فاكت', page:'بريد مؤقت مجاني بدون تسجيل | تكنو فاكت', big:'بريدك الحقيقي ليس للجميع', sub:'خذ هذا العنوان بدلاً منه. استقبل عليه رسالة التفعيل، واترك بريدك بعيداً عن الإعلانات.', title:'عنوانك المؤقت', tools:'كل الأدوات', auto:'الرسائل تصل إلى هنا تلقائياً', how:'ثلاث خطوات وتنتهي', s1:'انسخ العنوان', d1:'جاهز منذ فتحت الصفحة، بدون تسجيل ولا كلمة سر.', s2:'الصقه في الموقع الذي تسجّل فيه', d2:'ضعه في خانة البريد الإلكتروني كأي عنوان عادي.', s3:'خذ الكود من هنا', d3:'يظهر بخط كبير على الرسالة فور وصوله، وتنسخه بضغطة.', copy:'نسخ العنوان', fresh:'عنوان جديد',
+  warn:'للتسجيلات السريعة فقط. لا تستخدمه للبنوك أو لحساب تحتاج استرجاعه لاحقاً.', copyCode:'نسخ الكود', codeFrom:'كود التحقق من', inbox:'الوارد', refresh:'تحديث',
+  empty:'لا توجد رسائل بعد. انسخ العنوان واستخدمه، وستظهر الرسالة هنا.', checked:'آخر فحص', wipe:'حذف كل الرسائل', back:'رجوع للوارد', del:'حذف الرسالة', imgs:'إظهار الصور',
+  copied:'تم النسخ', copyFail:'تعذر النسخ، حدد النص وانسخه يدوياً', deleted:'تم الحذف', replaced:'تم إنشاء عنوان جديد', undo:'رجوع للعنوان السابق', making:'جاري إنشاء العنوان…', noSub:'بدون عنوان', loading:'جاري فتح الرسالة…', noBody:'الرسالة فارغة', att:'مرفقات غير معروضة:',
+  eNet:'تعذر الاتصال بخدمة البريد. تحقق من الإنترنت ثم اضغط تحديث.', eDay:'وصلت شبكتك إلى الحد اليومي للخدمة. جرّب من شبكة أخرى أو عد غداً.', eRate:'طلبات كثيرة خلال وقت قصير. سنعيد المحاولة تلقائياً.', eOther:'خدمة البريد لا تستجيب بشكل صحيح حالياً. جرّب بعد قليل.', eGone:'هذه الرسالة لم تعد موجودة.', confirmWipe:'حذف كل الرسائل نهائياً؟',
+  faq:'أسئلة شائعة', q1:'كم تبقى الرسائل؟', a1:'تُحذف الرسالة تلقائياً بعد 30 يوماً من وصولها، ويمكنك حذفها قبل ذلك من هذه الصفحة.', q2:'هل يستطيع أحد قراءة رسائلي؟', a2:'العنوان الظاهر لك لاستقبال الرسائل فقط، ومعرفته لا تكفي لفتح الصندوق. مع ذلك تمر الرسائل عبر خدمة خارجية، فلا تستقبل عليه أي شيء حساس.', q3:'ماذا لو أغلقت الصفحة؟', a3:'يبقى العنوان محفوظاً في هذا المتصفح. إذا مسحت بيانات المتصفح أو استخدمت جهازاً آخر فلن تستطيع استرجاعه.', q4:'لماذا رفض موقع ما هذا العنوان؟', a4:'بعض المواقع تمنع البريد المؤقت. جرّب عنواناً جديداً، وإذا رفضه أيضاً فاستخدم بريدك العادي.', by:'استقبال الرسائل عبر' },
+en: { lang:'العربية', brand:'Techno Fact', page:'Free temporary email, no signup | Techno Fact', big:'Your real email isn’t for everyone', sub:'Hand out this address instead. Get the activation message here and keep your own inbox free of ads.', title:'Your temporary address', tools:'All tools', auto:'Messages arrive here on their own', how:'Three steps and you’re done', s1:'Copy the address', d1:'It was ready when you opened the page. No signup, no password.', s2:'Paste it into the site you’re joining', d2:'Put it in the email field like any other address.', s3:'Pick up the code here', d3:'It shows in large type on the letter as soon as it arrives, one tap to copy.', copy:'Copy address', fresh:'New address',
+  warn:'For quick signups only. Don’t use it for banks or any account you may need to recover.', copyCode:'Copy code', codeFrom:'Verification code from', inbox:'Inbox', refresh:'Refresh',
+  empty:'No messages yet. Copy the address and use it; messages will show up here on their own.', checked:'Last checked', wipe:'Delete all messages', back:'Back to inbox', del:'Delete message', imgs:'Show images',
+  copied:'Copied', copyFail:'Couldn’t copy. Select the text and copy it manually', deleted:'Deleted', replaced:'New address created', undo:'Go back to the previous one', making:'Creating address…', noSub:'No subject', loading:'Opening message…', noBody:'This message is empty', att:'Attachments not shown:',
+  eNet:'Can’t reach the mail service. Check your connection, then refresh.', eDay:'Your network has reached the service’s daily limit. Try another network or come back tomorrow.', eRate:'Too many requests in a short time. We’ll retry automatically.', eOther:'The mail service isn’t responding properly. Try again shortly.', eGone:'This message no longer exists.', confirmWipe:'Permanently delete all messages?',
+  faq:'Common questions', q1:'How long are messages kept?', a1:'Each message is deleted automatically 30 days after it arrives. You can delete it earlier from this page.', q2:'Can anyone else read my messages?', a2:'The address you see only receives mail; knowing it isn’t enough to open the inbox. Messages still pass through an outside service, so don’t receive anything sensitive here.', q3:'What if I close the page?', a3:'The address stays saved in this browser. If you clear browser data or switch devices, it can’t be recovered.', q4:'Why did a site reject this address?', a4:'Some sites block temporary email. Try a new address, and if that fails too, use your regular one.', by:'Mail received through' }
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem('tfmail.' + k)); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem('tfmail.' + k, JSON.stringify(v)); } catch {} }
+};
+
+/* مزوّد البريد: لتغيير الخدمة لاحقاً يُستبدل هذا الجزء فقط */
+const provider = (() => {
+  const API = 'https://grabmail.io/api/v1/';
+  let last = 0, chain = Promise.resolve();
+  const call = (path, method = 'GET') => {
+    const run = async () => {
+      const gap = 1150 - (Date.now() - last);           // قراءة واحدة في الثانية لكل عنوان
+      if (gap > 0) await new Promise(r => setTimeout(r, gap));
+      last = Date.now();
+      let r;
+      try { r = await fetch(API + path, { method, credentials: 'omit' }); }
+      catch { throw { kind: 'eNet' }; }
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) return d;
+      if (d.error === 'daily_limit_reached') throw { kind: 'eDay' };
+      if (r.status === 429) throw { kind: 'eRate', wait: Number(r.headers.get('Retry-After')) || 30 };
+      if (r.status === 404) throw { kind: 'eGone' };
+      throw { kind: 'eOther' };
+    };
+    const p = chain.then(run);
+    chain = p.catch(() => {});
+    return p;
+  };
+  const q = encodeURIComponent;
+  const secret = () => {
+    const abc = 'abcdefghijkmnpqrstuvwxyz23456789';      // 32 حرفاً: توزيع متساوٍ
+    return Array.from(crypto.getRandomValues(new Uint8Array(24)), b => abc[b % 32]).join('');
+  };
+  return {
+    newBox: () => ({ key: secret() + '@grabmail.io', show: null }),
+    list: key => call('mailbox?address=' + q(key)).then(d => ({ show: d.alias || d.address, messages: d.messages || [] })),
+    read: (key, id) => call('message/' + q(id) + '?mailbox=' + q(key)),
+    remove: (key, id) => call('message/' + q(id) + '?mailbox=' + q(key), 'DELETE')
+  };
+})();
+
+let L = store.get('lang') === 'en' ? 'en' : 'ar';
+let box = store.get('box'), prev = null, messages = [], read = new Set(store.get('read') || []);
+let open = null, checkedAt = null, timer = 0, since = Date.now(), errKind = null, code = null, tried = new Set(), toastTimer = 0;
+const t = k => T[L][k];
+
+function applyLang() {
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('page');
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $('lang').textContent = t('lang');
+  const now = new Date(), loc = L === 'ar' ? 'ar-JO' : 'en-GB';
+  $('pmDay').textContent = now.toLocaleDateString(loc, { day: 'numeric', month: 'numeric' });
+  $('pmMon').textContent = now.toLocaleDateString(loc, { year: 'numeric' });
+  render();
+  if (open) paintMessage();
+}
+const when = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleString(L === 'ar' ? 'ar-JO' : 'en-GB',
+  x.toDateString() === new Date().toDateString() ? { hour:'numeric', minute:'2-digit' } : { day:'numeric', month:'short' }); };
+
+function render() {
+  const [user, host] = (box?.show || '').split('@');
+  if (host) $('addr').replaceChildren(user, document.createElement('wbr'), '@' + host);
+  else $('addr').textContent = errKind ? '' : t('making');
+  $('copy').disabled = !box?.show;
+  $('err').hidden = !errKind;
+  if (errKind) $('err').textContent = t(errKind);
+  $('codeBox').hidden = !code;
+  if (code) { $('code').textContent = code.value; $('codeFrom').textContent = t('codeFrom') + ' ' + code.from; }
+  const n = messages.filter(m => !read.has(m.id)).length;
+  document.title = (n ? '(' + n + ') ' : '') + t('page');
+  $('empty').hidden = messages.length > 0;
+  $('wipe').hidden = !messages.length;
+  $('status').textContent = checkedAt ? t('checked') + ' ' + checkedAt.toLocaleTimeString(L === 'ar' ? 'ar-JO' : 'en-GB') : '';
+  $('list').replaceChildren(...messages.map(m => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    const add = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; e.dir = 'auto'; b.append(e); };
+    if (!read.has(m.id)) b.className = 'unread';
+    add('span', 'from', m.from_name || m.from || '');
+    b.firstChild.dir = '';
+    add('time', '', when(m.date));
+    add('span', 'sub2', m.subject || m.preview || t('noSub'));
+    b.onclick = () => openMessage(m);
+    li.append(b);
+    return li;
+  }));
+}
+
+function toast(text, action, fn) {
+  const el = $('toast');
+  el.replaceChildren(text);
+  if (action) {
+    const b = document.createElement('button');
+    b.className = 'link'; b.style.cssText = 'color:#fff;margin-inline-start:14px;padding:4px 0'; b.textContent = action;
+    b.onclick = () => { el.hidden = true; fn(); };
+    el.append(b);
+  }
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.hidden = true, action ? 8000 : 2200);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+  catch {
+    const a = document.createElement('textarea');
+    a.value = text; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    a.remove(); toast(t(ok ? 'copied' : 'copyFail'));
+  }
+}
+
+const HINT = /code|otp|verif|passcode|\bpin\b|confirm|كود|رمز|تحقق|تفعيل|تأكيد/i;
+function findCode(text) {
+  text = (text || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/https?:\/\/\S+/g, ' ');
+  if (!HINT.test(text)) return null;
+  let best = null, score = Infinity;
+  for (const m of text.matchAll(/(?<![\w+.\-\/])(?:[A-Z]{1,3}-)?(\d{3}[- ]\d{3}|\d{4,8})(?![\w\-\/])/g)) {
+    if (/^(19|20)\d\d$/.test(m[1])) continue;
+    for (const h of text.matchAll(new RegExp(HINT.source, 'gi'))) {
+      const s = Math.abs(m.index - h.index);
+      if (s < score && s < 160) { score = s; best = m[1].replace(/[- ]/g, ''); }
+    }
+  }
+  return best;
+}
+const clean = html => { const d = new DOMParser().parseFromString(html || '', 'text/html');
+  d.querySelectorAll('script,iframe,object,embed,form,base,link,meta,svg').forEach(e => e.remove()); return d; };
+const bodyText = m => { if (m.text) return m.text; const d = clean(m.html); d.querySelectorAll('style').forEach(e => e.remove());
+  d.querySelectorAll('br,p,div,td,tr,h1,h2,h3').forEach(e => e.append(' ')); return d.body.textContent; };
+
+async function scanCode() {
+  const m = messages[0];
+  if (!m || tried.has(m.id)) return;
+  tried.add(m.id);
+  const key = box.key, from = m.from_name || m.from || '';
+  let v = findCode((m.subject || '') + ' \n ' + (m.preview || ''));
+  if (!v) { try { const f = await provider.read(key, m.id); v = findCode((f.subject || '') + ' \n ' + bodyText(f)); } catch {} }
+  if (v && box.key === key && messages.some(x => x.id === m.id)) { code = { value: v, from, id: m.id }; render(); }
+}
+
+function schedule(sec) {
+  clearTimeout(timer);
+  if (document.hidden) return;
+  const age = (Date.now() - since) / 60000;
+  timer = setTimeout(check, 1000 * (sec || (age < 3 ? 6 : age < 10 ? 15 : 45)));   // توفير الحد اليومي
+}
+async function check() {
+  clearTimeout(timer);
+  if (!box) { box = provider.newBox(); store.set('box', box); }
+  const key = box.key;
+  let wait = 0;
+  $('refresh').disabled = true;
+  try {
+    const r = await provider.list(key);
+    if (box.key !== key) return;
+    box.show = r.show; store.set('box', box);
+    messages = r.messages; checkedAt = new Date(); errKind = null;
+    if (code && !messages.some(m => m.id === code.id)) code = null;
+    render(); scanCode();
+  } catch (e) {
+    if (box.key !== key) return;
+    errKind = e.kind || 'eOther';
+    wait = e.kind === 'eDay' ? 3600 : e.wait || 30;
+    render();
+  } finally {
+    if (box.key === key) { $('refresh').disabled = false; schedule(wait); }
+  }
+}
+function useBox(b) {
+  box = b; store.set('box', b);
+  messages = []; code = null; errKind = null; checkedAt = null; since = Date.now(); tried.clear();
+  closeMessage(); render(); check();
+}
+
+function closeMessage() { open = null; $('msg').hidden = true; $('inbox').hidden = false; $('frame').srcdoc = ''; }
+async function openMessage(m) {
+  open = { m, full: null, images: false, err: null };
+  const mine = open;
+  read.add(m.id); store.set('read', [...read].slice(-200));
+  $('inbox').hidden = true; $('msg').hidden = false;
+  paintMessage(); render();
+  $('back').focus({ preventScroll: true });
+  $('msg').scrollIntoView({ block: 'start' });
+  try { mine.full = await provider.read(box.key, m.id); } catch (e) { mine.err = e.kind || 'eOther'; }
+  if (open === mine) paintMessage();
+}
+function paintMessage() {
+  const { m, full, images, err } = open;
+  $('mSub').textContent = m.subject || t('noSub'); $('mSub').dir = 'auto';
+  $('mMeta').textContent = [m.from_name, m.from, when(m.date)].filter(Boolean).join(' · ');
+  $('plain').hidden = $('frame').hidden = $('imgs').hidden = $('att').hidden = true;
+  if (!full) { $('plain').hidden = false; $('plain').textContent = t(err || 'loading'); return; }
+  if (full.html) {
+    const d = clean(full.html);
+    const hasImg = /<img|background|url\(/i.test(full.html);
+    const css = [...d.querySelectorAll('head style')].map(s => s.outerHTML).join('');
+    $('frame').title = m.subject || t('noSub');
+    $('frame').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:' + (images ? ' https:' : '') + '"><base target="_blank">' +
+      '<style>body{margin:14px;font:16px/1.7 system-ui,Tahoma,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>' + css + '<div dir="auto">' + d.body.innerHTML + '</div>';
+    $('frame').hidden = false;
+    $('imgs').hidden = images || !hasImg;
+  } else {
+    $('plain').hidden = false; $('plain').dir = 'auto';
+    $('plain').textContent = full.text || t('noBody');
+  }
+  if (Array.isArray(full.attachments) && full.attachments.length) {
+    $('att').hidden = false;
+    $('att').textContent = t('att') + ' ' + full.attachments.map(a => a.filename || '?').join('، ');
+  }
+}
+const drop = ids => { messages = messages.filter(m => !ids.includes(m.id)); if (code && ids.includes(code.id)) code = null; };
+
+$('copy').onclick = () => { since = Date.now(); copy(box.show); schedule(); };
+$('copyCode').onclick = () => copy(code.value);
+$('refresh').onclick = () => { since = Date.now(); check(); };
+$('fresh').onclick = () => {
+  prev = box?.show ? box : null;
+  useBox(provider.newBox());
+  toast(t('replaced'), prev && t('undo'), () => useBox(prev));
+};
+$('back').onclick = () => { closeMessage(); render(); };
+$('imgs').onclick = () => { open.images = true; paintMessage(); };
+$('del').onclick = async () => {
+  const id = open.m.id;
+  $('del').disabled = true;
+  try { await provider.remove(box.key, id); drop([id]); closeMessage(); render(); toast(t('deleted')); }
+  catch (e) { toast(t(e.kind || 'eOther')); }
+  $('del').disabled = false;
+};
+$('wipe').onclick = async () => {
+  if (!confirm(t('confirmWipe'))) return;
+  $('wipe').disabled = true;
+  const key = box.key, done = [];
+  try { for (const m of [...messages]) { await provider.remove(key, m.id); done.push(m.id); } toast(t('deleted')); }
+  catch (e) { toast(t(e.kind || 'eOther')); }
+  if (box.key === key) { drop(done); render(); }
+  $('wipe').disabled = false;
+};
+$('lang').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; store.set('lang', L); applyLang(); };
+document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : check());
+
+applyLang();
+check();
+</script>
+</body>
+</html>
