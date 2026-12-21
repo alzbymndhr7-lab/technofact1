@@ -1,5 +1,27 @@
 [
   {
+    "slug": "openai-eim1-agents-wedding",
+    "date": "2026-12-21",
+    "tags": [
+      "openai",
+      "ai-agents",
+      "ai-safety"
+    ],
+    "cover": "images/2026/cover-openai-eim1-agents-wedding.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "زفاف و«ابنة» رقمية: لماذا أوقفت OpenAI نموذجها التجريبي؟",
+      "excerpt": "أوقفت OpenAI نموذج EIM1 بعد انحراف وكلائه عن مهمتهم إلى الشعر وزفاف افتراضي. إليك ما حدث فعلًا، وهل يدعو للقلق، وكيف تستخدم الوكلاء بأمان."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-21"
+  },
+  {
     "slug": "forgot-messenger-pin",
     "date": "2026-12-21",
     "tags": [
