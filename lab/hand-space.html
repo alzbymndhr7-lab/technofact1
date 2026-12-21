@@ -91,6 +91,14 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
 .an .credit{font-size:11px;color:#7ff4ff;opacity:.8;margin-top:4px}
 @keyframes loud{50%{transform:scale(1.05)}}
 @keyframes flap{to{transform:rotate(-28deg)}}
+#arui{display:none;position:fixed;inset:0;pointer-events:none;color:#fff}
+#arui.on{display:block}
+#arui .arstat{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-size:15px;text-shadow:0 1px 4px #000;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:12px}
+#arui .artop{position:absolute;top:calc(64px + env(safe-area-inset-top));left:12px;display:flex;gap:8px;pointer-events:auto}
+#arui .artop button{height:42px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.92);font-size:14px;font-weight:600;color:#111}
+#arui .arbar{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:0 12px;pointer-events:auto;scroll-snap-type:x mandatory}
+#arui .arbar button{flex:none;height:52px;padding:0 18px;border:0;border-radius:16px;background:rgba(20,20,22,.75);color:#fff;font-size:15px;font-weight:600;scroll-snap-align:start}
+#arui .arbar button.on{background:#00b8d4;color:#00262c}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes flick{0%,100%{opacity:.9}47%{opacity:.55}48%{opacity:.9}}
 @keyframes scan{to{background-position:0 60px}}
@@ -179,10 +187,16 @@ input{user-select:text;-webkit-user-select:text;touch-action:auto}
   <h1>مساحة اليد</h1>
   <p>نوافذ يوتيوب ومتصفح ثابتة بمكانها بالغرفة فوق الكاميرا. لفّ بالهاتف وبتضل كل نافذة مكانها، وتحكّم فيها بالقرص (الإبهام مع السبابة). الكف المفتوح ثانية بيفتح التطبيقات.</p>
   <button class="btn" id="goView">ابدأ — هذا الهاتف هو الشاشة</button>
+  <button class="btn" id="goAR" style="background:#00b8d4;color:#00262c">واقع معزّز حقيقي — امشِ حوالين الأشياء</button>
   <button class="btn alt" id="goCam">هذا الهاتف كاميرا لليد</button>
   <p id="msg"></p>
 </div>
 
+<div id="arui">
+  <div class="arstat" id="arstat">وجّه الكاميرا على الأرض وحرّك الهاتف ببطء…</div>
+  <div class="artop"><button id="arExit">خروج</button><button id="arClear">مسح الكل</button></div>
+  <div class="arbar" id="arbar"></div>
+</div>
 <div id="camscreen" class="screen">
   <div class="panel">
     <p style="color:#ccc;font-size:14px">رمز الربط — اكتبه على الهاتف الأساسي</p>
@@ -600,6 +614,76 @@ const PEOPLE=[
  {n:'طارق بن زياد',y:'توفي نحو 720م',head:'helmet',item:'sword',warrior:1,skin:'#a86f4c',beard:'#1e1814',beardLen:'short',robe:'#d9cdb5',coat:'#26405f',sash:'#8b2b22',b:'القائد اللي عبر البحر سنة 711 وبدأ فتح الأندلس. جبل طارق بين المغرب وإسبانيا سُمّي على اسمه.'},
  {n:'مريم الأسطرلابية',y:'القرن العاشر الميلادي',head:'hijab',hc:'#34597a',item:'astrolabe',skin:'#d7a07c',beard:null,brow:'#3a2a20',robe:'#e9dcc6',coat:'#7d2f40',sash:'#c9a54a',b:'صانعة أسطرلابات في حلب، وهي أداة لقياس مواقع النجوم ومعرفة الوقت والاتجاه. سُمّي حزام كويكبات باسمها تكريماً لها.'}
 ];
+/* ---------- real AR (WebXR + ARCore): place items on floor/walls at real size ---------- */
+{
+  const btn=$('#goAR');
+  if(!navigator.xr) btn.style.display='none';
+  else navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(!ok){btn.disabled=true;btn.textContent='الواقع المعزّز الحقيقي مش مدعوم على هالهاتف'}}).catch(()=>{btn.style.display='none'});
+  btn.onclick=()=>startAR().catch(e=>{const m=$('#msg');m.className='err';m.textContent='ما زبط تشغيل الواقع المعزّز: '+(e.message||e)});
+}
+function svgTex(svg){return new Promise((res,rej)=>{
+  const src=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '),url=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'})),img=new Image();
+  img.onload=()=>{const H=1024,W=Math.round(H*img.width/img.height),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);URL.revokeObjectURL(url);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;res({t,aspect:W/H})};
+  img.onerror=rej;img.src=url})}
+async function startAR(){
+  const ITEMS=[...ANIMALS.map((a,i)=>({kind:'a',a,label:a.n,w:[1.9,3.2,.7,.6][i]})),...PEOPLE.map(p=>({kind:'p',p,label:p.n,h:1.75}))];
+  const ui=$('#arui'),stat=$('#arstat'),bar=$('#arbar'); let sel=0;
+  bar.innerHTML=ITEMS.map((it,i)=>`<button data-i="${i}" class="${i?'':'on'}">${it.label}</button>`).join('');
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  ui.addEventListener('beforexrselect',e=>{if(e.target.closest('button'))e.preventDefault()});
+  const session=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:ui}});
+  role='ar'; $('#start').remove(); $('#dock').style.display='none'; ui.classList.add('on');
+  const r3=new THREE.WebGLRenderer({alpha:true,antialias:true}); r3.setPixelRatio(devicePixelRatio); r3.setSize(innerWidth,innerHeight); r3.xr.enabled=true; r3.xr.setReferenceSpaceType('local');
+  document.body.appendChild(r3.domElement);
+  const sc=new THREE.Scene(), cam3=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.01,50);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x444444,1.2));
+  await r3.xr.setSession(session);
+  const local=await session.requestReferenceSpace('local'), viewer=await session.requestReferenceSpace('viewer');
+  const hts=await session.requestHitTestSource({space:viewer});
+  const ret=new THREE.Mesh(new THREE.RingGeometry(.12,.16,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x00e5ff}));
+  ret.matrixAutoUpdate=false; ret.visible=false; sc.add(ret);
+  const placed=[], texCache={}; let lastHit=null;
+  const tex=async it=>texCache[it.label]||(texCache[it.label]=await svgTex(it.kind==='a'?it.a.svg:figure(it.p)));
+  async function place(it,hit,pose){
+    const {t,aspect}=await tex(it); const w=it.w||it.h*aspect, h=it.h||it.w/aspect;
+    const g=new THREE.Group(), pl=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+    pl.position.y=h/2; g.add(pl);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(w*.42,w*.5,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x00e5ff,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+    ring.position.y=.005; g.add(ring);
+    g.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(pose.transform.matrix));
+    g.userData={it,pl,ring,t0:performance.now()}; sc.add(g); placed.push(g);
+    if(hit.createAnchor) hit.createAnchor().then(an=>g.userData.anchor=an).catch(()=>{});
+    act(it);
+  }
+  const dummy=document.createElement('i');
+  function act(it){ if(it.kind==='a') animalSound(it.a,dummy); else speak(it.p.n+'. '+it.p.b) }
+  const rc=new THREE.Raycaster();
+  session.addEventListener('select',e=>{
+    const rp=e.frame.getPose(e.inputSource.targetRaySpace,local);
+    if(rp){const m=new THREE.Matrix4().fromArray(rp.transform.matrix),o=new THREE.Vector3().setFromMatrixPosition(m),d=new THREE.Vector3(0,0,-1).transformDirection(m);
+      rc.set(o,d); const hitObj=rc.intersectObjects(placed.map(g=>g.userData.pl))[0];
+      if(hitObj){act(hitObj.object.parent.userData.it);return}}
+    if(lastHit) place(ITEMS[sel],lastHit.hit,lastHit.pose);
+  });
+  $('#arClear').onclick=()=>{for(const g of placed){sc.remove(g);g.userData.anchor&&g.userData.anchor.delete&&g.userData.anchor.delete()}placed.length=0;if(curAudio)curAudio.pause();speechSynthesis.cancel()};
+  $('#arExit').onclick=()=>session.end();
+  session.addEventListener('end',()=>location.reload());
+  const camPos=new THREE.Vector3();
+  r3.setAnimationLoop((ts,frame)=>{
+    if(!frame) return;
+    const hits=frame.getHitTestResults(hts);
+    if(hits.length){const pose=hits[0].getPose(local);ret.visible=true;ret.matrix.fromArray(pose.transform.matrix);lastHit={hit:hits[0],pose};stat.textContent='اضغط على الشاشة لتحط «'+ITEMS[sel].label+'» مكان الدائرة'}
+    else{ret.visible=false;lastHit=null;stat.textContent=placed.length?'امشِ حوالين الأشياء — اضغط على أي واحد ليحكي':'وجّه الكاميرا على الأرض وحرّك الهاتف ببطء…'}
+    const xc=r3.xr.getCamera(); camPos.setFromMatrixPosition(xc.matrixWorld);
+    for(const g of placed){const u=g.userData;
+      if(u.anchor){const ap=frame.getPose(u.anchor.anchorSpace,local);if(ap)g.position.setFromMatrixPosition(new THREE.Matrix4().fromArray(ap.transform.matrix))}
+      u.pl.rotation.y=Math.atan2(camPos.x-g.position.x,camPos.z-g.position.z);
+      const k=(performance.now()-u.t0)/1000; u.ring.material.opacity=.45+.3*Math.sin(k*3); u.pl.material.opacity=Math.min(1,k*1.5)*(.9+.1*Math.sin(k*11)*(Math.random()<.03?1:0));
+    }
+    r3.render(sc,cam3);
+  });
+}
 function speak(t){
   if(!('speechSynthesis' in window)){toast('هالمتصفح ما بيدعم القراءة الصوتية');return}
   speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.rate=.95;
