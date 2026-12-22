@@ -1,5 +1,28 @@
 [
   {
+    "slug": "find-connected-wifi-password",
+    "date": "2026-12-22",
+    "tags": [
+      "wifi",
+      "android",
+      "iphone",
+      "windows"
+    ],
+    "cover": "images/2026/cover-find-connected-wifi-password.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف أعرف كلمة سر الواي فاي المتصل به؟ لكل الأجهزة",
+      "excerpt": "كيف اعرف كلمة سر الواي فاي المتصل به؟ اعرضها من إعدادات الآيفون أو الأندرويد أو ويندوز أو الماك في دقيقة ودون أي تطبيق."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-22"
+  },
+  {
     "slug": "ftc-sues-roblox-child-safety",
     "date": "2026-12-22",
     "tags": [
