@@ -224,3 +224,4 @@ html[data-pg=acad] footer{background:none}
 @media(min-width:861px) and (max-width:1180px){.n-sl>img{object-position:42% 50%!important;-webkit-mask:linear-gradient(90deg,transparent 6%,#0005 24%,#000 42%)!important;mask:linear-gradient(90deg,transparent 6%,#0005 24%,#000 42%)!important}}
 [dir=ltr] :is(.n-tx h2,.n-tx p,.n-cb h3,.n-pk b,.n-pop a){unicode-bidi:plaintext}
 @media(max-width:1440px){[dir=ltr] .n-nav .o{display:none}}
+html[data-pg=quiz] :is(#first .av,#pv){background:#fff;color:#12133a}
