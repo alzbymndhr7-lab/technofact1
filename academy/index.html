@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html data-pg="acad" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -35,8 +35,11 @@ h1,h2,h3,.h{font-family:var(--h);letter-spacing:0}
 .btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--a) 55%,transparent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="../assets/neo-art.js?v=1"></script><script src="../assets/neo.js?v=1"></script>
+<link rel="stylesheet" href="../assets/neo.css?v=1">
 </head>
 <body>
+<div class="nx" id="neo-top"></div><script>Neo.top()</script>
 <style>
 .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar .wrap{display:flex;align-items:center;gap:12px;height:62px}

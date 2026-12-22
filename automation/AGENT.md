@@ -104,3 +104,11 @@ you may link the relevant tool inline once. Never invent other tool URLs.
 - Never edit `admin.html`, `index.html`, `data/settings.json` or other posts.
 - Never publish anything that gives hacking/attack instructions — only defence and safety.
 - Never publish if the article is unfinished or you could not verify a news story: skip the run and say why.
+
+## Site design (since 2026-12-23)
+
+- The look is one shared layer: `assets/neo.css` (colours, header, cards), `assets/neo.js` (header, search, dark/light mode) and
+  `assets/neo-art.js` (category + card picture per article, pictures in `assets/neo/`). Dark blue/violet is the default mode.
+- The owner asked for this design on every page. Do not go back to the navy-and-white theme.
+- A new page needs `<html data-pg="tools">` (or info/order/…), the three files in `<head>`, and
+  `<div class="nx" id="neo-top"></div><script>Neo.top()</script>` right after `<body>`. Copy any tool page as a model.

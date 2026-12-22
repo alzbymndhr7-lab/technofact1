@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html data-pg="home" lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://giscus.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://abacus.jasoncameron.dev https://giscus.app https://buttondown.com https://api.buttondown.com https://api.buttondown.email https://api.pwnedpasswords.com; frame-src https://giscus.app https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' https://buttondown.com https://buttondown.email; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
@@ -25,7 +25,7 @@
 <!--/OG-->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="images/og/icon-192.png">
-<meta name="theme-color" content="#14284b">
+<meta name="theme-color" content="#030617">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -634,8 +634,12 @@ body .as-fab{display:none} /* opened from the + menu */
 div.card .cover img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.25) brightness(.92)}
 @media(max-width:760px){.grid.g3{grid-template-columns:minmax(0,1fr);gap:0}.lead .btn{display:none}.logo .mk{width:auto}}
 </style>
+<script src="assets/neo-art.js?v=1"></script><script src="assets/neo.js?v=1"></script>
+<link rel="stylesheet" href="assets/neo.css?v=1">
 </head>
 <body>
+<div class="nx" id="neo-top"></div>
+<div class="nx n-w"><div class="n-tk"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-bolt"/></svg><span id="n-tkl">آخر الأخبار</span></strong><div class="n-tv"><div class="n-tr" id="liveTicker"></div></div></div></div>
 <div id="progress"></div>
 
 <header class="top">
@@ -681,7 +685,7 @@ div.card .cover img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.25) bri
 
 <div class="tickbar"><div class="wrap tick">
   <span class="tk-l"><i></i><span data-t="tick_l"></span></span>
-  <div class="tk-v" id="liveTicker" aria-live="polite"></div>
+  <div class="tk-v"></div>
   <div class="tk-s" id="tickSoc"></div>
 </div></div>
 
@@ -1307,7 +1311,9 @@ const t=k=>T[S.lang][k]||k;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 S.lang=store.get('tf-lang')||((navigator.language||'ar').startsWith('ar')?'ar':'en');
-S.theme=store.get('tf-mode')||'light';
+S.theme=Neo.mode();
+Neo.i18n=()=>$('#langBtn').click();
+document.addEventListener('neo-mode',e=>{S.theme=e.detail;applyChrome()});
 
 const SOC_LONG={facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',github:'GitHub',telegram:'Telegram',whatsapp:'WhatsApp'};
 const SOC_SHORT={facebook:'Facebook',instagram:'Instagram',x:'X',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',github:'GitHub',telegram:'Telegram',whatsapp:'WhatsApp'};
@@ -1356,6 +1362,7 @@ function applyChrome(){
   html.lang=S.lang; html.dir=S.lang==='ar'?'rtl':'ltr'; html.dataset.theme=S.theme;
   $('#langBtn').textContent=S.lang==='ar'?'EN':'ع';
   $('#themeBtn').textContent=S.theme==='dark'?'☀':'☾';
+  Neo.top(); $('#n-tkl').textContent=LL('آخر الأخبار','Latest news');
   const nm=S.settings['name_'+S.lang]||S.settings.name_en||'Techno Fact';
   $('#siteName').textContent=nm; $('#footName').textContent=nm; $('#siteSub').textContent=t('site_sub');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -1383,25 +1390,52 @@ function projCard(p){
 function tagCounts(){ const m={}; published().forEach(p=>(p.tags||[]).forEach(x=>m[x]=(m[x]||0)+1)); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
 
 let typer=null;
+/* home page: slider, filters, cards, sidebar (styles in assets/neo.css) */
+const HERO_ART=['hero-robot','hero-laptop','hero-robot2'];
+let heroTimer=null;
+function featuredPosts(ps){
+  const pick=[...ps.filter(p=>p.featured),...ps.filter(p=>NeoArt.cat(p)==='ai'),...ps];
+  return [...new Set(pick)].slice(0,3);
+}
+function sidePick(p,note){
+  return `<a class="n-pk" href="p/${esc(p.slug)}/"><img src="assets/neo/${S.art[p.slug]}.webp" alt=""><span><b>${esc(tr(p,'title'))}</b><small>${note||Neo.catName(NeoArt.cat(p))}</small></span></a>`;
+}
 function home(){
-  const ps=published(), feat=ps.find(p=>p.featured)||ps[0], rest=ps.filter(p=>p!==feat).slice(0,8);
-  const tags=tagCounts(), projs=[...S.projects].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).slice(0,3);
-  const nm=S.settings['name_'+S.lang]||'Techno Fact';
-  return `<div class="wrap">
-  <h1 class="sr">${esc(nm)}: ${t('site_sub')}</h1>
-  ${feat?`<a class="lead" href="p/${esc(feat.slug)}/"><div><span class="k">${t('latest_badge')}${catOf(feat)?' · '+esc(catOf(feat)):''}</span>
-    <h2>${esc(tr(feat,'title'))}</h2><p>${esc(tr(feat,'excerpt'))}</p><div class="m">${metaLine(feat)}</div>
-    <span class="btn pri">${t('read')}</span></div><div class="cover">${coverHTML(feat)}</div></a>`:''}
-  ${!ps.length?`<div class="empty">${t(S.posts.length?'no_posts':'setup')}</div>`:''}
-  ${rest.length?`<section class="blk hl"><div class="sh"><h2>${t('latest')}</h2><a class="more" href="#blog">${t('all_posts')} ${S.lang==='ar'?'←':'→'}</a></div>
-    <div class="grid">${rest.map(p=>postCard(p)).join('')}</div></section>`:''}
-  ${projs.length?`<section class="blk"><div class="sh"><h2>${t('projects')}</h2><a class="more" href="#projects">${t('my_projects')} ${S.lang==='ar'?'←':'→'}</a></div>
-    <div class="grid g3">${projs.map(projCard).join('')}</div></section>`:''}
-  <section class="blk hide-empty" id="popSec" style="display:none"><div class="sh"><h2>${t('popular')}</h2></div><div class="grid" id="popGrid"></div></section>
-  ${tags.length?`<section class="blk"><div class="sh"><h2>${t('topics')}</h2></div>
-    <div class="topics">${tags.slice(0,20).map(([k,n])=>`<a href="#tag-${encodeURIComponent(k)}">#${esc(k)}<sup>${n}</sup></a>`).join('')}</div></section>`:''}
-  ${newsBox()}
-  </div>`;
+  const ps=published(), nm=S.settings['name_'+S.lang]||'Techno Fact', so=S.settings.social||{};
+  if(!ps.length) return `<div class="wrap"><div class="empty">${t(S.posts.length?'no_posts':'setup')}</div></div>`;
+  S.art=NeoArt.assign(ps);
+  const feat=featuredPosts(ps), older=ps.slice(8), day=Math.floor(Date.now()/864e5);
+  const picks=(older.length>2?[0,1,2].map(i=>older[(day*3+i)%older.length]):ps.slice(0,3));
+  const quick=[['tools/temp-mail/','mail',LL('بريد مؤقت','Temp mail')],['academy/','cap',LL('الأكاديمية','Academy')],['tools/','tool',LL('الأدوات','Tools')],['order/','code',LL('اطلب موقعك','Get a website')]];
+  const cols={instagram:'linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)',facebook:'#1877f2',tiktok:'#000',whatsapp:'#1faa53',youtube:'#f03',x:'#000',linkedin:'#0a66c2',telegram:'#229ed9',github:'#24292f'};
+  const soc={tiktok:'https://www.tiktok.com/@technofact.jo',...Object.fromEntries(Object.entries(so).filter(([,v])=>v))};
+  return `<div class="wrap nx"><h1 class="sr">${esc(nm)}: ${t('site_sub')}</h1><div class="n-main">
+  <div>
+    <section class="n-hero" id="nHero" aria-label="${LL('مقالات مميزة','Featured articles')}">${feat.map((p,i)=>`<div class="n-sl${i?'':' on'}"><img src="assets/neo/${HERO_ART[i]}.webp" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}><div class="n-tx"><span class="n-bd"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ni-star"/></svg>${t('featured')}</span><h2>${esc(tr(p,'title'))}</h2><p>${esc(tr(p,'excerpt'))}</p>${Neo.meta(p)}<a class="n-g" href="p/${esc(p.slug)}/">${LL('اقرأ المقال كاملًا','Read the article')} ${Neo.ic(S.lang==='ar'?'arr':'rt')}</a></div></div>`).join('')}
+      <div class="n-ct"><button id="nPv" aria-label="${LL('المقال التالي','Previous article')}">${Neo.ic('lf')}</button><div class="n-dt" id="nDt">${feat.map((_,i)=>`<button aria-label="${i+1}" aria-current="${!i}"></button>`).join('')}</div><button id="nNx" aria-label="${LL('المقال السابق','Next article')}">${Neo.ic('rt')}</button></div></section>
+    <div class="n-hd"><h2>${Neo.ic('lay','width:30px;height:30px')}${t('latest')}</h2><div class="n-fl" id="nFl">${[['',t('all')],...Object.keys(NeoArt.names).map(k=>[k,Neo.catName(k)])].map(([k,n])=>`<button data-c="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div></div>
+    <div class="n-cards" id="nCards"></div>
+    <button class="n-g n-more" id="nMore">${LL('عرض المزيد','Show more')}</button>
+  </div>
+  <div class="n-aside">
+    <section class="n-bx" id="nPick"><h2>${Neo.ic('fire','fill:currentColor')}<span>${LL('اخترنا لك','Picked for you')}</span></h2><div>${picks.map(p=>sidePick(p)).join('')}</div></section>
+    <section class="n-bx"><h2>${Neo.ic('tool')}${LL('وصول سريع','Quick access')}</h2><div class="n-tg">${quick.map(([u,i,n])=>`<a href="${u}">${Neo.ic(i)}${n}</a>`).join('')}</div></section>
+    ${newsBox()}
+    <section class="n-bx"><h2>${Neo.ic('ppl')}${LL('تابعنا','Follow us')}</h2><div class="n-so">${['instagram','facebook','tiktok','youtube','whatsapp','x','linkedin','telegram','github'].filter(k=>soc[k]).map(k=>`<a href="${esc(socUrl(k,soc[k]))}" target="_blank" rel="noopener" aria-label="${SOC_LONG[k]}" style="background:${cols[k]}">${SOC_ICON[k]}</a>`).join('')}</div></section>
+  </div></div></div>`;
+}
+function bindHome(){
+  const hero=$('#nHero'); if(!hero) return;
+  const sl=[...hero.querySelectorAll('.n-sl')], dt=[...$('#nDt').children], still=matchMedia('(prefers-reduced-motion:reduce)').matches; let cur=0, cat='', n=0;
+  const go=i=>{ cur=(i+sl.length)%sl.length; sl.forEach((e,k)=>e.classList.toggle('on',k===cur)); dt.forEach((e,k)=>e.setAttribute('aria-current',k===cur)); };
+  const arm=()=>{ clearInterval(heroTimer); if(!still) heroTimer=setInterval(()=>{ if(!hero.isConnected) return clearInterval(heroTimer); if(!document.hidden&&!hero.matches(':hover,:focus-within')) go(cur+1); },7000); };
+  const dir=S.lang==='ar'?1:-1;
+  $('#nPv').onclick=()=>{go(cur+dir);arm()}; $('#nNx').onclick=()=>{go(cur-dir);arm()}; dt.forEach((e,k)=>e.onclick=()=>{go(k);arm()}); arm();
+  const step=()=>innerWidth>1500||innerWidth<1181?8:9; n=step();
+  const draw=()=>{ const l=published().filter(p=>!cat||NeoArt.cat(p)===cat); $('#nCards').innerHTML=l.slice(0,n).map(p=>Neo.card(p,S.art)).join(''); $('#nMore').hidden=l.length<=n; };
+  $('#nMore').onclick=()=>{ n+=step(); draw(); };
+  $('#nFl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; n=step(); [...$('#nFl').children].forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(); };
+  draw();
 }
 function runTerm(){
   const el=$('#term'); if(!el) return; clearTimeout(typer);
@@ -1424,9 +1458,9 @@ function runTerm(){
 function newsBox(){
   const u=(S.settings.newsletter||'').trim(); if(!u) return '';
   const action=/^https?:/.test(u)?u:`https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(u)}`;
-  return `<div class="news fade"><h3>✉ ${t('news_t')}</h3><p>${t('news_p')}</p>
-  <form action="${esc(action)}" method="post" target="_blank"><input type="email" name="email" required placeholder="${t('email_ph')}"><input type="hidden" name="embed" value="1">
-  <button class="btn pri" type="submit">${t('news_btn')}</button></form></div>`;
+  return `<section class="n-bx"><h2>${Neo.ic('mail')}${t('news_t')}</h2><p>${t('news_p')}</p>
+  <form action="${esc(action)}" method="post" target="_blank"><input id="nlMail" type="email" name="email" required placeholder="${t('email_ph')}" aria-label="${t('email_ph')}"><input type="hidden" name="embed" value="1">
+  <button class="n-g" type="submit">${t('news_btn')} ${Neo.ic('send')}</button></form></section>`;
 }
 function authorBox(){
   const s=S.settings, name=s.author_name||s['name_'+S.lang]||''; if(!name) return '';
@@ -1438,9 +1472,9 @@ async function loadPopular(){
   if(!featOn('views')) return; const ps=published().slice(0,30); if(ps.length<2) return;
   const vals=await Promise.all(ps.map(p=>counter('p-'+p.slug,false)));
   const top=ps.map((p,i)=>({p,v:vals[i]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
-  const sec=$('#popSec'); if(!sec||!top.length) return;
-  $('#popGrid').innerHTML=top.map(x=>postCard(x.p,`${fmtN(x.v)} ${t('views')}`)).join('');
-  sec.style.display='';
+  const box=$('#nPick'); if(!box||top.length<3) return;
+  box.querySelector('h2 span').textContent=t('popular');
+  box.lastElementChild.innerHTML=top.map(x=>sidePick(x.p,`${fmtN(x.v)} ${t('views')}`)).join('');
 }
 function loadComments(slug){
   const c=S.settings.comments||{}; const box=$('#comments');
@@ -1455,13 +1489,14 @@ function blog(){
   return `<div class="wrap"><div class="ph fade"><h1>${t('nav_blog')}</h1><p>${t('blog_sub')}</p></div>
   <div class="filters"><label class="search"><span class="mono" style="color:var(--a)">⌕</span><input id="q" placeholder="${t('search')}" value="${esc(S.q)}"></label>
   <div class="chips"><button class="chip ${!S.tag?'on':''}" data-tag="">${t('all')}</button>${tags.map(([k])=>`<button class="chip ${S.tag===k?'on':''}" data-tag="${esc(k)}">#${esc(k)}</button>`).join('')}</div></div>
-  <div class="grid" id="bgrid"></div></div>`;
+  <div class="n-cards nx" id="bgrid"></div></div>`;
 }
 function renderBlogGrid(){
   const q=S.q.trim().toLowerCase();
   const ps=published().filter(p=>(!S.tag||(p.tags||[]).includes(S.tag)) &&
     (!q||[p.ar?.title,p.en?.title,p.ar?.excerpt,p.en?.excerpt,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
-  $('#bgrid').innerHTML= ps.length? ps.map(p=>postCard(p)).join('') : `<div class="empty" style="grid-column:1/-1">${t('no_results')}</div>`;
+  S.art=S.art||NeoArt.assign(published());
+  $('#bgrid').innerHTML= ps.length? ps.map(p=>Neo.card(p,S.art)).join('') : `<div class="empty" style="grid-column:1/-1">${t('no_results')}</div>`;
 }
 
 async function post(slug){
@@ -1557,8 +1592,9 @@ function route(){
   else if(h==='projects') app.innerHTML=projects();
   else if(h==='about') app.innerHTML=about();
   else if(h==='office'){ app.innerHTML=office(); startOffice(); }
-  else if(h==='home'){ app.innerHTML=home(); loadPopular(); }
+  else if(h==='home'){ app.innerHTML=home(); bindHome(); loadPopular(); }
   else notFound();
+  Neo.top();
   document.querySelectorAll('.links a,.side-m a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
   if(!h.startsWith('post-')) window.scrollTo(0,0);
 }
@@ -1577,7 +1613,7 @@ window.addEventListener('scroll',()=>{
   document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===cur));
 },{passive:true});
 $('#langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';store.set('tf-lang',S.lang);applyChrome();route()};
-$('#themeBtn').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';store.set('tf-mode',S.theme);applyChrome()};
+$('#themeBtn').onclick=()=>Neo.setMode(S.theme==='dark'?'light':'dark');
 $('#burger').onclick=()=>$('#side').showModal();
 $('#sideX').onclick=()=>$('#side').close();
 $('#side').addEventListener('click',e=>{ if(e.target===e.currentTarget||e.target.closest('a')) e.currentTarget.close(); });
@@ -1605,7 +1641,7 @@ $('#yr').textContent=new Date().getFullYear();
   $('#qmAsk').onclick=()=>document.querySelector('.as-fab')?.click();
 })();
 </script>
-<script src="assets/live-news.js?v=20261206a" defer></script>
+<script src="assets/live-news.js?v=20261223a" defer></script>
 <script src="assets/assistant.js?v=20261122a" defer></script>
 </body>
 </html>

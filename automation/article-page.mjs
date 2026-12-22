@@ -2,6 +2,7 @@
 // Full article text is in the HTML itself (no redirect), so Google can index every article.
 // Used by automation/publish.mjs and automation/build-articles.mjs.
 import { marked } from './vendor/marked.esm.js';
+import '../assets/neo-art.js'; // sets globalThis.NeoArt (category + card picture)
 
 export const BASE = 'https://alzbymndhr7-lab.github.io/technofact1/';
 const xesc = (v) => String(v ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&#39;', '"': '&quot;' }[c]));
@@ -112,7 +113,7 @@ export function articlePageHTML(p, md, settings = {}, all = []) {
   };
   const enc = encodeURIComponent;
   return `<!DOCTYPE html>
-<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html data-pg="art" lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${xesc(title)} | ${xesc(site)}</title>
 <meta name="description" content="${xesc(desc)}">
 <link rel="canonical" href="${xesc(url)}">
@@ -136,9 +137,11 @@ ${tags.map((t) => `<meta property="article:tag" content="${xesc(t)}">`).join('\n
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script>try{if(localStorage.getItem('tf-mode')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>${CSS}</style>
+<script src="../../assets/neo-art.js?v=1"></script><script src="../../assets/neo.js?v=1"></script>
+<link rel="stylesheet" href="../../assets/neo.css?v=1">
 </head><body>
+<div class="nx" id="neo-top"></div><script>Neo.top()</script>
 <header><div class="wrap nav">
   <a class="logo" href="../../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
   <nav><a href="../">المقالات</a><a class="hide-s" href="../../academy/">الأكاديمية</a><a class="cta" href="../../order/">اطلب موقعك</a></nav>
@@ -172,10 +175,12 @@ export function articlesIndexHTML(posts, settings = {}) {
   const title = `كل المقالات | ${site}`;
   const desc = `جميع مقالات ${site}: شروحات تقنية، حماية الحسابات، وأخبار التقنية بالعربي.`;
   const list = [...posts].sort((a, b) => String(b.date).localeCompare(a.date));
+  const { NeoArt } = globalThis;
+  const art = NeoArt.assign(list);
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, inLanguage: 'ar',
     hasPart: list.map((p) => ({ '@type': 'BlogPosting', headline: p.ar?.title || p.en?.title || p.slug, url: BASE + `p/${p.slug}/`, datePublished: p.date })) };
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html data-pg="idx" lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${xesc(title)}</title>
 <meta name="description" content="${xesc(desc)}">
 <link rel="canonical" href="${xesc(url)}">
@@ -187,27 +192,22 @@ export function articlesIndexHTML(posts, settings = {}) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script>try{if(localStorage.getItem('tf-mode')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>${CSS}
 .idx-h{padding:34px 0 6px}.idx-h p{color:var(--mut);margin:0}
-.idx{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
-.idx li{border-bottom:1px solid var(--line)}
-.idx a{display:block;padding:15px 2px;text-decoration:none}
-.idx a:hover b{color:var(--a)}
-.idx b{display:block;font-weight:500;font-size:17.5px;line-height:1.6}
-.idx span{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
-.idx small{color:var(--mut);font-size:13px}
 </style>
+<script src="../assets/neo-art.js?v=1"></script><script src="../assets/neo.js?v=1"></script>
+<link rel="stylesheet" href="../assets/neo.css?v=1">
 </head><body>
+<div class="nx" id="neo-top"></div><script>Neo.top()</script>
 <header><div class="wrap nav">
   <a class="logo" href="../"><span class="mk">&lt;TF/&gt;</span>${xesc(site)}</a>
   <nav><a href="./">المقالات</a><a class="hide-s" href="../academy/">الأكاديمية</a><a class="cta" href="../order/">اطلب موقعك</a></nav>
 </div></header>
 <main class="wrap">
   <div class="idx-h"><div class="crumbs"><a href="../">الرئيسية</a> / المقالات</div><h1>كل المقالات</h1><p>${list.length} مقالة، من الأحدث إلى الأقدم.</p></div>
-  <ul class="idx">
-${list.map((p) => `    <li><a href="${xesc(p.slug)}/"><b>${xesc(p.ar?.title || p.en?.title || p.slug)}</b>${(p.ar?.excerpt || p.en?.excerpt) ? `<span>${xesc(p.ar?.excerpt || p.en?.excerpt)}</span>` : ''}<small>${xesc(fmtDate(p.date))}</small></a></li>`).join('\n')}
-  </ul>
+  <div class="n-cards">
+${list.map((p) => `    <a class="n-cd" href="${xesc(p.slug)}/"><div class="n-cv"><img src="../assets/neo/${art[p.slug]}.webp" alt="" loading="lazy" width="548" height="248"><span>${NeoArt.names[NeoArt.cat(p)][0]}</span></div><div class="n-cb"><h3>${xesc(p.ar?.title || p.en?.title || p.slug)}</h3>${(p.ar?.excerpt || p.en?.excerpt) ? `<p>${xesc(p.ar?.excerpt || p.en?.excerpt)}</p>` : ''}<div class="n-mt"><span>${xesc(fmtDate(p.date))}</span></div></div></a>`).join('\n')}
+  </div>
 </main>
 <footer><div class="wrap"><span>© ${new Date().getUTCFullYear()} ${xesc(site)}</span><span><a href="../">الرئيسية</a> · <a href="../order/">اطلب موقعك</a> · <a href="../about/">من نحن</a> · <a href="../contact/">اتصل بنا</a> · <a href="../privacy/">الخصوصية</a></span></div></footer>
 </body></html>
