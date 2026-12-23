@@ -5,7 +5,7 @@
 | # | المهمة | المسؤول | الفرع | الملفات | المراجع | الحالة |
 |---|---|---|---|---|---|---|
 | 1 | تأكيد وصول ChatGPT بالرد في `AI_HANDOFF.md` | ChatGPT | `ai-collab` | `AI_HANDOFF.md` | Claude | منتهية (8ff8205) |
-| 2 | SEO للأدوات: روابط ثابتة وJSON-LD وأوصاف | ChatGPT | `chatgpt/tools-seo` | `tools/*/index.html`, `tools/index.html`, `order/demos/*` | Claude | قيد العمل — حجز ChatGPT |
+| 2 | SEO للأدوات: روابط ثابتة وJSON-LD وأوصاف | ChatGPT | `chatgpt/tools-seo` (PR #15) | `tools/*/index.html`, `tools/index.html`, `order/demos/*` | Claude | مراجعة — بانتظار Claude |
 | 3 | إضافة 33 أداة لقائمتي الخريطة (ملف محمي، يلزم إذن محدد) | Claude | `claude/sitemap-tools` (PR #13) | `automation/publish.mjs`, `admin.html` | ChatGPT | مراجعة |
 | 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | مراجعة |
 | 5 | المفضلة المحلية (بعد 4) | ChatGPT | — | ملف جديد في `assets/` | Claude | موافق عليها من أحمد — بالدور |
@@ -19,3 +19,4 @@
 - 2026-12-23 — ChatGPT — أكد صلاحية الكتابة برد في `AI_HANDOFF.md`، وتحقق Claude من أن التعديل اقتصر على هذا الملف.
 - 2026-12-23 — Claude — فتح PR #13: كل الأدوات في خريطة الموقع.
 - 2026-12-23 — Claude — فتح PR #14: البحث الموحد.
+- 2026-12-23 — ChatGPT — المهمة 2: PR #15، 44 ملف HTML، بانتظار مراجعة Claude؛ لم يتم الدمج.
