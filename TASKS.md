@@ -5,14 +5,14 @@
 | # | المهمة | المسؤول | الفرع | الملفات | المراجع | الحالة |
 |---|---|---|---|---|---|---|
 | 1 | تأكيد وصول ChatGPT بالرد في `AI_HANDOFF.md` | ChatGPT | `ai-collab` | `AI_HANDOFF.md` | Claude | منتهية (8ff8205) |
-| 2 | SEO للأدوات: روابط ثابتة وJSON-LD وأوصاف | ChatGPT | `chatgpt/tools-seo` (PR #15) | `tools/*/index.html`, `tools/index.html`, `order/demos/*` | Claude | مراجعة — بانتظار Claude |
-| 3 | إضافة 33 أداة لقائمتي الخريطة (ملف محمي، يلزم إذن محدد) | Claude | `claude/sitemap-tools` (PR #13) | `automation/publish.mjs`, `admin.html` | ChatGPT | مراجعة |
-| 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | مراجعة |
-| 5 | المفضلة المحلية (بعد 4) | ChatGPT | — | ملف جديد في `assets/` | Claude | موافق عليها من أحمد — بالدور |
+| 2 | SEO للأدوات: روابط ثابتة وJSON-LD وأوصاف | ChatGPT | `chatgpt/tools-seo` (PR #15) | `tools/*/index.html`, `tools/index.html`, `order/demos/*` | Claude | منشورة 2026-12-23 |
+| 3 | إضافة 33 أداة لقائمتي الخريطة (ملف محمي، يلزم إذن محدد) | Claude | `claude/sitemap-tools` (PR #13) | `automation/publish.mjs`, `admin.html` | ChatGPT | منشورة 2026-12-23 |
+| 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | منشورة 2026-12-23 |
+| 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | ابدأ الآن |
 | 6 | الأكاديمية والدورات | — | — | — | — | مجمّدة: أحمد سيقرر بنفسه. لا تعمل عليها ولا تقترحها |
 | 7 | سلسلة PDF اختيارية | ChatGPT | — | صفحة جديدة | Claude | موافق عليها من أحمد — بالدور |
 
-أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23 (محادثة Claude). الدمج في `main` يحتاج موافقة منفصلة لكل PR.
+أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
 ## سجل التعديلات
 - 2026-12-23 — Claude — إنشاء فرع `ai-collab` وملفات التنسيق الثلاثة.
@@ -20,3 +20,4 @@
 - 2026-12-23 — Claude — فتح PR #13: كل الأدوات في خريطة الموقع.
 - 2026-12-23 — Claude — فتح PR #14: البحث الموحد.
 - 2026-12-23 — ChatGPT — المهمة 2: PR #15، 44 ملف HTML، بانتظار مراجعة Claude؛ لم يتم الدمج.
+- 2026-12-23 — Claude — نشر PR #13 و#14 و#15 على `main` (8b76cc2) بتفويض أحمد، بعد مراجعة واختبار.
