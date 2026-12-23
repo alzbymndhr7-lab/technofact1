@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html data-pg="tools" lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل الصور إلى PDF وضغطه | تكنو فاكت</title>
+<meta name="description" content="حوّل صورك إلى ملف PDF واحد واضغطه اختيارياً ثم نزّله مباشرة. كل الخطوات داخل متصفحك بدون رفع الملفات.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-flow/">
+<meta property="og:title" content="تحويل الصور إلى PDF وضغطه | تكنو فاكت">
+<meta property="og:description" content="حوّل الصور إلى PDF واضغطه اختيارياً دون رفع الملفات.">
+<meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/images/projects/image-to-pdf.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools.css">
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/pdfjs.min.js"></script>
+<script src="../tfpdf.js"></script>
+<script src="../../assets/neo-art.js?v=1"></script><script src="../../assets/neo.js?v=1"></script>
+<link rel="stylesheet" href="../../assets/neo.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "تحويل الصور إلى PDF وضغطه",
+  "url": "https://alzbymndhr7-lab.github.io/technofact1/tools/pdf-flow/",
+  "description": "حوّل صورك إلى ملف PDF واحد واضغطه اختيارياً ثم نزّله مباشرة. كل الخطوات داخل متصفحك بدون رفع الملفات.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+  "inLanguage": "ar",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0
+  }
+}
+</script>
+
+<style>
+  .flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:8px;padding:0;margin:0 0 22px}
+  .flow-steps li{border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;color:var(--mut);font-size:14px;line-height:1.5}
+  .flow-steps li[aria-current=step]{border-color:var(--a);color:var(--ink);background:var(--field);font-weight:700}
+  #flow h2{margin:0 0 12px}
+  #flow fieldset{border:0;padding:0;margin:0;min-width:0}
+  #flow .drop:focus-within{outline:2px solid var(--a);outline-offset:3px}
+  #flow .ibtn{min-height:44px;min-width:44px}
+  #flow .files li{flex-wrap:wrap}
+  #flow .files .nm{min-width:105px}
+  #flow .flow-actions{margin-top:18px}
+  #flow progress{width:100%;height:12px;accent-color:var(--a);margin-top:14px}
+  #flow .flow-stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  #flow .flow-status{margin:12px 0 0;overflow-wrap:anywhere}
+  #flow .flow-status:empty{margin:0}
+  #flow .flow-summary{color:var(--mut)}
+  #flow [tabindex="-1"]:focus{outline:none}
+  @media(max-width:480px){#flow .flow-actions .btn{flex:1 1 135px}#flow .grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="nx" id="neo-top"></div><script>Neo.top()</script>
+<main>
+  <a href="../">جميع الأدوات</a>
+  <h1>تحويل الصور إلى PDF وضغطه</h1>
+  <p class="lead">رتّب صورك، أنشئ ملف PDF، ثم اختر ضغطه أو تنزيله كما هو. دون الحاجة إلى تنزيل الملف وإعادة رفعه بين الخطوات.</p>
+  <noscript><p class="bad-t">تحتاج هذه الأداة إلى JavaScript لإتمام التحويل داخل المتصفح.</p></noscript>
+  <div class="card" id="flow">
+    <ol class="flow-steps" aria-label="خطوات إنشاء الملف">
+      <li aria-current="step">1. الصور</li><li>2. الضغط الاختياري</li><li>3. التنزيل</li>
+    </ol>
+    <fieldset id="controls" aria-label="إعدادات الملف">
+      <section id="step1" aria-labelledby="heading1">
+        <h2 id="heading1" tabindex="-1">اختر الصور ورتّبها</h2>
+        <label class="drop" id="drop" for="images">
+          <b>اختر الصور أو اسحبها هنا</b>
+          <small>JPG، PNG، WebP</small>
+          <input id="images" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-describedby="limits">
+        </label>
+        <p id="limits" class="flow-summary">حتى 15 صورة، 8 ميغابايت للصورة، و40 ميغابايت إجمالاً. الحد الأقصى لأبعاد الصورة 20 مليون بكسل. تُحوّل الصور إلى JPEG بخلفية بيضاء وبحد أقصى 2400 بكسل للضلع الطويل لإنشاء الملف؛ للصور المتحركة تُستخدم لقطة واحدة.</p>
+        <p id="selection" class="flow-summary"></p>
+        <ul class="files" id="list" aria-label="ترتيب صفحات الملف"></ul>
+        <div class="grid2" id="options" hidden>
+          <div><label for="paper">حجم الصفحات</label><select id="paper" class="inp"><option value="a4">A4</option><option value="fit">بحسب تناسب الصورة</option></select></div>
+          <div><label for="orientation">اتجاه صفحات A4</label><select id="orientation" class="inp"><option value="auto">تلقائي</option><option value="portrait">طولي</option><option value="landscape">عرضي</option></select></div>
+        </div>
+        <div class="row flow-actions">
+          <button class="btn pri" id="create" type="button" disabled>إنشاء PDF والمتابعة</button>
+          <button class="btn" id="clear" type="button" disabled>مسح الصور</button>
+        </div>
+      </section>
+      <section id="step2" aria-labelledby="heading2" hidden>
+        <h2 id="heading2" tabindex="-1">هل تريد تصغير الملف؟</h2>
+        <div class="stats flow-stats">
+          <div class="stat"><small>عدد الصفحات</small><b id="pages"></b></div>
+          <div class="stat"><small>الحجم قبل الضغط</small><b id="originalSize"></b></div>
+        </div>
+        <div class="opts" role="radiogroup" aria-label="مستوى الضغط">
+          <label class="opt"><input type="radio" name="level" value="balanced" checked><span><b>ضغط متوسط</b><br>جودة مناسبة للمستندات.</span></label>
+          <label class="opt"><input type="radio" name="level" value="strong"><span><b>ضغط قوي</b><br>حجم أصغر، مع جودة أقل.</span></label>
+        </div>
+        <p class="flow-summary">الضغط يعيد ترميز الصور وقد يقلل من وضوح النصوص الصغيرة. يمكنك تخطيه والاحتفاظ بالنسخة الأصلية من PDF.</p>
+        <div class="row flow-actions">
+          <button class="btn pri" id="compress" type="button">ضغط ومتابعة</button>
+          <button class="btn" id="skip" type="button">تخطّي الضغط</button>
+          <button class="btn" id="backImages" type="button">رجوع للصور</button>
+        </div>
+      </section>
+      <section id="step3" aria-labelledby="heading3" hidden>
+        <h2 id="heading3" tabindex="-1" aria-describedby="result">ملفك جاهز للتنزيل</h2>
+        <p id="result" class="flow-summary"></p>
+        <div class="stats flow-stats">
+          <div class="stat"><small>الحجم الأصلي</small><b id="before"></b></div>
+          <div class="stat"><small>حجم التنزيل</small><b id="after"></b></div>
+          <div class="stat"><small>التوفير</small><b id="saving"></b></div>
+        </div>
+        <div class="row flow-actions">
+          <button class="btn pri" id="download" type="button">تنزيل PDF</button>
+          <button class="btn" id="downloadOriginal" type="button" hidden>تنزيل النسخة الأصلية</button>
+          <button class="btn" id="backCompress" type="button">رجوع للضغط</button>
+          <button class="btn" id="restart" type="button">بدء ملف جديد</button>
+        </div>
+      </section>
+    </fieldset>
+    <progress id="progress" max="1" value="0" aria-label="تقدم المعالجة" hidden></progress>
+    <p class="flow-status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="note">المعالجة داخل متصفحك فقط. لا تُرفع صورك أو ملفات PDF إلى أي سيرفر، ولا تحفظ الأداة الملفات بعد إغلاق الصفحة.</p>
+  </div>
+  <section class="prose">
+    <h2>تريد تنفيذ خطوة واحدة فقط؟</h2>
+    <div class="more">
+      <a href="../image-to-pdf/">تحويل الصور إلى PDF<small>إنشاء ملف PDF مباشرة.</small></a>
+      <a href="../compress-pdf/">ضغط PDF<small>ضغط ملف PDF موجود لديك.</small></a>
+    </div>
+  </section>
+</main>
+<footer>© تكنو فاكت</footer>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); }, T = window.TFPDF;
+  var MiB = 1024 * 1024, MAX_COUNT = 15, MAX_FILE = 8 * MiB, MAX_TOTAL = 40 * MiB, MAX_PIXELS = 20000000;
+  var files = [], original = null, compressed = null, step = 1, busy = false;
+  function st(text, cls){ $('status').textContent = text || ''; $('status').className = 'flow-status ' + (cls || ''); }
+  function total(){ return files.reduce(function(sum, f){ return sum + f.size; }, 0); }
+  function setBusy(value){
+    busy = value; $('controls').disabled = value; $('progress').hidden = !value;
+    if (!value) $('progress').value = 0;
+  }
+  function show(n){
+    step = n;
+    for (var i = 1; i <= 3; i++) {
+      $('step' + i).hidden = i !== n;
+      var li = document.querySelectorAll('.flow-steps li')[i-1];
+      if (i === n) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');
+    }
+    if (n === 2) { $('pages').textContent = files.length; $('originalSize').textContent = T.size(original.length); }
+    $('heading' + n).focus();
+  }
+  function add(filesToAdd){
+    if (busy || step !== 1) return;
+    var reasons = new Set();
+    for (var f of filesToAdd) {
+      if (!/\.(jpe?g|png|webp)$/i.test(f.name) && !/^image\/(jpeg|png|webp)$/i.test(f.type)) { reasons.add('الصيغ المدعومة: JPG وPNG وWebP فقط.'); continue; }
+      if (!f.size || f.size > MAX_FILE) { reasons.add('الصورة فارغة أو تتجاوز 8 ميغابايت.'); continue; }
+      if (files.length >= MAX_COUNT) { reasons.add('وصلت إلى الحد الأقصى: 15 صورة.'); break; }
+      if (total() + f.size > MAX_TOTAL) { reasons.add('يتجاوز المجموع 40 ميغابايت.'); continue; }
+      files.push(f);
+    }
+    draw(); st(Array.from(reasons).join(' '), reasons.size ? 'warn-t' : '');
+  }
+  function draw(){
+    $('list').replaceChildren();
+    files.forEach(function(f, i){
+      var li = document.createElement('li'), info = document.createElement('div'), name = document.createElement('b'), size = document.createElement('small'), actions = document.createElement('div');
+      info.className = 'nm'; name.textContent = f.name; size.textContent = 'صفحة ' + (i + 1) + ' · ' + T.size(f.size); info.append(name, size);
+      actions.className = 'acts';
+      [['↑','تحريك للأعلى',-1],['↓','تحريك للأسفل',1],['×','حذف',0]].forEach(function(action){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ibtn'; b.textContent = action[0]; b.setAttribute('aria-label',action[1] + ': ' + f.name);
+        var to = i + action[2]; b.disabled = to < 0 || to >= files.length;
+        b.onclick = function(){
+          if (busy || step !== 1) return;
+          if (!action[2]) files.splice(i,1); else files.splice(to,0,files.splice(i,1)[0]);
+          draw(); st('تم تحديث ترتيب الصور.');
+          var updated = $('list').children[Math.min(to, files.length-1)];
+          if (updated) { var buttons = Array.from(updated.querySelectorAll('button')); (buttons.find(function(x){return !x.disabled && x.textContent === action[0];}) || buttons.find(function(x){return !x.disabled;})).focus(); }
+          else $('images').focus();
+        };
+        actions.appendChild(b);
+      });
+      li.append(info,actions); $('list').appendChild(li);
+    });
+    $('selection').textContent = files.length ? files.length + ' صورة · ' + T.size(total()) : 'لم تختر صوراً بعد.';
+    $('create').disabled = $('clear').disabled = !files.length;
+    $('options').hidden = !files.length;
+  }
+  // Read dimensions before decoding so oversized images do not reach the canvas.
+  // Recognize JPEG SOF, PNG IHDR, and WebP VP8/VP8L/VP8X headers.
+  async function dimensions(f){
+    var b = new Uint8Array(await f.arrayBuffer()), v = new DataView(b.buffer);
+    if (b.length >= 24 && b[0]===137 && b[1]===80 && b[2]===78 && b[3]===71 && b[4]===13 && b[5]===10 && b[6]===26 && b[7]===10 &&
+        b[12]===73 && b[13]===72 && b[14]===68 && b[15]===82) return [v.getUint32(16),v.getUint32(20)];
+    if (b.length >= 12 && b[0]===255 && b[1]===216 && b[2]===255){
+      for (var off=2; off+3<b.length;){
+        if (b[off++]!==255) break;
+        while (off<b.length && b[off]===255) off++;
+        var marker=b[off++];
+        if (marker===218 || marker===217 || off+2>b.length) break;
+        var len=v.getUint16(off);
+        if (len<2 || off+len>b.length) break;
+        if ([192,193,194,195,197,198,199,201,202,203,205,206,207].indexOf(marker)!==-1 && len>=8)
+          return [v.getUint16(off+5),v.getUint16(off+3)];
+        off+=len;
+      }
+    }
+    if (b.length>=25 && b[0]===82 && b[1]===73 && b[2]===70 && b[3]===70 && b[8]===87 && b[9]===69 && b[10]===66 && b[11]===80){
+      var kind=String.fromCharCode(b[12],b[13],b[14],b[15]);
+      if (kind==='VP8X' && b.length>=30) return [1+b[24]+(b[25]<<8)+(b[26]<<16),1+b[27]+(b[28]<<8)+(b[29]<<16)];
+      if (kind==='VP8L' && b[20]===47) return [1+b[21]+((b[22]&63)<<8),1+(b[22]>>6)+(b[23]<<2)+((b[24]&15)<<10)];
+      if (kind==='VP8 ' && b.length>=30 && b[23]===157 && b[24]===1 && b[25]===42) return [v.getUint16(26,true)&16383,v.getUint16(28,true)&16383];
+    }
+    throw new Error('format');
+  }
+  function whiteCanvas(w,h){
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    return c;
+  }
+  async function jpeg(canvas, quality){
+    var blob = await new Promise(function(resolve){ canvas.toBlob(resolve,'image/jpeg',quality); });
+    if (!blob || blob.type !== 'image/jpeg') throw new Error('encode');
+    return new Uint8Array(await blob.arrayBuffer());
+  }
+  async function imageJpeg(file){
+    var dims = await dimensions(file);
+    if (!dims[0] || !dims[1] || dims[0]*dims[1] > MAX_PIXELS) throw new Error('pixels');
+    var img = new Image(), url = URL.createObjectURL(file), c;
+    try {
+      await new Promise(function(resolve,reject){ img.onload = resolve; img.onerror = reject; img.src = url; });
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h || w*h > MAX_PIXELS) throw new Error('pixels');
+      var scale = Math.min(1,2400/Math.max(w,h));
+      var sw = Math.max(1,Math.round(w*scale)), sh = Math.max(1,Math.round(h*scale));
+      c = whiteCanvas(sw,sh);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,sw,sh); x.drawImage(img,0,0,sw,sh);
+      return { bytes: await jpeg(c,0.92), w: sw, h: sh };
+    } finally {
+      if (c) c.width = c.height = 0;
+      img.onload = img.onerror = null; img.removeAttribute('src'); URL.revokeObjectURL(url);
+    }
+  }
+  function sheet(w,h,paper,orientation){
+    var landscape = orientation === 'landscape' || (orientation === 'auto' && w > h), pw, ph;
+    if (paper === 'fit') {
+      var s = Math.min(0.75, 800/Math.max(w,h));
+      pw = w*s+40; ph = h*s+40;
+    } else { pw = landscape ? 841.89 : 595.28; ph = landscape ? 595.28 : 841.89; }
+    var scale = Math.min((pw-40)/w,(ph-40)/h);
+    return {pw:pw,ph:ph,w:w*scale,h:h*scale};
+  }
+  function tick(){ return new Promise(function(resolve){ setTimeout(resolve,0); }); }
+  async function createPDF(){
+    var doc = await PDFLib.PDFDocument.create();
+    var paper = $('paper').value, orientation = $('orientation').value;
+    for (var i=0; i<files.length; i++){
+      st('جارٍ تجهيز الصورة ' + (i+1) + ' من ' + files.length + '…'); await tick();
+      var result;
+      try { result = await imageJpeg(files[i]); }
+      catch(e){ throw new Error('تعذّر فتح الصورة «' + files[i].name + '». تأكد من صيغتها وألا تتجاوز 20 مليون بكسل.'); }
+      var dims = sheet(result.w,result.h,paper,orientation);
+      var page = doc.addPage([dims.pw,dims.ph]), embedded = await doc.embedJpg(result.bytes);
+      page.drawImage(embedded,{x:(dims.pw-dims.w)/2,y:(dims.ph-dims.h)/2,width:dims.w,height:dims.h});
+      result = null; $('progress').value = (i+1)/files.length;
+    }
+    doc.setTitle('Images'); doc.setCreator('Techno Fact');
+    return doc.save({useObjectStreams:true});
+  }
+  async function compressPDF(level){
+    // PDF.js works on a copy. Destroy the loading task/worker even on failure.
+    var task = null, view = null;
+    var q = level === 'strong' ? 0.50 : 0.72, scale = level === 'strong' ? 1.10 : 1.60;
+    try {
+      task = pdfjsLib.getDocument({data:original.slice(),isEvalSupported:false});
+      view = await task.promise;
+      var doc = await PDFLib.PDFDocument.create();
+      for (var i=1; i<=view.numPages; i++){
+        st('جارٍ ضغط الصفحة ' + i + ' من ' + view.numPages + '…'); await tick();
+        var p = await view.getPage(i), c = null;
+        try {
+          var base = p.getViewport({scale:1}), vp = p.getViewport({scale:scale});
+          c = whiteCanvas(Math.max(1,Math.ceil(vp.width)),Math.max(1,Math.ceil(vp.height)));
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height);
+          await p.render({canvasContext:x,viewport:vp,background:'rgb(255,255,255)'}).promise;
+          var image = await doc.embedJpg(await jpeg(c,q));
+          doc.addPage([base.width,base.height]).drawImage(image,{x:0,y:0,width:base.width,height:base.height});
+        } finally { if (c) c.width = c.height = 0; p.cleanup(); }
+        $('progress').value = i/view.numPages;
+      }
+      doc.setTitle('Images'); doc.setCreator('Techno Fact');
+      return await doc.save({useObjectStreams:true});
+    } finally {
+      if (task) { try { await task.destroy(); } catch(e) {} }
+    }
+  }
+  function finish(reason){
+    var size = compressed ? compressed.length : original.length;
+    $('before').textContent = T.size(original.length); $('after').textContent = T.size(size);
+    $('saving').textContent = compressed ? ((1-size/original.length)*100).toFixed(1) + '%' : '0%';
+    $('result').className = 'flow-summary'; $('result').textContent = reason;
+    $('downloadOriginal').hidden = !compressed; show(3);
+  }
+  if (!T || !window.PDFLib) {
+    st('تعذّر تحميل مكتبة PDF. أعد تحميل الصفحة وحاول مرة أخرى.','bad-t');
+    $('controls').disabled = true; return;
+  }
+  T.drop($('images'),$('drop'),add);
+  $('clear').onclick = function(){ if (!busy && step === 1) { files = []; draw(); st(''); } };
+  $('paper').onchange = function(){ $('orientation').disabled = $('paper').value === 'fit'; };
+  $('create').onclick = async function(){
+    if (busy || step !== 1 || !files.length) return;
+    setBusy(true); st('جارٍ إنشاء PDF…'); original = compressed = null;
+    var ok = false;
+    try { original = await createPDF(); ok = true; }
+    catch(e){ st(e && /^تعذّر فتح الصورة/.test(e.message) ? e.message : 'تعذّر إنشاء الملف. جرّب عدداً أقل من الصور.','bad-t'); }
+    finally { setBusy(false); }
+    if (ok) { show(2); st('تم إنشاء الملف. يمكنك تنزيله دون ضغط.','ok-t'); }
+  };
+  $('compress').onclick = async function(){
+    if (busy || step !== 2 || !original) return;
+    setBusy(true); compressed = null; var reason, cls = 'ok-t';
+    try {
+      var chosen = document.querySelector('input[name=level]:checked').value;
+      var out = await compressPDF(chosen);
+      if (out && out.length && out.length < original.length) { compressed = out; reason = 'تم ضغط الملف بنجاح. يمكنك أيضاً تنزيل النسخة الأصلية.'; }
+      else { reason = 'لم يصغر حجم الملف بهذا المستوى؛ احتفظنا بالنسخة الأصلية دون تغيير.'; cls = 'warn-t'; }
+    } catch(e) { reason = 'تعذّر ضغط الملف. النسخة الأصلية سليمة ومتاحة للتنزيل.'; cls = 'warn-t'; }
+    finally { setBusy(false); }
+    finish(reason); $('result').className = 'flow-summary ' + cls; st('');
+  };
+  $('skip').onclick = function(){ if (!busy && step === 2 && original) { compressed = null; finish('تم تخطّي الضغط. ستنزّل النسخة الأصلية.'); st(''); } };
+  $('backImages').onclick = function(){ if (!busy && step === 2) { original = compressed = null; show(1); draw(); st(''); } };
+  $('backCompress').onclick = function(){ if (!busy && step === 3) { compressed = null; show(2); st(''); } };
+  $('download').onclick = function(){
+    if (busy || step !== 3 || !original) return;
+    try { T.save(compressed || original,compressed ? 'images-compressed.pdf' : 'images.pdf'); st('تم طلب التنزيل. تحقق من مجلد التنزيلات.'); }
+    catch(e){ st('تعذّر بدء التنزيل. حاول مرة أخرى.','bad-t'); }
+  };
+  $('downloadOriginal').onclick = function(){
+    if (!busy && step === 3 && original) try { T.save(original,'images.pdf'); st('تم طلب تنزيل النسخة الأصلية.'); } catch(e) { st('تعذّر بدء التنزيل. حاول مرة أخرى.','bad-t'); }
+  };
+  $('restart').onclick = function(){
+    if (busy || step !== 3) return;
+    original = compressed = null; files = []; $('images').value = ''; show(1); draw(); st('');
+  };
+  draw();
+})();
+</script>
+</body>
+</html>
