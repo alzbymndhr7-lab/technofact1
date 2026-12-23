@@ -30,7 +30,7 @@
   function live(ps) { var t = new Date().toISOString().slice(0, 10); return ps.filter(function (p) { return p.status !== 'draft' && (!p.date || p.date <= t); }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }); }
   var posts = null;
   function load() { return posts || (posts = fetch(ROOT + 'data/posts.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(live).catch(function () { posts = null; return []; })); }
-  function norm(s) { return String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي'); }
+  function norm(s) { return String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[\s،؛؟.,;:!?"'«»“”()\[\]\/\\_-]+/g, ' '); }
 
   /* One search for articles, tools and pages. Tools come from tools/tools.js (the only list), loaded on first use. */
   var toolsP = null;
@@ -64,9 +64,9 @@
   }
   // 0 = no match; every word must appear (half of them when loose), and words in the title count more
   function score(w, ttl, rest, loose) {
-    var t = norm(ttl), h = t + ' ' + norm(rest), n = 0, miss = 0;
-    for (var i = 0; i < w.length; i++) { if (h.indexOf(w[i]) < 0) { if (!loose || ++miss * 2 > w.length) return 0; continue; } n += t.indexOf(w[i]) === 0 ? 4 : t.indexOf(w[i]) > 0 ? 3 : 1; }
-    return n / w.length;
+    var t = norm(ttl), h = t + ' ' + norm(rest), n = 0, miss = 0, last = -1, row = 0;
+    for (var i = 0; i < w.length; i++) { if (h.indexOf(w[i]) < 0) { if (!loose || ++miss * 2 > w.length) return 0; continue; } var at = t.indexOf(w[i]); n += at === 0 ? 4 : at > 0 ? 3 : 1; if (at > -1) { row = at > last ? row + 1 : -99; last = at; } }
+    return n / w.length + (row > 1 ? 1 : 0); // same word order as typed: "PDF to Word" is not "Word to PDF"
   }
   function pick(l, max) { return l.filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, max); }
   function find(w, ps, T, loose) {
@@ -79,6 +79,8 @@
     ].filter(function (g) { return g.r.length; }).sort(function (a, b) { return b.r[0].s - a.r[0].s; });
     return g.length || loose || w.length < 2 ? g : find(w, ps, T, true);
   }
+  var asked = 0; // a slow answer must not reopen results that were closed
+  function shut() { asked++; var r = document.getElementById('n-res'); if (r) r.hidden = true; }
   function results(gs) {
     return gs.map(function (g) { return '<div class="n-gr" role="group" aria-label="' + g.h + '"><b>' + g.h + '</b>' + g.r.map(function (x) { return '<a href="' + esc(x.u) + '">' + esc(x.t) + (x.d ? '<br><small>' + esc(x.d) + '</small>' : '') + '</a>'; }).join('') + '</div>'; }).join('');
   }
@@ -104,9 +106,9 @@
     var bell = function (on) { $('n-bellP').hidden = !on; $('n-bell').setAttribute('aria-expanded', on); };
     $('n-bell').onclick = function () { var o = $('n-bellP').hidden, e = $('n-bell').querySelector('em'); if (e) e.remove(); if (!o) return bell(false); load().then(function (ps) { $('n-bellP').innerHTML = list(ps.slice(0, 4)) || '<p>' + L('تعذّر تحميل المقالات.', 'Could not load articles.') + '</p>'; bell(true); }); };
     var seek = function () {
-      var v = $('n-q').value.trim(), w = words(v); if (!w.length) { $('n-res').hidden = true; return; }
+      var v = $('n-q').value.trim(), w = words(v), me = ++asked; if (!w.length) return shut();
       Promise.all([load(), loadTools()]).then(function (d) {
-        if ($('n-q').value.trim() !== v) return;
+        if (me !== asked) return;
         $('n-res').innerHTML = results(find(w, d[0], d[1])) || '<p>' + L('لا توجد نتائج. جرّب كلمة أقصر، أو تصفّح:', 'No results. Try a shorter word, or browse:') + '</p><a href="' + ROOT + 'tools/">' + L('كل الأدوات', 'All tools') + '</a><a href="' + ROOT + 'p/">' + L('كل المقالات', 'All articles') + '</a>';
         $('n-res').scrollTop = 0; $('n-res').hidden = false;
       });
@@ -126,7 +128,7 @@
     $('n-side').onclick = function (e) { if (e.target === this || e.target.closest('a')) this.close(); };
     if (Neo.i18n) $('n-lang').onclick = $('n-lang2').onclick = function () { $('n-side').close(); Neo.i18n(); };
   }
-  document.addEventListener('click', function (e) { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); if (r && !e.target.closest('.n-sb')) r.hidden = true; if (b && !b.hidden && !e.target.closest('.n-bell')) { b.hidden = true; document.getElementById('n-bell').setAttribute('aria-expanded', false); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); if (r) r.hidden = true; if (b) b.hidden = true; } });
+  document.addEventListener('click', function (e) { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); if (r && !e.target.closest('.n-sb')) shut(); if (b && !b.hidden && !e.target.closest('.n-bell')) { b.hidden = true; document.getElementById('n-bell').setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); shut(); if (b) b.hidden = true; } });
   window.Neo = { top: top, ROOT: ROOT, mode: function () { return mode; }, setMode: setMode, ic: ic, card: card, meta: meta, title: title, excerpt: excerpt, url: url, catName: catName, esc: esc, i18n: null };
 })();
