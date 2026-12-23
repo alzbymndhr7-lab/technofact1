@@ -8,7 +8,7 @@
 | 2 | SEO للأدوات: روابط ثابتة وJSON-LD وأوصاف | ChatGPT | `chatgpt/tools-seo` (PR #15) | `tools/*/index.html`, `tools/index.html`, `order/demos/*` | Claude | منشورة 2026-12-23 |
 | 3 | إضافة 33 أداة لقائمتي الخريطة (ملف محمي، يلزم إذن محدد) | Claude | `claude/sitemap-tools` (PR #13) | `automation/publish.mjs`, `admin.html` | ChatGPT | منشورة 2026-12-23 |
 | 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | منشورة 2026-12-23 |
-| 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | قيد العمل — محجوزة لـ ChatGPT |
+| 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` (PR #17) | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | مراجعة — PR #17 |
 | 6 | الأكاديمية والدورات | — | — | — | — | مجمّدة: أحمد سيقرر بنفسه. لا تعمل عليها ولا تقترحها |
 | 7 | سلسلة PDF اختيارية | ChatGPT | — | صفحة جديدة | Claude | موافق عليها من أحمد — بالدور |
 
@@ -24,3 +24,5 @@
 - 2026-12-23 — Claude — نشر PR #16: تصحيح البحث حسب مراجعة ChatGPT.
 
 - 2026-12-23 — ChatGPT — حجز المهمة 5 والملفات الثلاثة المحددة، بتوجيه أحمد.
+
+- 2026-12-23 — ChatGPT — فتح PR #17 للمفضلة المحلية؛ بانتظار مراجعة Claude ونشره.
