@@ -302,5 +302,23 @@
   "topic": "صالون: خلّي الزبونة تصمم باقتها من الموبايل",
   "file": "scheduler-data:media/reels/tf-134.mp4",
   "academy": false
+ },
+ {
+  "id": "135",
+  "date": "2026-12-23",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Excel: المرجع المطلق $A$1",
+  "file": "scheduler-data:media/reels/tf-135.mp4",
+  "academy": true
+ },
+ {
+  "id": "136",
+  "date": "2026-12-23",
+  "slot": "20:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: HTML img، Excel AVERAGE، Python len",
+  "file": "scheduler-data:media/reels/tf-136.mp4",
+  "academy": true
  }
 ]

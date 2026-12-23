@@ -1,0 +1,77 @@
+{
+ "accent": "#ffb454",
+ "accent2": "#7aa2ff",
+ "bpm": 107,
+ "seed": 136,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "أكاديمية تكنو فاكت",
+   "lines": [
+    "اختبر حالك",
+    "<span class='hl2'>بـ3 أسئلة</span>"
+   ],
+   "say": "جاوب على تلات أسئلة!"
+  },
+  {
+   "type": "list",
+   "title": "أي وسم HTML<br>بيعرض <span class='hl'>صورة</span>؟",
+   "items": [
+    "img",
+    "p",
+    "table"
+   ],
+   "say": "بالـ HTML، أي وسم بيعرض صورة؟ img، ولا p، ولا table؟"
+  },
+  {
+   "type": "list",
+   "title": "أي دالة Excel<br>بتحسب <span class='hl'>المعدل</span>؟",
+   "items": [
+    "AVERAGE",
+    "COUNT",
+    "MIN"
+   ],
+   "say": "بالإكسل، أي دالة بتحسب المعدل؟ AVERAGE ولا COUNT ولا MIN؟"
+  },
+  {
+   "type": "list",
+   "title": "شو بتطبع بايثون؟<br><span class='hl'>len(\"abc\")</span>",
+   "items": [
+    "3",
+    "abc",
+    "0"
+   ],
+   "say": "ببايثون، شو بتطبع len لكلمة abc؟ 3، ولا abc، ولا 0؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الأجوبة</span>",
+   "items": [
+    "الأول img",
+    "التاني AVERAGE",
+    "التالت 3"
+   ],
+   "say": "الأجوبة: الأول img، التاني AVERAGE، والتالت 3. كم جبت؟"
+  },
+  {
+   "type": "phone",
+   "img": "academy-exam.jpg",
+   "label": "الامتحان <span class='hl'>الحقيقي</span>",
+   "badges": [
+    "40 سؤال",
+    "60 دقيقة",
+    "النجاح 70%"
+   ],
+   "scroll": 0,
+   "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}
