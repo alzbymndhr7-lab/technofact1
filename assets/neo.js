@@ -30,7 +30,58 @@
   function live(ps) { var t = new Date().toISOString().slice(0, 10); return ps.filter(function (p) { return p.status !== 'draft' && (!p.date || p.date <= t); }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }); }
   var posts = null;
   function load() { return posts || (posts = fetch(ROOT + 'data/posts.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(live).catch(function () { posts = null; return []; })); }
-  function norm(s) { return String(s).toLowerCase().replace(/[\u064b-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
+  function norm(s) { return String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي'); }
+
+  /* One search for articles, tools and pages. Tools come from tools/tools.js (the only list), loaded on first use. */
+  var toolsP = null;
+  function loadTools() {
+    if (window.TF_TOOLS) return Promise.resolve(window.TF_TOOLS);
+    return toolsP || (toolsP = new Promise(function (ok) {
+      var s = document.createElement('script'); s.src = ROOT + 'tools/tools.js';
+      s.onload = function () { ok(window.TF_TOOLS || null); };
+      s.onerror = function () { toolsP = null; s.remove(); ok(null); };
+      document.head.appendChild(s);
+    }));
+  }
+  var PAGES = [ // path, Arabic, English, extra words
+    ['tools/', 'كل الأدوات', 'All tools', 'ادوات مجانية tools'],
+    ['p/', 'كل المقالات', 'All articles', 'مدونة شروحات blog'],
+    ['academy/', 'الأكاديمية', 'Academy', 'امتحان شهادة اختبار exam certificate'],
+    ['academy/verify.html', 'تحقق من شهادة', 'Verify a certificate', 'رقم الشهادة اكاديمية'],
+    ['atahadaak/', 'اتحداك', 'Atahadaak quiz', 'تحدي اسئلة مسابقة'],
+    ['order/', 'اطلب موقعك', 'Get a website', 'تصميم موقع مواقع ويب متجر'],
+    ['order/pricing.html', 'الباقات والأسعار', 'Pricing', 'سعر تكلفة كم دينار باقة تصميم موقع'],
+    ['contact/', 'اتصل بنا', 'Contact', 'تواصل رقم واتساب ايميل بريد'],
+    ['about/', 'من نحن', 'About us', 'تكنو فاكت'],
+    ['privacy/', 'سياسة الخصوصية', 'Privacy', '']
+  ];
+  // words people type -> the word our titles use
+  var SAME = { 'باسورد': 'كلمه سر', 'الباسورد': 'كلمه سر', 'باسوورد': 'كلمه سر', password: 'كلمه سر', 'اكسل': 'excel', 'الاكسل': 'excel', 'وورد': 'word', 'الوورد': 'word', 'ايميل': 'بريد', 'الايميل': 'بريد', email: 'بريد', 'صوره': 'صور', 'الصوره': 'صور', 'باركود': 'qr', 'الباركود': 'qr', 'جيسون': 'json', 'انستا': 'انستغرام', 'الانستا': 'انستغرام', 'انستقرام': 'انستغرام', 'انستجرام': 'انستغرام', 'الفيس': 'فيسبوك', 'فيس': 'فيسبوك', 'استرجع': 'استرجاع', 'ارجع': 'استرجاع' };
+  var SKIP = /^(كيف|في|من|على|عن|الى|ما|هو|هي|هل|طريقه|شو|ليش|the|to|how|a|in|of|for)$/;
+  function words(q) {
+    q = norm(q).replace(/بي دي (اف|ف)/g, 'pdf').trim();
+    return q ? q.split(/\s+/).map(function (w) { return SAME.hasOwnProperty(w) ? SAME[w] : (w.length > 4 && w.indexOf('ال') === 0 ? w.slice(2) : w).replace(/^(.{4,})[يك]$/, '$1'); }).join(' ').split(' ') : [];
+  }
+  // 0 = no match; every word must appear (half of them when loose), and words in the title count more
+  function score(w, ttl, rest, loose) {
+    var t = norm(ttl), h = t + ' ' + norm(rest), n = 0, miss = 0;
+    for (var i = 0; i < w.length; i++) { if (h.indexOf(w[i]) < 0) { if (!loose || ++miss * 2 > w.length) return 0; continue; } n += t.indexOf(w[i]) === 0 ? 4 : t.indexOf(w[i]) > 0 ? 3 : 1; }
+    return n / w.length;
+  }
+  function pick(l, max) { return l.filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, max); }
+  function find(w, ps, T, loose) {
+    var s = w.filter(function (x) { return !SKIP.test(x); }); if (s.length) w = s;
+    var cat = {}; if (T) T.cats.forEach(function (c) { cat[c[0]] = c[1]; });
+    var g = [
+      { h: L('أدوات', 'Tools'), r: pick((T ? T.tools : []).map(function (t) { return { s: score(w, t[2], [t[3], t[0], cat[t[1]]].join(' '), loose), t: t[2], d: t[3], u: ROOT + 'tools/' + T.href(t) }; }), 4) },
+      { h: L('مقالات', 'Articles'), r: pick(ps.map(function (p) { return { s: score(w, title(p), [excerpt(p), p.slug, (p.tags || []).join(' ')].join(' '), loose), t: title(p), d: catName(NeoArt.cat(p)) + (en() ? ', ' : '، ') + ago(p.date), u: url(p) }; }), 5) },
+      { h: L('صفحات الموقع', 'Pages'), r: pick(PAGES.map(function (g) { return { s: score(w, L(g[1], g[2]), g[1] + ' ' + g[2] + ' ' + g[3], loose), t: L(g[1], g[2]), d: '', u: ROOT + g[0] }; }), 3) }
+    ].filter(function (g) { return g.r.length; }).sort(function (a, b) { return b.r[0].s - a.r[0].s; });
+    return g.length || loose || w.length < 2 ? g : find(w, ps, T, true);
+  }
+  function results(gs) {
+    return gs.map(function (g) { return '<div class="n-gr" role="group" aria-label="' + g.h + '"><b>' + g.h + '</b>' + g.r.map(function (x) { return '<a href="' + esc(x.u) + '">' + esc(x.t) + (x.d ? '<br><small>' + esc(x.d) + '</small>' : '') + '</a>'; }).join('') + '</div>'; }).join('');
+  }
 
   function top() {
     var box = document.getElementById('neo-top'), here = location.href.split('#')[0].replace(/index\.html$/, '');
@@ -40,7 +91,7 @@
     }
     box.innerHTML = SPRITE + '<header class="n-w n-top"><a class="n-logo" href="' + (here === ROOT ? '#home' : ROOT) + '" aria-label="Techno Fact"><svg width="50" height="46" viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#n-lg)" d="M9 2h40l-3.500 9H29l-8 26c-1.500 5-5 7-11 7l10.500-33H5.500C5.500 6 6.500 3.500 9 2zM31 18h13l-3 8H28.500z"/></svg><span><b>Techno<i>Fact</i></b><small>' + L('أخبار وشروحات تقنية بالعربي', 'Tech news & guides in Arabic') + '</small></span></a>' +
       '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + a('p/', 'المقالات', 'Articles') + a('tools/', 'الأدوات', 'Tools', 'o') + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
-      '<div class="n-sb"><label><input id="n-q" type="search" autocomplete="off" placeholder="' + L('ابحث في المدونة...', 'Search the blog...') + '" aria-label="' + L('ابحث في المدونة', 'Search the blog') + '">' + ic('find') + '</label><div class="n-pop" id="n-res" hidden></div></div>' +
+      '<div class="n-sb"><label><input id="n-q" type="search" autocomplete="off" placeholder="' + L('ابحث عن أداة أو مقال...', 'Search tools and articles...') + '" aria-label="' + L('ابحث في الموقع', 'Search the site') + '">' + ic('find') + '</label><div class="n-pop" id="n-res" hidden></div></div>' +
       '<div class="n-bell" style="position:relative"><button class="n-ic" id="n-bell" aria-label="' + L('آخر المقالات', 'Latest articles') + '" aria-expanded="false">' + ic('bell') + '<em></em></button><div class="n-pop" id="n-bellP" hidden></div></div>' +
       (Neo.i18n ? '<button class="n-ic n-lang" id="n-lang" aria-label="Language">' + L('EN', 'ع') + '</button>' : '') +
       '<button class="n-sw" id="n-mode" aria-label="' + L('الوضع الليلي أو النهاري', 'Dark or light mode') + '"><span><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></span></button>' +
@@ -52,7 +103,22 @@
     var $ = function (i) { return document.getElementById(i); };
     var bell = function (on) { $('n-bellP').hidden = !on; $('n-bell').setAttribute('aria-expanded', on); };
     $('n-bell').onclick = function () { var o = $('n-bellP').hidden, e = $('n-bell').querySelector('em'); if (e) e.remove(); if (!o) return bell(false); load().then(function (ps) { $('n-bellP').innerHTML = list(ps.slice(0, 4)) || '<p>' + L('تعذّر تحميل المقالات.', 'Could not load articles.') + '</p>'; bell(true); }); };
-    var seek = function () { var v = norm($('n-q').value.trim()); if (!v) { $('n-res').hidden = true; return; } load().then(function (ps) { if (norm($('n-q').value.trim()) !== v) return; var w = v.split(/\s+/), r = ps.filter(function (p) { var h = norm([title(p), excerpt(p), p.slug, (p.tags || []).join(' ')].join(' ')); return w.every(function (k) { return h.indexOf(k) > -1; }); }).slice(0, 6); $('n-res').innerHTML = r.length ? list(r) : '<p>' + L('لا توجد نتائج. جرّب كلمة أقصر.', 'No results. Try a shorter word.') + '</p>'; $('n-res').hidden = false; }); };
+    var seek = function () {
+      var v = $('n-q').value.trim(), w = words(v); if (!w.length) { $('n-res').hidden = true; return; }
+      Promise.all([load(), loadTools()]).then(function (d) {
+        if ($('n-q').value.trim() !== v) return;
+        $('n-res').innerHTML = results(find(w, d[0], d[1])) || '<p>' + L('لا توجد نتائج. جرّب كلمة أقصر، أو تصفّح:', 'No results. Try a shorter word, or browse:') + '</p><a href="' + ROOT + 'tools/">' + L('كل الأدوات', 'All tools') + '</a><a href="' + ROOT + 'p/">' + L('كل المقالات', 'All articles') + '</a>';
+        $('n-res').scrollTop = 0; $('n-res').hidden = false;
+      });
+    };
+    // arrows move through the results, Enter in the box opens the first one
+    box.querySelector('.n-sb').onkeydown = function (e) {
+      if ($('n-res').hidden || e.isComposing) return;
+      var l = [].slice.call($('n-res').querySelectorAll('a')), i = l.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); l[Math.min(i + 1, l.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (i > 0) l[i - 1].focus(); else $('n-q').focus(); }
+      else if (e.key === 'Enter' && i < 0 && $('n-res').querySelector('.n-gr')) { e.preventDefault(); l[0].click(); }
+    };
     $('n-q').oninput = seek; $('n-q').onfocus = seek;
     $('n-mode').onclick = function () { setMode(mode === 'light' ? 'dark' : 'light'); };
     $('n-burger').onclick = function () { $('n-side').showModal(); };
