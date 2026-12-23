@@ -231,9 +231,10 @@ html[data-pg=quiz] :is(#first .av,#pv){background:#fff;color:#12133a}
 html:root[data-neo] .nx .tf-favs-menu{display:block;width:100%;text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600;background:transparent;color:var(--ink)}
 html:root[data-neo] .nx .tf-favs-menu:hover{color:var(--a);background:var(--field)}
 .tf-favs-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-block:8px}
-html:root[data-neo] .nx .tf-favs-save{background:#5731bd;color:#fff;border:1px solid #5731bd;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
-html:root[data-neo] .nx .tf-favs-save[aria-pressed=true]{background:#244b8a;border-color:#244b8a}
-html:root[data-neo] .nx .tf-favs-save:hover{filter:brightness(1.15)}
+html:root[data-neo] .nx .tf-favs-save{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600}
+html:root[data-neo] .nx .tf-favs-save svg{width:18px;height:18px}
+html:root[data-neo] .nx .tf-favs-save[aria-pressed=true]{color:var(--a);border-color:var(--a)}html:root[data-neo] .nx .tf-favs-save[aria-pressed=true] svg{fill:currentColor}
+html:root[data-neo] .nx .tf-favs-save:hover{color:var(--ink);border-color:var(--a)}
 html:root[data-neo] .nx .tf-favs-dialog{position:fixed;inset:0;margin:auto;width:min(530px,calc(100% - 28px));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);font:inherit}
 .tf-favs-dialog::backdrop{background:#020410a6}
 .tf-favs-head,.tf-favs-item{display:flex;align-items:center;justify-content:space-between;gap:12px}

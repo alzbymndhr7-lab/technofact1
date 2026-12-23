@@ -78,7 +78,8 @@
       if (!save) return;
       var active = state.items.some(function (x) { return x.path === page.path; });
       save.setAttribute('aria-pressed', String(active));
-      save.textContent = active ? L('إزالة من المحفوظات', 'Remove from saved items') : L('حفظ في المحفوظات', 'Save to saved items');
+      save.innerHTML = Neo.ic('star') + '<span>' + (active ? L('محفوظ', 'Saved') : L('حفظ', 'Save')) + '</span>';
+      save.title = active ? L('اضغط للإزالة من المحفوظات', 'Select to remove from saved items') : L('أضف إلى المحفوظات', 'Add to saved items');
       if (state.error) fail(message);
     }
     function render() {
