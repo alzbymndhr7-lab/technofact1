@@ -127,8 +127,10 @@
     $('n-sideX').onclick = function () { $('n-side').close(); };
     $('n-side').onclick = function (e) { if (e.target === this || e.target.closest('a')) this.close(); };
     if (Neo.i18n) $('n-lang').onclick = $('n-lang2').onclick = function () { $('n-side').close(); Neo.i18n(); };
+    if (window.TFFavorites) window.TFFavorites.mount();
   }
   document.addEventListener('click', function (e) { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); if (r && !e.target.closest('.n-sb')) shut(); if (b && !b.hidden && !e.target.closest('.n-bell')) { b.hidden = true; document.getElementById('n-bell').setAttribute('aria-expanded', false); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var r = document.getElementById('n-res'), b = document.getElementById('n-bellP'); shut(); if (b) b.hidden = true; } });
   window.Neo = { top: top, ROOT: ROOT, mode: function () { return mode; }, setMode: setMode, ic: ic, card: card, meta: meta, title: title, excerpt: excerpt, url: url, catName: catName, esc: esc, i18n: null };
+  var favs = document.createElement('script'); favs.src = ROOT + 'assets/favs.js'; document.head.appendChild(favs);
 })();
