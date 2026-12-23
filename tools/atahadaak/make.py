@@ -54,6 +54,13 @@ async def build(spec, outdir):
         timeline.append(({"kind": "card", "bg": bg, "icon": spec["intro_icon"], "title": spec["intro_title"], "sub": spec["intro_sub"]}, d))
         add_audio(t + 0.1, a); t += d
 
+    for ci, c in enumerate(spec.get("cards", [])):
+        a = await tts(c["voice"], f"{tmp}/c{ci}.mp3")
+        d = len(a) / SR + 0.45
+        add_audio(t, WHOOSH)
+        timeline.append(({"kind": "card", "bg": bg, "icon": c["icon"], "title": c["title"], "sub": c.get("sub", "")}, d))
+        add_audio(t + 0.15, a); t += d
+
     for i, q in enumerate(spec["questions"]):
         base = {"kind": "q", "bg": bg, "q": q["q"], "opts": q["opts"], "ans": q["ans"],
                 "count": (spec.get("label","") + f" • السؤال {i+1} من {n}") if n > 1 else spec.get("label",""), "fact": q.get("fact")}
