@@ -226,3 +226,28 @@ html[data-pg=acad] footer{background:none}
 [dir=ltr] :is(.n-tx h2,.n-tx p,.n-cb h3,.n-pk b,.n-pop a){unicode-bidi:plaintext}
 @media(max-width:1440px){[dir=ltr] .n-nav .o{display:none}}
 html[data-pg=quiz] :is(#first .av,#pv){background:#fff;color:#12133a}
+
+/* Local favorites: shared header controls and native dialog. */
+html:root[data-neo] .nx .tf-favs-menu{display:block;width:100%;text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600;background:transparent;color:var(--ink)}
+html:root[data-neo] .nx .tf-favs-menu:hover{color:var(--a);background:var(--field)}
+.tf-favs-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-block:8px}
+html:root[data-neo] .nx .tf-favs-save{background:#5731bd;color:#fff;border:1px solid #5731bd;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+html:root[data-neo] .nx .tf-favs-save[aria-pressed=true]{background:#244b8a;border-color:#244b8a}
+html:root[data-neo] .nx .tf-favs-save:hover{filter:brightness(1.15)}
+html:root[data-neo] .nx .tf-favs-dialog{position:fixed;inset:0;margin:auto;width:min(530px,calc(100% - 28px));max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);font:inherit}
+.tf-favs-dialog::backdrop{background:#020410a6}
+.tf-favs-head,.tf-favs-item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tf-favs-head h2{font-size:22px;line-height:1.4}
+html:root[data-neo] .nx .tf-favs-note,html:root[data-neo] .nx .tf-favs-status{font-size:14px;color:var(--mut);line-height:1.6}
+html:root[data-neo] .nx .tf-favs-note{margin:12px 0}
+.tf-favs-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.tf-favs-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.tf-favs-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.tf-favs-kind{display:block;font-size:12px;color:var(--mut)}
+html:root[data-neo] .nx .tf-favs-link{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html:root[data-neo] .nx .tf-favs-action{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;min-height:44px;flex:none;max-width:100%;white-space:normal}
+html:root[data-neo] .nx .tf-favs-action:hover:not(:disabled){border-color:var(--a);background:var(--field)}
+html:root[data-neo] .nx .tf-favs-action:disabled{opacity:.55;cursor:default}
+.tf-favs-status:not(:empty){margin-block:8px}
+.tf-favs-dialog :focus-visible,.tf-favs-bar :focus-visible,.n-side .tf-favs-menu:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media(max-width:380px){html:root[data-neo] .nx .tf-favs-dialog{padding:14px}.tf-favs-item{padding:9px;gap:8px}}
