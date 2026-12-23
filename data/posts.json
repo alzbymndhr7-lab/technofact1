@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ios-27-3-1-zero-day-update",
+    "date": "2026-12-23",
+    "tags": [
+      "iphone",
+      "ios",
+      "security"
+    ],
+    "cover": "images/2026/cover-ios-27-3-1-zero-day-update.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تحديث iOS 27.3.1 الطارئ: ثغرة مستغلة ونهاية iOS 26؟",
+      "excerpt": "آبل تصدر تحديث iOS 27.3.1 لسد ثغرة استُغلت في هجمات موجهة، ويبدو أن مستخدمي iOS 26 لن تصلهم إصلاحات جديدة. هذا ما عليك فعله."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-23"
+  },
+  {
     "slug": "forgot-apple-id-password",
     "date": "2026-12-23",
     "tags": [

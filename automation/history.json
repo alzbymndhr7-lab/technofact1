@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "at": "2026-12-23T12:02:19.315Z",
+    "slug": "ios-27-3-1-zero-day-update",
+    "category": "news",
+    "topic": "ios-27-3-1-zero-day",
+    "title": "تحديث iOS 27.3.1 الطارئ: ثغرة مستغلة ونهاية iOS 26؟"
+  },
+  {
+    "date": "2026-12-23",
     "at": "2026-12-23T07:32:00.652Z",
     "slug": "forgot-apple-id-password",
     "category": "security",
