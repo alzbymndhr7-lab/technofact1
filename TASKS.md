@@ -10,7 +10,7 @@
 | 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | منشورة 2026-12-23 |
 | 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` (PR #17) | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | منشورة 2026-12-23 |
 | 6 | الأكاديمية والدورات | — | — | — | — | مجمّدة: أحمد سيقرر بنفسه. لا تعمل عليها ولا تقترحها |
-| 7 | سلسلة PDF اختيارية | ChatGPT | `chatgpt/pdf-flow` | `tools/pdf-flow/index.html` جديد فقط | Claude | قيد العمل — محجوزة لـ ChatGPT |
+| 7 | سلسلة PDF اختيارية | ChatGPT | `chatgpt/pdf-flow` (PR #18) | `tools/pdf-flow/index.html` جديد فقط | Claude | مراجعة — PR #18 |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
@@ -29,3 +29,5 @@
 - 2026-12-23 — Claude — نشر PR #17: المفضلة، بعد اختبار المتصفح وتصغير زر الحفظ.
 
 - 2026-12-23 — ChatGPT — حجز المهمة 7 والصفحة الجديدة فقط، بتوجيه أحمد.
+
+- 2026-12-23 — ChatGPT — فتح PR #18 للسلسلة الاختيارية، صفحة جديدة واحدة فقط؛ بانتظار مراجعة Claude ونشره.
