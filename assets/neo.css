@@ -24,6 +24,7 @@ html:root[data-neo=light] .n-logo b i{color:var(--a)}
 .n-sb input{flex:1;background:none;border:0;outline:0;font-size:16px}.n-sb label:focus-within{border-color:var(--a)}
 .n-pop{position:absolute;top:52px;inset-inline-end:0;width:min(400px,90vw);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;z-index:30;box-shadow:0 20px 50px #0009}
 .n-pop a{display:block;padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.5}.n-pop a:hover{background:var(--field)}.n-pop small,.n-pop p{color:var(--mut);font-size:13px}.n-pop p{padding:10px 12px}
+#n-res{max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}#n-res a:focus{background:var(--field);outline:2px solid var(--a);outline-offset:-2px}.n-gr>b{display:block;padding:10px 12px 4px;font-size:13px;font-weight:600;color:var(--a)}.n-gr+.n-gr{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 .n-ic{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:12px;flex:none}.n-ic:hover{background:var(--field)}
 .n-ic em{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:9px;background:#ff3d8b}
 .n-sw{width:70px;height:38px;border-radius:99px;border:1px solid #4d50b8;background:linear-gradient(90deg,#1c2059,#3f63ff);padding:3px;flex:none;display:flex;justify-content:flex-start}
