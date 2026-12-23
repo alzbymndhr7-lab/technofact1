@@ -20,6 +20,7 @@
     ['compress-pdf', 'optimize', 'ضغط PDF', 'صغّر حجم الملف بثلاثة مستويات، وشاهد كم وفّرت'],
     ['repair-pdf', 'optimize', 'إصلاح PDF', 'أصلح ملفاً تالفاً أو لا يفتح، واستعد ما يمكن منه'],
     ['image-to-pdf', 'convert', 'JPG إلى PDF', 'حوّل الصور إلى ملف PDF واحد، مع الترتيب والهوامش'],
+    ['pdf-flow', 'convert', 'صور إلى PDF مضغوط', 'اجمع صورك في ملف واحد واضغطه في نفس المكان، بدون تنزيل ورفع بين الخطوتين'],
     ['pdf-to-image', 'convert', 'PDF إلى JPG', 'حوّل صفحات PDF إلى صور JPG أو PNG بالدقة التي تريدها'],
     ['pdf-to-text', 'convert', 'PDF إلى نص', 'استخرج النص من الملف بصيغة TXT أو Markdown'],
     ['word-to-pdf', 'convert', 'Word إلى PDF', 'حوّل ملفات docx إلى PDF بدون برنامج Word'],

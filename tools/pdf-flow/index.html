@@ -76,7 +76,7 @@
           <small>JPG، PNG، WebP</small>
           <input id="images" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-describedby="limits">
         </label>
-        <p id="limits" class="flow-summary">حتى 15 صورة، 8 ميغابايت للصورة، و40 ميغابايت إجمالاً. الحد الأقصى لأبعاد الصورة 20 مليون بكسل. تُحوّل الصور إلى JPEG بخلفية بيضاء وبحد أقصى 2400 بكسل للضلع الطويل لإنشاء الملف؛ للصور المتحركة تُستخدم لقطة واحدة.</p>
+        <p id="limits" class="flow-summary">حتى 15 صورة، و15 ميغابايت للصورة الواحدة، و60 ميغابايت لكل الصور. تُصغَّر الصور الكبيرة إلى 2400 بكسل للضلع الأطول، وهي دقة مناسبة للطباعة على A4.</p>
         <p id="selection" class="flow-summary"></p>
         <ul class="files" id="list" aria-label="ترتيب صفحات الملف"></ul>
         <div class="grid2" id="options" hidden>
@@ -138,7 +138,7 @@
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); }, T = window.TFPDF;
-  var MiB = 1024 * 1024, MAX_COUNT = 15, MAX_FILE = 8 * MiB, MAX_TOTAL = 40 * MiB, MAX_PIXELS = 20000000;
+  var MiB = 1024 * 1024, MAX_COUNT = 15, MAX_FILE = 15 * MiB, MAX_TOTAL = 60 * MiB, MAX_PIXELS = 51000000;
   var files = [], original = null, compressed = null, step = 1, busy = false;
   function st(text, cls){ $('status').textContent = text || ''; $('status').className = 'flow-status ' + (cls || ''); }
   function total(){ return files.reduce(function(sum, f){ return sum + f.size; }, 0); }
@@ -161,9 +161,9 @@
     var reasons = new Set();
     for (var f of filesToAdd) {
       if (!/\.(jpe?g|png|webp)$/i.test(f.name) && !/^image\/(jpeg|png|webp)$/i.test(f.type)) { reasons.add('الصيغ المدعومة: JPG وPNG وWebP فقط.'); continue; }
-      if (!f.size || f.size > MAX_FILE) { reasons.add('الصورة فارغة أو تتجاوز 8 ميغابايت.'); continue; }
+      if (!f.size || f.size > MAX_FILE) { reasons.add('الصورة فارغة أو تتجاوز 15 ميغابايت.'); continue; }
       if (files.length >= MAX_COUNT) { reasons.add('وصلت إلى الحد الأقصى: 15 صورة.'); break; }
-      if (total() + f.size > MAX_TOTAL) { reasons.add('يتجاوز المجموع 40 ميغابايت.'); continue; }
+      if (total() + f.size > MAX_TOTAL) { reasons.add('يتجاوز المجموع 60 ميغابايت.'); continue; }
       files.push(f);
     }
     draw(); st(Array.from(reasons).join(' '), reasons.size ? 'warn-t' : '');
@@ -264,7 +264,7 @@
       st('جارٍ تجهيز الصورة ' + (i+1) + ' من ' + files.length + '…'); await tick();
       var result;
       try { result = await imageJpeg(files[i]); }
-      catch(e){ throw new Error('تعذّر فتح الصورة «' + files[i].name + '». تأكد من صيغتها وألا تتجاوز 20 مليون بكسل.'); }
+      catch(e){ throw new Error('تعذّر فتح الصورة «' + files[i].name + '». تأكد من صيغتها وألا تتجاوز 50 ميغابكسل.'); }
       var dims = sheet(result.w,result.h,paper,orientation);
       var page = doc.addPage([dims.pw,dims.ph]), embedded = await doc.embedJpg(result.bytes);
       page.drawImage(embedded,{x:(dims.pw-dims.w)/2,y:(dims.ph-dims.h)/2,width:dims.w,height:dims.h});
