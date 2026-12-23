@@ -9,7 +9,7 @@
 | 3 | إضافة 33 أداة لقائمتي الخريطة (ملف محمي، يلزم إذن محدد) | Claude | `claude/sitemap-tools` (PR #13) | `automation/publish.mjs`, `admin.html` | ChatGPT | منشورة 2026-12-23 |
 | 4 | البحث الموحد | Claude | `claude/unified-search` (PR #14) | `assets/neo.js`, `assets/neo.css` | ChatGPT | منشورة 2026-12-23 |
 | 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` (PR #17) | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | منشورة 2026-12-23 |
-| 6 | الأكاديمية والدورات | — | — | — | — | مجمّدة: أحمد سيقرر بنفسه. لا تعمل عليها ولا تقترحها |
+| 6 | دورات بفيديوهات يوتيوب (مشغّل رسمي وبإذن أصحابها) | — | — | — | — | مرحلة الاستئذان، يديرها أحمد. لا بناء قبل الموافقات |
 | 7 | سلسلة PDF اختيارية | ChatGPT | `chatgpt/pdf-flow` (PR #18) | `tools/pdf-flow/index.html` جديد فقط | Claude | منشورة 2026-12-23 |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
