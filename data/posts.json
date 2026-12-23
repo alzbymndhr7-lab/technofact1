@@ -1,5 +1,27 @@
 [
   {
+    "slug": "forgot-apple-id-password",
+    "date": "2026-12-23",
+    "tags": [
+      "apple",
+      "iphone",
+      "security"
+    ],
+    "cover": "images/2026/cover-forgot-apple-id-password.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "نسيت كلمة سر الآبل آيدي؟ طرق الاسترجاع الرسمية خطوة بخطوة",
+      "excerpt": "نسيت كلمة سر الابل ايدي؟ غيّرها من جهاز مسجّل أو عبر جهاز صديق أو موقع iforgot، وتعرّف على استرداد الحساب."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-23"
+  },
+  {
     "slug": "recover-hacked-discord-account",
     "date": "2026-12-22",
     "tags": [
