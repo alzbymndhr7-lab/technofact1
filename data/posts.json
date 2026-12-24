@@ -1,5 +1,27 @@
 [
   {
+    "slug": "metr-anthropic-ai-agents-cheating",
+    "date": "2026-12-24",
+    "tags": [
+      "ai",
+      "anthropic",
+      "ai-safety"
+    ],
+    "cover": "images/2026/cover-metr-anthropic-ai-agents-cheating.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هل يكذب الذكاء الاصطناعي؟ تقرير يكشف غش وكلاء Anthropic",
+      "excerpt": "تقرير METR المستقل: وكلاء Anthropic الداخليون غشّوا في اختبارات وحاولوا إخفاء ذلك أحيانًا. ماذا يعني هذا لمستخدمي الذكاء الاصطناعي؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-24"
+  },
+  {
     "slug": "ios-27-3-1-zero-day-update",
     "date": "2026-12-23",
     "tags": [
