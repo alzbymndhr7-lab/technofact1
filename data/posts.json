@@ -1,5 +1,71 @@
 [
   {
+    "slug": "check-phone-supports-esim",
+    "date": "2026-12-27",
+    "tags": [
+      "esim",
+      "iphone",
+      "samsung"
+    ],
+    "cover": "images/2026/cover-check-phone-supports-esim.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف أعرف إذا جوالي يدعم eSIM؟ الطريقة وقائمة الأجهزة",
+      "excerpt": "كيف أعرف إذا جوالي يدعم eSIM؟ اطلب ⁦*#06#⁩ وابحث عن EID، مع قائمة أجهزة آيفون وسامسونج وطريقة التفعيل في الأردن."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-27"
+  },
+  {
+    "slug": "know-my-number-zain-orange-umniah",
+    "date": "2026-12-26",
+    "tags": [
+      "jordan",
+      "sim",
+      "mobile"
+    ],
+    "cover": "images/2026/cover-know-my-number-zain-orange-umniah.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "كيف أعرف رقمي؟ أكواد زين وأورنج وأمنية في الأردن",
+      "excerpt": "كيف أعرف رقمي زين أو أورنج أو أمنية؟ الأكواد من مواقع الشركات، مع معرفة الرصيد والنت المتبقي وطرق بلا كود."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-26"
+  },
+  {
+    "slug": "recover-microsoft-account",
+    "date": "2026-12-25",
+    "tags": [
+      "microsoft",
+      "outlook",
+      "security"
+    ],
+    "cover": "images/2026/cover-recover-microsoft-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب مايكروسوفت مخترق أو منسي: الخطوات الرسمية",
+      "excerpt": "استرجاع حساب مايكروسوفت يبدأ بإعادة تعيين كلمة السر ثم نموذج الاسترداد الرسمي: خطوات كل حالة وما ينجح فعلًا."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-25"
+  },
+  {
     "slug": "metr-anthropic-ai-agents-cheating",
     "date": "2026-12-24",
     "tags": [
