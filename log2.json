@@ -320,5 +320,23 @@
   "topic": "اختبر حالك بـ3 أسئلة: HTML img، Excel AVERAGE، Python len",
   "file": "scheduler-data:media/reels/tf-136.mp4",
   "academy": true
+ },
+ {
+  "id": "137",
+  "date": "2026-12-24",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Linux: pwd",
+  "file": "scheduler-data:media/reels/tf-137.mp4",
+  "academy": true
+ },
+ {
+  "id": "138",
+  "date": "2026-12-24",
+  "slot": "20:00",
+  "format": "hook+list x3+phone+cta",
+  "topic": "أي باقة إلك؟ الفرق بين 90 و180 و350",
+  "file": "scheduler-data:media/reels/tf-138.mp4",
+  "academy": false
  }
 ]
