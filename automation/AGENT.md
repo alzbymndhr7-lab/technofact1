@@ -38,6 +38,26 @@ The owner wants every article to target real Google searches by Arab users, so i
 5. Add `"query":"<the target query>"` to post.json and to the history entry so later runs avoid it.
 Never invent search volumes or claim something "is the most searched" — just use the suggestions.
 
+## 1c. Write what others got wrong or left out (owner's instruction, 25 Dec 2026)
+Prefer questions where the existing Arabic pages are weak, and make the article better than them. Applies to
+**pick** and **security** in every run; for **news**, use it to choose the angle.
+1. Before settling on the target query, WebSearch it and open 2–3 of the Arabic pages that already answer it.
+   Look for a real gap: wrong or outdated steps, codes or menus from another country, pages that contradict each
+   other, a missing case (no phone number, older version, a phone bought abroad), nothing specific to Jordan or the region.
+   If those pages already answer it well and you have nothing to add, choose another query.
+2. Check the disputed point on the official source (the company's own site or help pages) and give the correct answer.
+   If the official source does not say, write that plainly; never fill the gap from the weak pages.
+3. Say the correction inside the article in a short, clear section: what is circulating, and what the official
+   source says. Do not name or attack the other sites, and never claim others are wrong unless you verified it.
+4. Local questions are the best gaps (Jordan first, then Iraq, Egypt, Syria, the Gulf): telecom operators, local apps
+   and services, what works here and what does not. State which country each code, price or step is for.
+5. Write short codes such as *178# between the invisible characters U+2066 and U+2069, otherwise they show reversed
+   in Arabic text; escape the star in Markdown (`\*178#`). In the FIRST paragraph spell codes in words, because
+   the Facebook post is made from it and drops the symbols * and #.
+Model article: `content/know-my-number-zain-orange-umniah.ar.md` (many sites give Zain Iraq's code as Zain Jordan's;
+the article gives the code from Zain Jordan's own site and explains the mix-up).
+In the final report add one line: what gap this article fills.
+
 ## 2. Pick the topic by category
 - **security** — how to protect, secure or recover your account on ONE social network or popular app per article. Pick the platform AND the angle (protect / recover hacked / privacy / scam messages / 2FA problems) from what autocomplete shows people search most for it.
   Rotate through this list in order, skipping any whose `topic` appears in the last 20 security
