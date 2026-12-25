@@ -338,5 +338,23 @@
   "topic": "أي باقة إلك؟ الفرق بين 90 و180 و350",
   "file": "scheduler-data:media/reels/tf-138.mp4",
   "academy": false
+ },
+ {
+  "id": "139",
+  "date": "2026-12-25",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Python: فهرس الليستة [1]",
+  "file": "scheduler-data:media/reels/tf-139.mp4",
+  "academy": true
+ },
+ {
+  "id": "140",
+  "date": "2026-12-25",
+  "slot": "20:00",
+  "format": "hook+phone+list+phone+list+cta",
+  "topic": "شو مكتوب على شهادتك؟ محتويات الشهادة وصفحة التحقق",
+  "file": "scheduler-data:media/reels/tf-140.mp4",
+  "academy": true
  }
 ]
