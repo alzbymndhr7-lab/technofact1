@@ -1,5 +1,28 @@
 [
   {
+    "slug": "whatsapp-post-quantum-encryption",
+    "date": "2026-12-25",
+    "tags": [
+      "whatsapp",
+      "encryption",
+      "quantum",
+      "privacy"
+    ],
+    "cover": "images/2026/cover-whatsapp-post-quantum-encryption.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "واتساب يبدأ تشفيرًا مقاومًا للحواسيب الكمومية: ماذا يعني لك؟",
+      "excerpt": "واتساب بدأ تشفيرًا مقاومًا للحواسيب الكمومية للمحادثات الفردية تلقائيًا، فما الذي يشمله وما الذي لم يشمله بعد؟"
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-25"
+  },
+  {
     "slug": "whatsapp-verification-code-not-arriving",
     "date": "2026-12-25",
     "tags": [

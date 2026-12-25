@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-25",
+    "at": "2026-12-25T12:03:34.854Z",
+    "slug": "whatsapp-post-quantum-encryption",
+    "category": "news",
+    "topic": "whatsapp-post-quantum-encryption",
+    "title": "واتساب يبدأ تشفيرًا مقاومًا للحواسيب الكمومية: ماذا يعني لك؟",
+    "query": "تشفير واتساب ما بعد الكمومي"
+  },
+  {
+    "date": "2026-12-25",
     "at": "2026-12-25T07:33:11.610Z",
     "slug": "whatsapp-verification-code-not-arriving",
     "category": "security",
