@@ -679,6 +679,20 @@
       "id": "1519337334591628_122115930897560357",
       "at": "2026-12-24T06:52:28.452Z",
       "attempts": 1
+    },
+    "whatsapp-verification-code-not-arriving": {
+      "state": "posted",
+      "kind": "new",
+      "id": "1519337334591628_122116285233560357",
+      "at": "2026-12-25T07:33:58.110Z",
+      "attempts": 1
+    },
+    "recover-microsoft-account": {
+      "state": "posted",
+      "kind": "new",
+      "id": "1519337334591628_122116285257560357",
+      "at": "2026-12-25T07:33:58.110Z",
+      "attempts": 1
     }
   }
 }
