@@ -356,5 +356,23 @@
   "topic": "شو مكتوب على شهادتك؟ محتويات الشهادة وصفحة التحقق",
   "file": "scheduler-data:media/reels/tf-140.mp4",
   "academy": true
+ },
+ {
+  "id": "141",
+  "date": "2026-12-26",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي SQL: WHERE",
+  "file": "scheduler-data:media/reels/tf-141.mp4",
+  "academy": true
+ },
+ {
+  "id": "142",
+  "date": "2026-12-26",
+  "slot": "20:00",
+  "format": "hook+list+phone+list+stat+cta",
+  "topic": "أول شاشة بموقعك بتقرر كل شي",
+  "file": "scheduler-data:media/reels/tf-142.mp4",
+  "academy": false
  }
 ]

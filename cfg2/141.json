@@ -1,0 +1,57 @@
+{
+ "accent": "#34d399",
+ "accent2": "#fbbf24",
+ "bpm": 106,
+ "seed": 141,
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "تحدي SQL",
+   "lines": [
+    "سؤال SQL",
+    "<span class='hl2'>بتعرف جوابه؟</span>"
+   ],
+   "say": "سؤال SQL، بتعرف جوابه؟"
+  },
+  {
+   "type": "list",
+   "title": "أي كلمة بتفلتر الصفوف<br><span class='hl'>حسب شرط؟</span>",
+   "items": [
+    "ORDER BY",
+    "WHERE",
+    "GROUP BY"
+   ],
+   "say": "بدك تجيب بس الزبائن اللي من عمّان. أي كلمة بتستخدم؟ ORDER BY، WHERE، ولا GROUP BY؟"
+  },
+  {
+   "type": "list",
+   "title": "<span class='hl'>الجواب</span>",
+   "items": [
+    "WHERE",
+    "بتحط الشرط بعد FROM",
+    "ORDER BY للترتيب بس"
+   ],
+   "say": "الجواب WHERE. بتحط الشرط بعد FROM، أما ORDER BY للترتيب بس."
+  },
+  {
+   "type": "phone",
+   "img": "academy-exam.jpg",
+   "label": "امتحان <span class='hl'>SQL</span>",
+   "badges": [
+    "4 مستويات",
+    "40 سؤال",
+    "60 دقيقة"
+   ],
+   "scroll": 0.2,
+   "say": "وبأكاديمية تكنو فاكت في امتحان SQL بأربع مستويات، أربعين سؤال بستين دقيقة."
+  },
+  {
+   "type": "cta",
+   "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>",
+   "pill": "امتحان + شهادة",
+   "phone": "+962 79 158 7603",
+   "note": "الرابط بالبايو",
+   "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."
+  }
+ ]
+}
