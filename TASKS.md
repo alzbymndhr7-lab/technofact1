@@ -11,6 +11,7 @@
 | 5 | المفضلة المحلية (بعد 4) | ChatGPT | `chatgpt/favorites` (PR #17) | `assets/favs.js` جديد، `assets/neo.js`، `assets/neo.css` | Claude | منشورة 2026-12-23 |
 | 6 | دورات بفيديوهات يوتيوب (مشغّل رسمي وبإذن أصحابها) | — | — | — | — | مرحلة الاستئذان، يديرها أحمد. لا بناء قبل الموافقات |
 | 7 | سلسلة PDF اختيارية | ChatGPT | `chatgpt/pdf-flow` (PR #18) | `tools/pdf-flow/index.html` جديد فقط | Claude | منشورة 2026-12-23 |
+| 8 | تسليم نماذج المواقع العشرين إلى Claude بطلب أحمد | ChatGPT | `chatgpt/studio-20` | `studio-20/*` فقط | Claude | قيد العمل |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
