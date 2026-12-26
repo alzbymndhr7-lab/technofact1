@@ -48,6 +48,7 @@
     ['p/', 'كل المقالات', 'All articles', 'مدونة شروحات blog'],
     ['academy/', 'الأكاديمية', 'Academy', 'امتحان شهادة اختبار exam certificate'],
     ['academy/verify.html', 'تحقق من شهادة', 'Verify a certificate', 'رقم الشهادة اكاديمية'],
+    ['showcase/', 'المعرض', 'Showcase', 'برامج شركات موارد بشرية رواتب مكتب مدير مشاريع مواقع نماذج'],
     ['atahadaak/', 'اتحداك', 'Atahadaak quiz', 'تحدي اسئلة مسابقة'],
     ['order/', 'اطلب موقعك', 'Get a website', 'تصميم موقع مواقع ويب متجر'],
     ['order/pricing.html', 'الباقات والأسعار', 'Pricing', 'سعر تكلفة كم دينار باقة تصميم موقع'],
@@ -92,14 +93,14 @@
       return '<a href="' + (path === '' && here === ROOT ? '#home' : full) + '" class="' + (cls || '') + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + L(ar, eng) + '</a>';
     }
     box.innerHTML = SPRITE + '<header class="n-w n-top"><a class="n-logo" href="' + (here === ROOT ? '#home' : ROOT) + '" aria-label="Techno Fact"><svg width="50" height="46" viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#n-lg)" d="M9 2h40l-3.500 9H29l-8 26c-1.500 5-5 7-11 7l10.500-33H5.500C5.500 6 6.500 3.500 9 2zM31 18h13l-3 8H28.500z"/></svg><span><b>Techno<i>Fact</i></b><small>' + L('أخبار وشروحات تقنية بالعربي', 'Tech news & guides in Arabic') + '</small></span></a>' +
-      '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + a('p/', 'المقالات', 'Articles') + a('tools/', 'الأدوات', 'Tools', 'o') + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
+      '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('p/', 'المقالات', 'Articles') + a('tools/', 'الأدوات', 'Tools', 'o') + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
       '<div class="n-sb"><label><input id="n-q" type="search" autocomplete="off" placeholder="' + L('ابحث عن أداة أو مقال...', 'Search tools and articles...') + '" aria-label="' + L('ابحث في الموقع', 'Search the site') + '">' + ic('find') + '</label><div class="n-pop" id="n-res" hidden></div></div>' +
       '<div class="n-bell" style="position:relative"><button class="n-ic" id="n-bell" aria-label="' + L('آخر المقالات', 'Latest articles') + '" aria-expanded="false">' + ic('bell') + '<em></em></button><div class="n-pop" id="n-bellP" hidden></div></div>' +
       (Neo.i18n ? '<button class="n-ic n-lang" id="n-lang" aria-label="Language">' + L('EN', 'ع') + '</button>' : '') +
       '<button class="n-sw" id="n-mode" aria-label="' + L('الوضع الليلي أو النهاري', 'Dark or light mode') + '"><span><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></span></button>' +
       '<button class="n-ic" id="n-burger" aria-label="' + L('كل الصفحات', 'All pages') + '">' + ic('menu', 'width:30px;height:30px') + '</button></header>' +
       '<dialog class="n-side" id="n-side"><div><b>' + L('كل الصفحات', 'All pages') + '</b><button class="n-ic" id="n-sideX" aria-label="' + L('إغلاق', 'Close') + '">' + ic('x') + '</button></div>' +
-      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('academy/', 'الأكاديمية', 'Academy') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('#about', 'عنّي', 'About') +
+      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('#about', 'عنّي', 'About') +
       '<a class="n-g" href="' + ROOT + 'order/">' + L('اطلب موقعك', 'Get a website') + '</a>' + a('order/pricing.html', 'الباقات والأسعار', 'Pricing') + a('academy/verify.html', 'تحقق من شهادة', 'Verify a certificate') + a('contact/', 'اتصل بنا', 'Contact') + a('about/', 'من نحن', 'About us') + a('privacy/', 'سياسة الخصوصية', 'Privacy') +
       (Neo.i18n ? '<button class="n-side-lang" id="n-lang2">' + L('English', 'العربية') + '</button>' : '') + '</dialog>';
     var $ = function (i) { return document.getElementById(i); };
