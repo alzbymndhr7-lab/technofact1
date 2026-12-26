@@ -12,7 +12,7 @@
 | 6 | دورات بفيديوهات يوتيوب (مشغّل رسمي وبإذن أصحابها) | — | — | — | — | مرحلة الاستئذان، يديرها أحمد. لا بناء قبل الموافقات |
 | 7 | سلسلة PDF اختيارية | ChatGPT | `chatgpt/pdf-flow` (PR #18) | `tools/pdf-flow/index.html` جديد فقط | Claude | منشورة 2026-12-23 |
 | 8 | تسليم نماذج المواقع العشرين إلى Claude بطلب أحمد | ChatGPT | `chatgpt/studio-20` | `studio-20/*` فقط | Claude | مراجعة · PR #20 |
-| 9 | تسليم غَرْزة إلى Claude | ChatGPT | `chatgpt/gharza` | `showcase/gharza/index.html` | Claude | قيد العمل |
+| 9 | تسليم غَرْزة إلى Claude | ChatGPT | `chatgpt/gharza` | `showcase/gharza/index.html` | Claude | مراجعة · PR #21 |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
