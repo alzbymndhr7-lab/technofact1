@@ -1,5 +1,28 @@
 [
   {
+    "slug": "iphone-airdrop-no-tap-flaw",
+    "date": "2026-12-26",
+    "tags": [
+      "iphone",
+      "airdrop",
+      "security",
+      "ios"
+    ],
+    "cover": "images/2026/cover-iphone-airdrop-no-tap-flaw.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ثغرة الإيردروب في الآيفون: ملف يُفتح وحده؟ احمِ جهازك الآن",
+      "excerpt": "ثغرة الإيردروب في الآيفون سمحت بفتح ملف PDF دون لمسة حتى مع «جهات الاتصال فقط»: حدّث إلى iOS 27.3.1 واجعل الاستلام مطفأً."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-26"
+  },
+  {
     "slug": "whatsapp-post-quantum-encryption",
     "date": "2026-12-25",
     "tags": [
