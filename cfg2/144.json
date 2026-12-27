@@ -1,0 +1,15 @@
+{
+ "accent": "#a3e635",
+ "accent2": "#60a5fa",
+ "bpm": 108,
+ "seed": 144,
+ "scenes": [
+  {"type": "hook", "kick": "أكاديمية تكنو فاكت", "lines": ["اختبر حالك", "<span class='hl2'>بـ3 أسئلة</span>"], "say": "جاوب على تلات أسئلة!"},
+  {"type": "list", "title": "أي دالة Excel<br>بتعدّ خلايا <span class='hl'>الأرقام</span>؟", "items": ["SUM", "COUNT", "MAX"], "say": "بالإكسل، أي دالة بتعدّ الخلايا اللي فيها أرقام؟ SUM ولا COUNT ولا MAX؟"},
+  {"type": "list", "title": "أي خاصية CSS<br>بتغيّر <span class='hl'>حجم الخط</span>؟", "items": ["color", "margin", "font-size"], "say": "بالـ CSS، أي خاصية بتغيّر حجم الخط؟ color، ولا margin، ولا font-size؟"},
+  {"type": "list", "title": "أي أمر بيفحص<br><span class='hl'>الاتصال</span> بجهاز تاني؟", "items": ["ping", "dir", "cls"], "say": "بالشبكات، أي أمر بيفحص الاتصال بجهاز تاني؟ ping ولا dir ولا cls؟"},
+  {"type": "list", "title": "<span class='hl'>الأجوبة</span>", "items": ["الأول COUNT", "التاني font-size", "التالت ping"], "say": "الأجوبة: الأول COUNT، التاني font-size، والتالت ping. كم جبت؟"},
+  {"type": "phone", "img": "academy-exam.jpg", "label": "الامتحان <span class='hl'>الحقيقي</span>", "badges": ["40 سؤال", "60 دقيقة", "النجاح 70%"], "scroll": 0, "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."},
+  {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+ ]
+}

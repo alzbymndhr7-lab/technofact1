@@ -374,5 +374,23 @@
   "topic": "أول شاشة بموقعك بتقرر كل شي",
   "file": "scheduler-data:media/reels/tf-142.mp4",
   "academy": false
+ },
+ {
+  "id": "143",
+  "date": "2026-12-27",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي الأمن السيبراني: https والقفل",
+  "file": "scheduler-data:media/reels/tf-143.mp4",
+  "academy": true
+ },
+ {
+  "id": "144",
+  "date": "2026-12-27",
+  "slot": "20:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: Excel COUNT، CSS font-size، ping",
+  "file": "scheduler-data:media/reels/tf-144.mp4",
+  "academy": true
  }
 ]
