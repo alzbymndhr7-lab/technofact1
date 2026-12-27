@@ -1,5 +1,28 @@
 [
   {
+    "slug": "blackboard-global-outage-security-incident",
+    "date": "2026-12-27",
+    "tags": [
+      "blackboard",
+      "outage",
+      "security",
+      "education"
+    ],
+    "cover": "images/2026/cover-blackboard-global-outage-security-incident.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "عطل بلاك بورد عالميًا: ماذا حدث وماذا يفعل الطلاب الآن؟",
+      "excerpt": "عطل بلاك بورد سببه إيقاف الشركة منصتها عالميًا بعد حادث أمني يوم 26 ديسمبر، وهذا ما نعرفه وما يجب أن تفعله."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-27"
+  },
+  {
     "slug": "forgot-google-account-after-factory-reset",
     "date": "2026-12-26",
     "tags": [
