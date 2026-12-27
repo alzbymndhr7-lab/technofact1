@@ -1,5 +1,27 @@
 [
   {
+    "slug": "phone-receives-calls-but-cannot-call",
+    "date": "2026-12-27",
+    "tags": [
+      "android",
+      "iphone",
+      "calls"
+    ],
+    "cover": "images/2026/cover-phone-receives-calls-but-cannot-call.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "الموبايل يستقبل مكالمات ولا يتصل؟ الأسباب والحل بالترتيب",
+      "excerpt": "حل مشكلة الموبايل يستقبل مكالمات ولا يتصل: افحص الاشتراك وحظر المكالمات والاتصال الثابت والشريحة المختارة قبل أي إعادة ضبط."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-27"
+  },
+  {
     "slug": "activate-sanad-digital-id",
     "date": "2026-12-27",
     "tags": [
