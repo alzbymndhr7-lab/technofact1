@@ -721,6 +721,20 @@
       "id": "1519337334591628_122116788885560357",
       "at": "2026-12-26T20:50:22.933Z",
       "attempts": 1
+    },
+    "blackboard-global-outage-security-incident": {
+      "state": "posted",
+      "kind": "new",
+      "id": "1519337334591628_122116963911560357",
+      "at": "2026-12-27T11:59:11.334Z",
+      "attempts": 1
+    },
+    "check-phone-supports-esim": {
+      "state": "posted",
+      "kind": "new",
+      "id": "1519337334591628_122116963989560357",
+      "at": "2026-12-27T11:59:11.334Z",
+      "attempts": 1
     }
   }
 }
