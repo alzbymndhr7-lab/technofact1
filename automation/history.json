@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-27",
+    "at": "2026-12-27T19:38:59.854Z",
+    "slug": "activate-sanad-digital-id",
+    "category": "pick",
+    "topic": "sanad-digital-id",
+    "title": "تفعيل الهوية الرقمية سند من التطبيق دون زيارة المحطة",
+    "query": "تفعيل الهوية الرقمية سند"
+  },
+  {
+    "date": "2026-12-27",
     "at": "2026-12-27T11:58:10.984Z",
     "slug": "blackboard-global-outage-security-incident",
     "category": "news",

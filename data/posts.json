@@ -1,5 +1,27 @@
 [
   {
+    "slug": "activate-sanad-digital-id",
+    "date": "2026-12-27",
+    "tags": [
+      "sanad",
+      "jordan",
+      "digital-id"
+    ],
+    "cover": "images/2026/cover-activate-sanad-digital-id.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "تفعيل الهوية الرقمية سند من التطبيق دون زيارة المحطة",
+      "excerpt": "تفعيل الهوية الرقمية سند صار ممكنًا من التطبيق نفسه: الشروط والخطوات ومتى تحتاج إلى محطة سند."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-27"
+  },
+  {
     "slug": "blackboard-global-outage-security-incident",
     "date": "2026-12-27",
     "tags": [
