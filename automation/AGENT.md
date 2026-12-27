@@ -36,6 +36,11 @@ The owner wants every article to target real Google searches by Arab users, so i
      `## أسئلة شائعة` section at the end (question as `###`, 2–3 sentence answer).
    - The excerpt is a one-line answer that includes the target query.
 5. Add `"query":"<the target query>"` to post.json and to the history entry so later runs avoid it.
+6. **If autocomplete does not load** (WebFetch is refused, waits for a permission nobody answers, or errors): do not
+   retry it more than once and do NOT skip the run. Choose the target query with WebSearch instead: search 4–6 seeds
+   and take a question that real pages and forums in the results show people asking. This replaces the "actually
+   returned by autocomplete/Trends in this run" rule in step 3; the other rules still apply. Open pages through links
+   that WebSearch returned. Say in the final report that autocomplete was not available.
 Never invent search volumes or claim something "is the most searched" — just use the suggestions.
 
 ## 1c. Write what others got wrong or left out (owner's instruction, 25 Dec 2026)
@@ -118,7 +123,10 @@ you may link the relevant tool inline once. Never invent other tool URLs.
    not cut off; if it is, shorten the title and rerun after `git checkout -- . && git clean -fd -e automation/tmp`.
 4. Commit everything except `automation/tmp/` with message `Add post: <slug> [auto]` and push to `main`.
    On a rejected push: `git pull --rebase` and push again (max 3 tries).
-5. Report: title, category, the post URL `https://alzbymndhr7-lab.github.io/technofact1/p/<slug>/`.
+5. Check that it really arrived: `git fetch origin main && git cat-file -e origin/main:content/<slug>.ar.md`. If this fails
+   the article is NOT published: fix the push, and never report success without this check. If nothing was published,
+   the FIRST line of the report must be "NOT PUBLISHED" (in Arabic: لم يُنشر المقال) with the exact step that stopped it.
+6. Report: title, category, the post URL `https://alzbymndhr7-lab.github.io/technofact1/p/<slug>/`.
 
 ## Never
 - Never edit `admin.html`, `index.html`, `data/settings.json` or other posts.
