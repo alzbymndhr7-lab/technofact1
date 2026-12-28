@@ -392,5 +392,23 @@
   "topic": "اختبر حالك بـ3 أسئلة: Excel COUNT، CSS font-size، ping",
   "file": "scheduler-data:media/reels/tf-144.mp4",
   "academy": true
+ },
+ {
+  "id": "145",
+  "date": "2026-12-28",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Word: Ctrl+Enter فاصل صفحة",
+  "file": "scheduler-data:media/reels/tf-145.mp4",
+  "academy": true
+ },
+ {
+  "id": "146",
+  "date": "2026-12-28",
+  "slot": "20:00",
+  "format": "hook+ba+list x2+cta",
+  "topic": "قبل وبعد: موقع عيادة قديم مقابل جديد + الباقات",
+  "file": "scheduler-data:media/reels/tf-146.mp4",
+  "academy": false
  }
 ]

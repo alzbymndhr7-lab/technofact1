@@ -1,0 +1,13 @@
+{
+ "accent": "#34d399",
+ "accent2": "#60a5fa",
+ "bpm": 110,
+ "seed": 146,
+ "scenes": [
+  {"type": "hook", "kick": "قبل وبعد", "lines": ["موقع عيادتك", "<span class='hl2'>لسا هيك؟</span>"], "say": "موقع عيادتك لسا هيك؟"},
+  {"type": "ba", "img": "demo-clinic.jpg", "old_title": "Medical Clinic", "old_marquee": "Welcome to our clinic website!!!", "old_p1": "Best doctors", "old_p2": "Call for appointment", "old_box": "Page under construction", "say": "من موقع قديم ما بينقرأ عالموبايل، لموقع مرتب بيعرض عيادتك صح."},
+  {"type": "list", "title": "شو <span class='hl'>بتاخد</span>؟", "items": ["تصميم يناسب الموبايل", "زر واتساب واتصال", "خدماتك وساعات الدوام", "خريطة لموقع العيادة"], "say": "تصميم يناسب الموبايل، زر واتساب واتصال، خدماتك وساعات الدوام، وخريطة لموقع العيادة."},
+  {"type": "list", "title": "<span class='hl'>الباقات</span>", "items": ["90 دينار", "180 دينار", "350 دينار"], "say": "والباقات: تسعين دينار، مية وتمانين، وتلتمية وخمسين، حسب حجم موقعك."},
+  {"type": "cta", "title": "اطلب<br><span class='hl2'>موقعك</span>", "pill": "90 / 180 / 350 دينار", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "راسلنا هلأ واطلب موقع عيادتك."}
+ ]
+}
