@@ -48,6 +48,7 @@
     ['p/', 'كل المقالات', 'All articles', 'مدونة شروحات blog'],
     ['academy/', 'الأكاديمية', 'Academy', 'امتحان شهادة اختبار exam certificate'],
     ['academy/verify.html', 'تحقق من شهادة', 'Verify a certificate', 'رقم الشهادة اكاديمية'],
+    ['templates/', 'قوالب', 'Templates', 'قالب قوالب نموذج نماذج بوربوينت عرض شرائح وورد سيره ذاتيه cv اكسل جدول فاتوره ميزانيه رواتب حضور تخرج powerpoint word excel'],
     ['showcase/', 'المعرض', 'Showcase', 'برامج شركات محاسبة مالية فواتير موارد بشرية رواتب مكتب مدير مشاريع مواقع نماذج'],
     ['atahadaak/', 'اتحداك', 'Atahadaak quiz', 'تحدي اسئلة مسابقة'],
     ['order/', 'اطلب موقعك', 'Get a website', 'تصميم موقع مواقع ويب متجر'],
@@ -92,15 +93,22 @@
       var full = ROOT + path, on = path.charAt(0) === '#' ? here === ROOT && location.hash === path : full === ROOT ? here === ROOT && !/^#(blog|projects|office|about|tag)/.test(location.hash) : here.indexOf(full) === 0 && !(path === 'tools/' && here.indexOf('tools/temp-mail/') > 0);
       return '<a href="' + (path === '' && here === ROOT ? '#home' : full) + '" class="' + (cls || '') + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + L(ar, eng) + '</a>';
     }
+    // gallery dropdown: showcase + templates
+    function dd() {
+      var on = here.indexOf(ROOT + 'showcase/') === 0 || here.indexOf(ROOT + 'templates/') === 0;
+      function it(path, ar, eng, sar, seng) { var cur = here.indexOf(ROOT + path) === 0; return '<a href="' + ROOT + path + '"' + (cur ? ' aria-current="page"' : '') + '><b>' + L(ar, eng) + '</b><small>' + L(sar, seng) + '</small></a>'; }
+      return '<div class="n-dd"><button type="button" class="n-ddb' + (on ? ' on' : '') + '" id="n-ddb" aria-expanded="false" aria-controls="n-ddm">' + L('المعرض', 'Showcase') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+        '<div class="n-ddm" id="n-ddm" hidden>' + it('showcase/', 'معرض البرامج والمواقع', 'Apps & websites', 'برامج شركات ومواقع، جرّبها من متصفحك', 'Business apps and sites to try') + it('templates/', 'قوالب', 'Templates', 'بوربوينت ووورد وإكسل جاهزة للتنزيل', 'PowerPoint, Word and Excel, free') + '</div></div>';
+    }
     box.innerHTML = SPRITE + '<header class="n-w n-top"><a class="n-logo" href="' + (here === ROOT ? '#home' : ROOT) + '" aria-label="Techno Fact"><svg width="50" height="46" viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#n-lg)" d="M9 2h40l-3.500 9H29l-8 26c-1.500 5-5 7-11 7l10.500-33H5.500C5.500 6 6.500 3.500 9 2zM31 18h13l-3 8H28.500z"/></svg><span><b>Techno<i>Fact</i></b><small>' + L('أخبار وشروحات تقنية بالعربي', 'Tech news & guides in Arabic') + '</small></span></a>' +
-      '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('p/', 'المقالات', 'Articles') + a('tools/', 'الأدوات', 'Tools', 'o') + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
+      '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + dd() + a('p/', 'المقالات', 'Articles') + a('tools/', 'الأدوات', 'Tools', 'o') + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
       '<div class="n-sb"><label><input id="n-q" type="search" autocomplete="off" placeholder="' + L('ابحث عن أداة أو مقال...', 'Search tools and articles...') + '" aria-label="' + L('ابحث في الموقع', 'Search the site') + '">' + ic('find') + '</label><div class="n-pop" id="n-res" hidden></div></div>' +
       '<div class="n-bell" style="position:relative"><button class="n-ic" id="n-bell" aria-label="' + L('آخر المقالات', 'Latest articles') + '" aria-expanded="false">' + ic('bell') + '<em></em></button><div class="n-pop" id="n-bellP" hidden></div></div>' +
       (Neo.i18n ? '<button class="n-ic n-lang" id="n-lang" aria-label="Language">' + L('EN', 'ع') + '</button>' : '') +
       '<button class="n-sw" id="n-mode" aria-label="' + L('الوضع الليلي أو النهاري', 'Dark or light mode') + '"><span><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></span></button>' +
       '<button class="n-ic" id="n-burger" aria-label="' + L('كل الصفحات', 'All pages') + '">' + ic('menu', 'width:30px;height:30px') + '</button></header>' +
       '<dialog class="n-side" id="n-side"><div><b>' + L('كل الصفحات', 'All pages') + '</b><button class="n-ic" id="n-sideX" aria-label="' + L('إغلاق', 'Close') + '">' + ic('x') + '</button></div>' +
-      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('#about', 'عنّي', 'About') +
+      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('templates/', 'قوالب', 'Templates') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('#about', 'عنّي', 'About') +
       '<a class="n-g" href="' + ROOT + 'order/">' + L('اطلب موقعك', 'Get a website') + '</a>' + a('order/pricing.html', 'الباقات والأسعار', 'Pricing') + a('academy/verify.html', 'تحقق من شهادة', 'Verify a certificate') + a('contact/', 'اتصل بنا', 'Contact') + a('about/', 'من نحن', 'About us') + a('privacy/', 'سياسة الخصوصية', 'Privacy') +
       (Neo.i18n ? '<button class="n-side-lang" id="n-lang2">' + L('English', 'العربية') + '</button>' : '') + '</dialog>';
     var $ = function (i) { return document.getElementById(i); };
@@ -123,6 +131,15 @@
       else if (e.key === 'Enter' && i < 0 && $('n-res').querySelector('.n-gr')) { e.preventDefault(); l[0].click(); }
     };
     $('n-q').oninput = seek; $('n-q').onfocus = seek;
+    (function () {
+      var b = $('n-ddb'), m = $('n-ddm'), w = b.parentNode, t = 0;
+      var at = 0, set = function (o) { if (o && m.hidden) at = Date.now(); m.hidden = !o; b.setAttribute('aria-expanded', o); };
+      b.onclick = function () { if (!m.hidden && Date.now() - at < 600) return; set(m.hidden); };
+      if (matchMedia('(hover:hover)').matches) { w.onmouseenter = function () { clearTimeout(t); set(true); }; w.onmouseleave = function () { t = setTimeout(function () { set(false); }, 180); }; }
+      w.onkeydown = function (e) { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } };
+      document.addEventListener('click', function (e) { if (!w.contains(e.target)) set(false); });
+      w.addEventListener('focusout', function (e) { if (!w.contains(e.relatedTarget)) set(false); });
+    })();
     $('n-mode').onclick = function () { setMode(mode === 'light' ? 'dark' : 'light'); };
     $('n-burger').onclick = function () { $('n-side').showModal(); };
     $('n-sideX').onclick = function () { $('n-side').close(); };
