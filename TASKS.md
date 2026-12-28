@@ -14,7 +14,7 @@
 | 8 | تسليم نماذج المواقع العشرين إلى Claude بطلب أحمد | ChatGPT | `chatgpt/studio-20` | `studio-20/*` فقط | Claude | مراجعة · PR #20 |
 | 9 | تسليم غَرْزة إلى Claude | ChatGPT | `chatgpt/gharza` | `showcase/gharza/index.html` | Claude | مراجعة · PR #21 |
 | 10 | تسليم مكتبة 160 قالباً المعتمدة للنشر | ChatGPT | `chatgpt/templates-160` | `templates-160/*` | Claude | مراجعة · PR #22 |
-| 11 | تسليم 528 نموذج ورقي بطلب أحمد | ChatGPT | `chatgpt/paper-528` | `paper-528/*` | Claude | قيد العمل |
+| 11 | تسليم 528 نموذج ورقي بطلب أحمد | ChatGPT | `chatgpt/paper-528` | `paper-528/*` | Claude | مراجعة · PR #23 |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
