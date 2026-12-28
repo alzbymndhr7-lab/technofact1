@@ -1,5 +1,27 @@
 [
   {
+    "slug": "paypal-account-limited",
+    "date": "2026-12-28",
+    "tags": [
+      "paypal",
+      "security",
+      "phishing"
+    ],
+    "cover": "images/2026/cover-paypal-account-limited.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حساب باي بال مقيد؟ خطوات فك التقييد وكشف الرسالة المزيفة",
+      "excerpt": "حساب باي بال مقيد؟ تحقق من التقييد داخل حسابك أولًا، ثم أكمل الخطوات في مركز حل النزاعات وارفع مستندات واضحة."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-28"
+  },
+  {
     "slug": "samsung-fast-charging-not-working",
     "date": "2026-12-28",
     "tags": [
