@@ -6,8 +6,20 @@
   function blank(l) { return { lang: l, name: '', title: '', phone: '', email: '', city: '', linkedin: '', web: '', extra: [], summary: '', exp: [], edu: [], skills: [], langs: [], certs: [], projects: [], awards: [], vol: [], refs: [], hobbies: [], custom: [], order: [], hide: {}, titles: {} }; }
   var st = { ar: blank('ar'), en: blank('en'), lang: 'ar', photo: '', ps: { x: 50, y: 30, z: 1 }, opt: {} };
   try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.ar) { for (var k in sv) st[k] = sv[k]; } } catch (e) {}
-  var saveT, warned = false;
+  var saveT, warned = false, openS = { me: 1, summary: 1, exp: 1 };
   function persist() { clearTimeout(saveT); saveT = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { if (!warned) { warned = true; toast('المتصفح لا يسمح بالحفظ، فنزّل سيرتك قبل إغلاق الصفحة.'); } } }, 300); }
+  /* coming from the academy after passing an exam: fill what is still empty and add the certificate */
+  var arrived = false;
+  try {
+    var inn = JSON.parse(localStorage.getItem('tf-cv-in')); localStorage.removeItem('tf-cv-in');
+    if (inn) ['ar', 'en'].forEach(function (l) {
+      var d = st[l], nm = String((l === 'ar' ? inn.na : inn.ne) || ''), ct = String(inn[l] || '');
+      if (!d.name) d.name = nm; if (!d.email) d.email = String(inn.em || '');
+      if (ct && !d.certs.some(function (c) { return c.a === ct; })) d.certs.unshift({ a: ct, b: l === 'ar' ? 'أكاديمية تكنو فاكت' : 'Techno Fact Academy', c: '', from: String(inn.y || ''), to: '', text: '' });
+      arrived = true;
+    });
+  } catch (e) {}
+  if (arrived) { openS.certs = 1; persist(); }
   var D = function () { return st[st.lang]; };
   function rowUsed(x) { return Object.keys(x).some(function (k) { return k !== 'id' && k !== 'l' && x[k]; }); }
   function empty(d) { return !['name', 'title', 'phone', 'email', 'city', 'linkedin', 'web', 'summary'].some(function (k) { return d[k]; }) && !['exp', 'edu', 'skills', 'langs', 'certs', 'projects', 'awards', 'vol', 'refs', 'hobbies', 'custom', 'extra'].some(function (k) { return d[k].some(rowUsed); }); }
@@ -108,7 +120,6 @@
   /* ── form ── */
   var LB = { exp: ['الخبرة العملية', 'خبرة', { a: 'المسمى الوظيفي', b: 'الشركة', c: 'المدينة' }, 'كل سطر نقطة. ابدأ بفعل واذكر رقماً، مثل: خفّضت التكاليف 14%'], edu: ['التعليم', 'مؤهل', { a: 'الشهادة والتخصص', b: 'الجامعة أو المدرسة', c: 'المدينة' }, 'المعدل أو مشروع التخرج (اختياري)'], certs: ['الشهادات والدورات', 'شهادة', { a: 'اسم الشهادة', b: 'الجهة المانحة' }, ''], projects: ['المشاريع', 'مشروع', { a: 'اسم المشروع', b: 'دورك أو الرابط' }, 'ماذا أنجزت؟ كل سطر نقطة'], awards: ['الجوائز', 'جائزة', { a: 'اسم الجائزة', b: 'الجهة' }, ''], vol: ['العمل التطوعي', 'عمل تطوعي', { a: 'الدور', b: 'الجهة', c: 'المدينة' }, 'كل سطر نقطة'], refs: ['المعرّفون', 'معرّف', { a: 'الاسم', b: 'الوظيفة والشركة' }, 'الهاتف أو البريد'],
     skills: ['المهارات', 'مهارة'], langs: ['اللغات', 'لغة'], hobbies: ['الاهتمامات', 'اهتمام'], summary: ['نبذة مهنية', ''] };
-  var openS = { me: 1, summary: 1, exp: 1 };
   function inp(l, path, v, o) { o = o || {}; return '<label class="f"><span>' + l + '</span><input data-p="' + path + '" value="' + esc(v) + '" type="' + (o.t || 'text') + '"' + (o.ac ? ' autocomplete="' + o.ac + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.list ? ' list="' + o.list + '"' : '') + ' dir="' + (o.d || 'auto') + '" placeholder="' + esc(o.ph || '') + '"></label>'; }
   function keys() { var d = D(), all = CV.order.concat(d.custom.map(function (c) { return c.id; })), o = d.order.filter(function (k) { return all.indexOf(k) > -1; }); all.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o; }
   function mi(act, ic, lab, dis) { return '<button type="button" class="mi" data-act="' + act + '" aria-label="' + lab + '" title="' + lab + '"' + (dis ? ' disabled' : '') + '>' + ic + '</button>'; }
@@ -196,4 +207,5 @@
 
   $('nAll').textContent = LIST.length;
   route();
+  if (arrived) toast('أضفنا اسمك وإيميلك وشهادتك الجديدة. اختر نموذجاً وكمّل الباقي.');
 })();

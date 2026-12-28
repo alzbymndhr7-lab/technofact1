@@ -215,6 +215,11 @@ h1,h2,h3,.h{font-family:var(--h);letter-spacing:0}
 .expl{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
 .review{margin-top:18px}
 .review li{margin:6px 0;color:var(--mut);unicode-bidi:plaintext}
+.cvb{margin-top:26px;background:#3a22a0;color:#fff;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:center;padding-inline:clamp(20px,3vw,40px);overflow:hidden;text-decoration:none;text-align:start}
+.cvb h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.35;color:#fff;text-wrap:balance}.cvb p{margin:0 0 20px;color:#dcd6ff;font-size:16.5px;max-width:52ch}
+.cvb>div{padding:clamp(22px,3vw,36px) 0}.cvb strong{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:#fff;color:#2a1580;font-size:19px;font-weight:700}
+.cvb img{display:block;width:100%;height:auto;align-self:end;transition:transform .25s}.cvb:hover img{transform:translateY(-6px)}.cvb:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
+@media(max-width:760px){.cvb{grid-template-columns:minmax(0,1fr);gap:0}.cvb>div{padding-bottom:20px}.cvb strong{width:100%;padding:0 12px}.cvb img{max-width:340px;margin:auto}}
 .practice-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px dashed var(--a)}
 footer{border-top:1px solid var(--line);background:#fff;margin-top:56px;padding:22px 0;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
@@ -246,6 +251,12 @@ function dialog(html){$('#dlgBody').innerHTML=html;$('#dlg').classList.add('on')
 function closeDlg(){$('#dlg').classList.remove('on')}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.dataset.close!==undefined)closeDlg()});
 
+/* ---------- invitation to the CV maker ---------- */
+function cvBand(h,p){return `<a class="cvb" data-cv href="../tools/cv-maker/"><div><h2>${h}</h2><p>${p}</p><strong>صمّم سيرتك الذاتية</strong></div><img src="../images/cv-fan.webp" width="800" height="520" alt="" loading="lazy"></a>`}
+/* after a pass, hand the name and the new certificate to the CV page. It stays in this browser, never in the link */
+function cvHandoff(R){const a=V.querySelector('[data-cv]');a&&a.addEventListener('click',()=>{const w=store.get('tfa-who')||{},c=COURSES.find(x=>x.id===R.course),L=LEVELS[R.level];
+  store.set('tf-cv-in',{na:w.na,ne:w.ne,em:w.em,y:String(new Date().getFullYear()),ar:`${R.course_ar}، مستوى ${L.ar}`,en:c?`${c.name_en}, ${L.en} Level`:''})})}
+
 /* ---------- home ---------- */
 const ICON={'البرمجة':['💻','#eef2ff'],'تطوير الويب':['🌐','#e8f6ff'],'تطبيقات الموبايل':['📱','#f3eeff'],'الذكاء الاصطناعي':['🤖','#ecfdf5'],'علوم البيانات':['📊','#fff7e6'],'الأمن السيبراني':['🛡️','#fef2f2'],'الشبكات والسحابة':['☁️','#eef6ff'],'التصميم والمونتاج':['🎨','#fdf2f8'],'البرامج الهندسية':['📐','#f0fdfa'],'المكتبي والأعمال':['💼','#f5f5f4']};
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -269,6 +280,7 @@ function home(){
   </section></div></div>
   <div class="wrap">
   <div class="stats"><div><b>${n||'—'}</b><span>مجال متاح الآن</span></div><div><b>4</b><span>مستويات من سهل لمحترف</span></div><div><b>40</b><span>سؤال خلال 60 دقيقة</span></div><div><b>70%</b><span>علامة النجاح</span></div></div>
+  ${cvBand('معك شهادة؟ اعمل سيرة ذاتية تليق فيها','540 نموذجاً للوظائف ولينكدإن، بالعربي والإنجليزي. عبّئ معلوماتك ونزّلها PDF مجاناً.')}
 
   <section class="sec" id="courses"><span id="try"></span>
     <div class="sec-h"><div><h2>المجالات</h2><p class="sub">افتح المجال، واختار الامتحان أو جرّب امتحان تجريبي مجاني من 10 أسئلة.</p></div>
@@ -414,8 +426,8 @@ async function result(){
     ${ok?'<div class="acts"><button class="btn pri" id="story">بطاقة نتيجتك للستوري</button></div>':''}
     </div></div>
     ${R.review&&R.review.length?`<div class="review"><h3 style="margin:0 0 6px;font-size:18px">راجع هالأسئلة (${R.review.length})</h3><p class="sub" style="margin:0">هدول الأسئلة اللي ما جاوبتها صح. راجع مواضيعها قبل ما تعيد أو تجرّب مستوى أعلى.</p><ol>${R.review.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`:''}
-    </div>${ok?'<div id="certArea"></div>':''}</div>`;
-  if(ok){showCert(R.certificate,$('#certArea'));$('#story').onclick=()=>storyCard(R)}
+    </div>${ok?cvBand('حط شهادتك الجديدة في سيرتك الذاتية',`اسمك وإيميلك وشهادة «${esc(R.course_ar)}» بينضافوا لحالهم. اختر نموذجاً من 540 وكمّل الباقي.`)+'<div id="certArea"></div>':cvBand('لحد ما تعيد الامتحان، جهّز سيرتك الذاتية','540 نموذجاً للوظائف ولينكدإن. عبّئ معلوماتك ونزّلها PDF مجاناً.')}</div>`;
+  if(ok){cvHandoff(R);showCert(R.certificate,$('#certArea'));$('#story').onclick=()=>storyCard(R)}
 }
 
 /* ---------- certificate (also for #cert-ID) ---------- */
@@ -488,7 +500,7 @@ async function practice(id){
       V.innerHTML=`<div class="wrap"><a class="back" href="#courses">→ كل المجالات</a><div class="panel" style="margin-top:6px;text-align:center">
         <h2 style="margin:0 0 6px">نتيجتك التجريبية: ${right} من ${order.length}</h2>
         <p class="sub">${lv?`بناءً على نتيجتك، المستوى «${lv}» ممكن يناسبك بالامتحان الحقيقي.`:'راجع المواضيع اللي غلطت فيها، وبعدها جرّب مستوى «سهل».'} الامتحان الحقيقي فيه 40 سؤال مختلف، وعلامة النجاح 70%.</p>
-        <div class="acts" style="justify-content:center"><a class="btn pri" href="#c-${esc(id)}">قدّم الامتحان الكامل وخذ شهادة</a><button class="btn" id="again">جرّب مرة ثانية</button></div></div></div>`;
+        <div class="acts" style="justify-content:center"><a class="btn pri" href="#c-${esc(id)}">قدّم الامتحان الكامل وخذ شهادة</a><button class="btn" id="again">جرّب مرة ثانية</button></div></div>${cvBand('بتدوّر على شغل؟ جهّز سيرتك الذاتية','540 نموذجاً للوظائف ولينكدإن. عبّئ معلوماتك ونزّلها PDF مجاناً.')}</div>`;
       $('#again').onclick=()=>practice(id);return}
     const q=order[i];
     V.innerHTML=`<div class="wrap"><a class="back" href="#c-${esc(id)}">→ ${esc(name)}</a>
