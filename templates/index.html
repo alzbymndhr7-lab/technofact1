@@ -101,10 +101,20 @@ dialog.v::backdrop{background:#000b}
         '<h3>' + esc(t.title) + '</h3><p>' + esc(t.desc) + '</p>' +
         '<div class="ft"><span class="ty ' + t.type + '">' + TY[t.type][0] + ' · <bdi>.' + t.type + '</bdi></span><small>' + kb(t.size) + '</small><a class="dl" href="' + t.file + '" download="' + esc(t.name || '') + '" data-dl="' + t.id + '">' + DL + 'تنزيل</a></div></article>';
     }).join('') || '<p class="none">لا توجد قوالب بهذا الاسم. جرّب كلمة أخرى.</p>';
+    if (window.__w) watch();
   }
   draw();
+  window.__w = 1;
   // counts
-  D.forEach(function(t){ Promise.all([call('get', 'v-' + t.id), call('get', 'd-' + t.id)]).then(function(r){ C[t.id] = { v: r[0], d: r[1] }; paint(t.id); }); });
+  // counts: only for cards on screen, a few requests at a time (the counter service limits bursts)
+  var Q = [], busy = 0, asked = {};
+  function pump(){ while (busy < 4 && Q.length) { (function(id){ busy++;
+    Promise.all([call('get', 'v-' + id), call('get', 'd-' + id)]).then(function(r){
+      busy--; if (r[0] == null || r[1] == null) { asked[id] = (asked[id] || 1) + 1; if (asked[id] < 4) setTimeout(function(){ Q.push(id); pump(); }, 1500 * asked[id]); }
+      else { C[id] = { v: r[0], d: r[1] }; paint(id); } pump(); }); })(Q.shift()); } }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var id = e.target.dataset.st; io.unobserve(e.target); if (!asked[id] && !C[id]) { asked[id] = 1; Q.push(id); pump(); } }); }, { rootMargin: '300px' }) : null;
+  function watch(){ document.querySelectorAll('[data-st]').forEach(function(el){ if (C[el.dataset.st]) return; if (io) io.observe(el); else if (!asked[el.dataset.st]) { asked[el.dataset.st] = 1; Q.push(el.dataset.st); pump(); } }); }
+  watch();
   var seen = {}; try { seen = JSON.parse(sessionStorage.getItem('tf-tpl-seen') || '{}'); } catch (e) {}
   function bump(kind, id){ call('hit', kind + '-' + id).then(function(v){ if (v == null) return; C[id] = C[id] || {}; C[id][kind] = v; paint(id); }); }
   function open(id){
