@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-pg="templates" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قوالب بوربوينت ووورد وإكسل جاهزة بالعربي | تكنو فاكت</title>
-<meta name="description" content="180 قالباً عربياً مجانياً للتنزيل: عروض بوربوينت، سير ذاتية ونماذج وورد، جداول إكسل بحسابات تلقائية، وصفحات PDF للطباعة.">
+<meta name="description" content="708 قوالب ونماذج: 180 قالباً عربياً مجانياً للتنزيل: عروض بوربوينت، سير ذاتية ونماذج وورد، جداول إكسل بحسابات تلقائية، وصفحات PDF للطباعة.">
 <link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/templates/">
 <meta property="og:title" content="قوالب بوربوينت ووورد وإكسل جاهزة بالعربي"><meta property="og:description" content="عروض وسير ذاتية وجداول بحسابات تلقائية، مجاناً وبالعربي."><meta property="og:type" content="website"><meta property="og:url" content="https://alzbymndhr7-lab.github.io/technofact1/templates/"><meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/templates/img/pitch-deck-1.webp">
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -30,12 +30,16 @@ main{max-width:1500px;margin:auto;padding:34px 24px 80px;line-height:1.7}
 .tp h3{font-size:20px;margin:14px 0 2px;line-height:1.4}
 .tp p{margin:0;color:var(--mut);font-size:15px;flex:1}
 .ft{display:flex;align-items:center;gap:10px;margin-top:14px}
-.ty{font-size:13px;font-weight:600;letter-spacing:.2px}.ty.pptx{color:#f97316}.ty.docx{color:#60a5fa}.ty.xlsx{color:#4ade80}.ty.pdf{color:#f472b6}
-html[data-neo=light] .ty.pptx{color:#c2410c}html[data-neo=light] .ty.docx{color:#1d4ed8}html[data-neo=light] .ty.xlsx{color:#15803d}html[data-neo=light] .ty.pdf{color:#be185d}
+.ty{font-size:13px;font-weight:600;letter-spacing:.2px}.ty.pptx{color:#f97316}.ty.docx{color:#60a5fa}.ty.xlsx{color:#4ade80}.ty.pdf{color:#f472b6}.ty.form{color:#38bdf8}
+html[data-neo=light] .ty.pptx{color:#c2410c}html[data-neo=light] .ty.docx{color:#1d4ed8}html[data-neo=light] .ty.xlsx{color:#15803d}html[data-neo=light] .ty.pdf{color:#be185d}html[data-neo=light] .ty.form{color:#0369a1}
 .ft small{color:var(--mut);font-size:13px}
 .dl{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--a);color:#0b0720;font-weight:600;font-size:14.5px;text-decoration:none}
 html[data-neo=light] .dl{color:#fff}.dl:hover{filter:brightness(1.1)}.dl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .none{color:var(--mut);padding:40px 0}
+.sec{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--field);color:inherit;font:inherit;padding:0 16px;max-width:260px}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:-6px 0 28px}.fb div{flex:1 1 380px}.fb b{display:block;font-size:18px}.fb span{color:var(--mut);font-size:15px}
+.ln{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14.5px;font-weight:600}.ln:hover{border-color:var(--a);color:var(--a)}
+.pic.f{aspect-ratio:3/4}
 dialog.v{border:1px solid var(--line);padding:0;margin:auto;width:min(1100px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden}
 dialog.v::backdrop{background:#000b}
 .vh{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -54,8 +58,10 @@ dialog.v::backdrop{background:#000b}
 <div class="head"><h1>قوالب جاهزة للتنزيل</h1><p id="lead">عروض بوربوينت، ونماذج وورد، وجداول إكسل تحسب لوحدها، وصفحات للطباعة. كلها بالعربي ومجانية.</p></div>
 <div class="bar">
   <div class="fl" id="fl" role="group" aria-label="نوع القالب"></div>
+  <select id="sec" class="sec" aria-label="القسم" hidden></select>
   <label class="sr"><span hidden>ابحث في القوالب</span><input id="q" type="search" placeholder="ابحث: سيرة ذاتية، فاتورة، تخرج..." aria-label="ابحث في القوالب"></label>
 </div>
+<div class="fb" id="fb" hidden><div><b>528 نموذجاً ورقياً في 43 قسماً</b><span>سندات، فواتير، طلبات، كشوف وبطاقات لكل نشاط. اكتب عليها مباشرة في المحرر واطبعها بأي مقاس، أو نزّل ملف PDF جاهزاً.</span></div><a class="ln" href="paper/">افتح المحرر</a><a class="ln" href="files/TechnoFact-Paper-528.zip" download data-dl="paper-528">نزّل المكتبة كاملة · 27 م.ب</a></div>
 <div class="grid" id="grid" aria-live="polite"></div>
 <section class="how">
   <div><h3>نزّل وعدّل مباشرة</h3><p>كل قالب ملف عادي، تفتحه وتغيّر النصوص والألوان كما تريد. لا يحتاج تسجيل ولا اشتراك.</p></div>
@@ -66,13 +72,13 @@ dialog.v::backdrop{background:#000b}
 <dialog class="v" id="dlg" aria-labelledby="dT">
   <div class="vh"><h2 id="dT"></h2><button class="x" id="dX" type="button" aria-label="إغلاق">✕</button></div>
   <div class="vb" id="dB"></div>
-  <div class="vf"><p id="dP"></p><a class="dl" id="dD" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>تنزيل القالب</a></div>
+  <div class="vf"><p id="dP"></p><a class="ln" id="dE" href="paper/" hidden>عدّل واطبع</a><a class="dl" id="dD" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>تنزيل القالب</a></div>
 </dialog>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function(){
   var D = window.TF_TEMPLATES || [], $ = function(i){ return document.getElementById(i); };
-  var TY = { pptx: ['بوربوينت', 'PowerPoint'], docx: ['وورد', 'Word'], xlsx: ['إكسل', 'Excel'], pdf: ['للطباعة', 'PDF'] };
+  var TY = { pptx: ['بوربوينت', 'PowerPoint'], docx: ['وورد', 'Word'], xlsx: ['إكسل', 'Excel'], pdf: ['للطباعة', 'PDF'], form: ['نماذج ورقية', 'PDF'] };
   var API = 'https://abacus.jasoncameron.dev', NS = 'tf-alzbymndhr7-templates', C = {};
   var EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
@@ -88,18 +94,22 @@ dialog.v::backdrop{background:#000b}
   $('fl').innerHTML = [['all', 'الكل']].concat(Object.keys(TY).map(function(k){ return [k, TY[k][0]]; })).map(function(f){
     var n = f[0] === 'all' ? D.length : D.filter(function(t){ return t.type === f[0]; }).length;
     return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (f[0] === cur) + '">' + f[1] + '<small>' + n + '</small></button>'; }).join('');
-  $('fl').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); draw(); };
+  var SECS = []; D.forEach(function(t){ if (t.type === 'form' && SECS.indexOf(t.cat) < 0) SECS.push(t.cat); });
+  $('sec').innerHTML = '<option value="">كل الأقسام (' + SECS.length + ')</option>' + SECS.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+  $('sec').onchange = draw;
+  function mode(){ $('sec').hidden = $('fb').hidden = cur !== 'form'; if (cur !== 'form') $('sec').value = ''; }
+  $('fl').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.dataset.f; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); mode(); draw(); };
   $('q').oninput = draw;
   var counts = {}; D.forEach(function(t){ counts[t.type] = (counts[t.type] || 0) + 1; });
-  $('lead').textContent = D.length + ' قالباً عربياً مجانياً: ' + (counts.pptx || 0) + ' عرض بوربوينت، و' + (counts.docx || 0) + ' نموذج وورد، و' + (counts.xlsx || 0) + ' جدول إكسل تحسب لوحدها، و' + (counts.pdf || 0) + ' صفحة جاهزة للطباعة.';
+  $('lead').textContent = D.length + ' قالباً عربياً مجانياً: ' + (counts.pptx || 0) + ' عرض بوربوينت، و' + (counts.docx || 0) + ' نموذج وورد، و' + (counts.xlsx || 0) + ' جدول إكسل تحسب لوحدها، و' + (counts.pdf || 0) + ' صفحة جاهزة للطباعة، و' + (counts.form || 0) + ' نموذجاً ورقياً تكتب عليه وتطبعه.';
   function draw(){
     var w = norm($('q').value.trim()).split(/\s+/).filter(Boolean);
-    var list = D.filter(function(t){ if (cur !== 'all' && t.type !== cur) return false; var h = norm(t.title + ' ' + t.desc + ' ' + t.cat + ' ' + TY[t.type].join(' ')); return w.every(function(x){ return h.indexOf(x) >= 0; }); });
+    var list = D.filter(function(t){ if (cur !== 'all' && t.type !== cur) return false; if (cur === 'form' && $('sec').value && t.cat !== $('sec').value) return false; var h = norm(t.title + ' ' + t.desc + ' ' + t.cat + ' ' + (t.code || '') + ' ' + TY[t.type].join(' ')); return w.every(function(x){ return h.indexOf(x) >= 0; }); });
     $('grid').innerHTML = list.map(function(t){
       return '<article class="tp"><div class="st" data-st="' + t.id + '">' + stat(t.id) + '</div>' +
-        '<button class="pic" type="button" data-open="' + t.id + '" aria-label="معاينة ' + esc(t.title) + '"><img src="img/' + t.id + '-1.webp" alt="" loading="lazy">' + (t.type === 'pptx' ? '<em>' + t.slides + ' شرائح</em>' : '') + '</button>' +
+        '<button class="pic' + (t.type === 'form' ? ' f' : '') + '" type="button" data-open="' + t.id + '" aria-label="معاينة ' + esc(t.title) + '"><img src="img/' + t.id + '-1.webp" alt="" loading="lazy">' + (t.type === 'pptx' ? '<em>' + t.slides + ' شرائح</em>' : '') + '</button>' +
         '<h3>' + esc(t.title) + '</h3><p>' + esc(t.desc) + '</p>' +
-        '<div class="ft"><span class="ty ' + t.type + '">' + TY[t.type][0] + ' · <bdi>.' + t.type + '</bdi></span><small>' + kb(t.size) + '</small><a class="dl" href="' + t.file + '" download="' + esc(t.name || '') + '" data-dl="' + t.id + '">' + DL + 'تنزيل</a></div></article>';
+        '<div class="ft"><span class="ty ' + t.type + '">' + (t.type === 'form' ? '<bdi>' + t.code + '</bdi> · PDF' : TY[t.type][0] + ' · <bdi>.' + t.type + '</bdi>') + '</span>' + (t.type === 'form' ? '<a class="ln" href="paper/#' + t.code + '">عدّل واطبع</a>' : '<small>' + kb(t.size) + '</small>') + '<a class="dl" href="' + t.file + '" download="' + esc(t.name || '') + '" data-dl="' + t.id + '">' + DL + 'تنزيل</a></div></article>';
     }).join('') || '<p class="none">لا توجد قوالب بهذا الاسم. جرّب كلمة أخرى.</p>';
     if (window.__w) watch();
   }
@@ -122,8 +132,8 @@ dialog.v::backdrop{background:#000b}
     $('dT').textContent = t.title;
     var imgs = []; for (var i = 1; i <= (t.type === 'pptx' ? t.slides : 1); i++) imgs.push('<img src="img/' + t.id + '-' + i + '.webp" alt="' + (t.type === 'pptx' ? 'الشريحة ' + i : 'الصفحة الأولى') + '" loading="lazy">');
     $('dB').innerHTML = imgs.join('');
-    $('dP').textContent = TY[t.type][1] + ' · ' + (t.type === 'pptx' ? t.slides + ' شرائح' : t.pages + (t.pages === 1 ? ' صفحة' : ' صفحات')) + ' · ' + kb(t.size) + ' · ' + t.desc;
-    $('dD').href = t.file; $('dD').setAttribute('download', t.name || ''); $('dD').dataset.dl = t.id;
+    $('dP').textContent = TY[t.type][1] + ' · ' + (t.type === 'pptx' ? t.slides + ' شرائح' : t.type === 'form' ? t.code + ' · ' + t.cat : t.pages + (t.pages === 1 ? ' صفحة' : ' صفحات')) + ' · ' + kb(t.size) + (t.type === 'form' ? ' · اكتب على النموذج في المحرر ثم اطبعه بأي مقاس.' : ' · ' + t.desc);
+    $('dE').hidden = t.type !== 'form'; if (t.type === 'form') $('dE').href = 'paper/#' + t.code; $('dD').href = t.file; $('dD').setAttribute('download', t.name || ''); $('dD').dataset.dl = t.id;
     $('dlg').showModal(); $('dB').scrollTop = 0;
     if (!seen[id]) { seen[id] = 1; try { sessionStorage.setItem('tf-tpl-seen', JSON.stringify(seen)); } catch (e) {} bump('v', id); }
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
@@ -135,7 +145,8 @@ dialog.v::backdrop{background:#000b}
   $('dX').onclick = function(){ $('dlg').close(); };
   $('dlg').onclick = function(e){ if (e.target === this) this.close(); };
   $('dlg').onclose = function(){ try { history.replaceState(null, '', location.pathname); } catch (e) {} };
-  if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1)));
+  var hh = decodeURIComponent(location.hash.slice(1));
+  if (hh === 'forms') { var fbn = $('fl').querySelector('[data-f=form]'); if (fbn) fbn.click(); } else if (hh) open(hh);
 })();
 </script>
 </body></html>
