@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>ألعاب الشاشة: زجاج مغبّش وقطة ورمل وستارة</title>
+<meta name="description" content="امسح بخار الزجاج، والعب مع قطة، وارسم على الرمل، واسحب ستارة المسرح. من المتصفح على التلفون والكمبيوتر، ولها برنامج مجاني لسطح مكتب ويندوز.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/showcase/toys/"><meta property="og:title" content="ألعاب الشاشة"><meta property="og:description" content="زجاج مغبّش وقطة ورمل وستارة، جرّبها من متصفحك."><meta property="og:type" content="website"><meta property="og:url" content="https://alzbymndhr7-lab.github.io/technofact1/showcase/toys/"><meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/showcase/shots/cat-room.webp">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#17161a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#17161a;color:#fff;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.toy{position:fixed;inset:0;direction:ltr;touch-action:none;cursor:grab}.toy:active{cursor:grabbing}
+header,nav{position:fixed;inset-inline:0;z-index:5;display:flex;align-items:center;background:#17161a}
+header{top:0;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;gap:8px;min-height:56px}
+h1{margin:0;margin-inline-end:auto;font-size:18px;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+header button,header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;border:1px solid #ffffff3a;border-radius:10px;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap}
+header button:hover,header a:hover{border-color:#fff}header a.dl{background:#f2c94c;border-color:#f2c94c;color:#17161a;font-weight:700}@media(pointer:coarse){header a.dl{display:none}}@media(max-width:480px){header{gap:6px;padding-inline:10px}h1{font-size:16px}header button,header a{padding:0 10px;font-size:14px}}
+nav{bottom:0;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:58px}
+nav button{flex:1;max-width:150px;border-radius:10px;font-size:16px;color:#b9b5c0}nav button:hover{color:#fff}
+nav button[aria-current=true]{background:#f2c94c;color:#17161a;font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tip{position:fixed;z-index:4;inset-inline:0;top:calc(68px + env(safe-area-inset-top));margin:auto;width:fit-content;max-width:min(520px,calc(100vw - 32px));padding:10px 18px;border-radius:12px;background:#17161aeb;font-size:15px;line-height:1.6;text-align:center;pointer-events:none;transition:opacity .5s;text-wrap:balance}
+#tip.off{opacity:0}
+</style></head><body>
+<header><h1 id="ttl"></h1><div id="btn" style="display:contents"></div><a href="../#tools">المعرض</a><a class="dl" href="https://github.com/alzbymndhr7-lab/technofact1/raw/downloads/Desktop-Toys.zip">تنزيل لويندوز</a></header>
+<div id="tip" role="status"></div>
+<nav id="nav" aria-label="الأدوات"></nav>
+<script src="toy.js?v=1"></script><script src="cat.js?v=1"></script><script src="fog.js?v=1"></script><script src="sand.js?v=1"></script><script src="curtain.js?v=1"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},N=[['fog','زجاج'],['cat','قطة'],['sand','رمل'],['curtain','ستارة']],I=null,now='',tm,w=0,h=0;
+  $('nav').innerHTML=N.map(function(n){return '<button type="button" data-t="'+n[0]+'">'+n[1]+'</button>'}).join('');
+  function go(n,quiet){now=n;if(I)I.stop();$('btn').textContent='';w=innerWidth;h=innerHeight;var d=Toys.list[n];$('ttl').textContent=d.title;$('tip').textContent=d.tip+(n==='sand'&&window===window.top&&matchMedia('(pointer:coarse)').matches?' ميّل الجهاز فينزلق.':'');if(!quiet)$('tip').className='';
+    [].forEach.call($('nav').children,function(b){b.setAttribute('aria-current',b.dataset.t===n)});
+    try{I=Toys.run(n,{pad:{top:document.querySelector('header').offsetHeight,bottom:$('nav').offsetHeight},used:function(){$('tip').className='off'},
+      button:function(l,f){var b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=function(){f(b)};$('btn').append(b)}})}
+    catch(e){I=null;$('tip').textContent='متصفحك لا يدعم هذه الأداة (تحتاج WebGL2).';$('tip').className=''}
+    try{history.replaceState(null,'','#'+n)}catch(e){}window._I=I;try{localStorage.toy=n}catch(e){}}
+  $('nav').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)};
+  addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(innerWidth!==w||Math.abs(innerHeight-h)>110)go(now,1)},250)});
+  addEventListener('hashchange',function(){var x=location.hash.slice(1);if(Toys.list[x]&&x!==now)go(x)});
+  addEventListener('contextmenu',function(e){e.preventDefault()});
+  var s='';try{s=location.hash.slice(1)||localStorage.toy}catch(e){}go(Toys.list[s]?s:'fog');
+})();
+</script></body></html>
