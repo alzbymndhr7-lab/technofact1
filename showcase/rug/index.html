@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجادة سطح المكتب: برنامج مجاني لويندوز</title>
+<meta name="description" content="سجادة تغطي أيقونات سطح المكتب في ويندوز، تطويها وتسحبها بالماوس فتظهر الملفات تحتها. جرّبها من المتصفح ثم نزّلها مجاناً.">
+<link rel="canonical" href="https://alzbymndhr7-lab.github.io/technofact1/showcase/rug/">
+<meta property="og:title" content="سجادة سطح المكتب"><meta property="og:description" content="سجادة تخبّي تحتها فوضى الملفات. جرّبها من المتصفح."><meta property="og:type" content="website"><meta property="og:url" content="https://alzbymndhr7-lab.github.io/technofact1/showcase/rug/"><meta property="og:image" content="https://alzbymndhr7-lab.github.io/technofact1/showcase/shots/rug-fold.webp">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+body{background:#b98d5f}
+#wood{position:fixed;inset:0;width:100%;height:100%}
+#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+.ic{position:fixed;width:92px;margin:-46px;text-align:center;color:#fff;font-size:13px;line-height:1.35;text-shadow:0 1px 3px #000c}
+.ic svg{display:block;width:52px;height:52px;margin:0 auto 4px}
+header,.tip{position:fixed;z-index:3;inset-inline:0}
+header{top:0;display:flex;align-items:center;gap:12px;padding:12px 18px;background:#1b1410;color:#fff}
+h1{font-size:18px;margin:0;margin-inline-end:auto;font-weight:700}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;font:inherit;font-weight:500;color:#fff;text-decoration:none;background:none;border:1px solid #ffffff40;cursor:pointer;white-space:nowrap}
+header a.dl{background:#a81e24;border-color:#a81e24;font-weight:700}
+header a:focus-visible,header button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tip{bottom:0;padding:12px 18px;background:#1b1410;color:#e9dccb;font-size:15px;line-height:1.6;text-align:center}
+@media(max-width:620px){header{padding:8px 10px;gap:8px}h1{font-size:15px}header a,header button{padding:0 11px;font-size:14px}.tip{font-size:14px}}
+</style></head><body>
+<canvas id="wood" aria-hidden="true"></canvas><div id="icons" aria-hidden="true"></div>
+<canvas id="c" role="img" aria-label="سجادة تُسحب وتُطوى فوق ملفات سطح المكتب"></canvas>
+<header><h1>سجادة سطح المكتب</h1><button type="button" id="flat">افردها</button><a href="../#rug">المعرض</a><a class="dl" href="https://github.com/alzbymndhr7-lab/technofact1/raw/downloads/Desktop-Rug.zip">تنزيل لويندوز</a></header>
+<div class="tip">اسحب زاوية السجادة لتطويها وترى ما تحتها. البرنامج لويندوز 64 بت، حجمه 100 ميجا، وقد يظهر تحذير SmartScreen لأنه غير موقّع رقمياً.</div>
+<script>
+(function(){
+  var w=document.getElementById('wood'),g,s;function r(){s=(s*16807)%2147483647;return s/2147483647}
+  function floor(){s=11;w.width=innerWidth;w.height=innerHeight;g=w.getContext('2d');
+    for(var y=0;y<w.height;y+=46){for(var x=-r()*300;x<w.width;){var l=240+r()*260,k=r()*14;g.fillStyle='hsl(31 '+(36+k/2)+'% '+(52+k)+'%)';g.fillRect(x,y,l,46);
+      g.save();g.beginPath();g.rect(x,y,l,46);g.clip();for(var i=0;i<16;i++){g.strokeStyle='rgba(92,55,22,'+(.05+r()*.12)+')';var a=y+r()*46;g.beginPath();g.moveTo(x,a);g.bezierCurveTo(x+l*.3,a+r()*8-4,x+l*.7,a+r()*8-4,x+l,a+r()*6-3);g.stroke()}g.restore();
+      g.fillStyle='rgba(50,28,10,.45)';g.fillRect(x+l-1,y,1.2,46);x+=l}g.fillStyle='rgba(50,28,10,.4)';g.fillRect(0,y,w.width,1.2)}
+    var F='<svg viewBox="0 0 48 48"><path fill="#d99a2b" d="M4 10h15l4 5h21v24H4z"/><path fill="#f3c04f" d="M4 18h40v21H4z"/></svg>',D='<svg viewBox="0 0 48 48"><path fill="#fff" d="M10 4h20l9 9v31H10z"/><path fill="#c9d2dc" d="M30 4l9 9h-9z"/><path stroke="#4a78b8" stroke-width="2.4" d="M16 21h17M16 27h17M16 33h11"/></svg>';
+    var L=[[-.3,-.2,F,'مجلد جديد'],[-.1,-.22,D,'السيرة الذاتية نهائي'],[.1,-.2,D,'نهائي نهائي 3'],[.3,-.22,F,'مجلد جديد (37)'],[-.3,.2,F,'صور الرحلة'],[-.1,.22,D,'فاتورة قديمة'],[.1,.2,F,'لا تفتحه'],[.3,.21,D,'كلمات مهمة']];
+    var W=Math.min(innerHeight*.87,innerWidth*.8);document.getElementById('icons').innerHTML=L.map(function(o){return '<div class="ic" style="left:'+(innerWidth/2+o[0]*W)+'px;top:'+(innerHeight/2+o[1]*W)+'px">'+o[2]+o[3]+'</div>'}).join('')}
+  floor();addEventListener('resize',floor);
+})();
+</script>
+<script src="pattern.js?v=1"></script><script src="rug.js?v=1"></script>
+<script>document.getElementById('flat').onclick=function(){lay(false)}</script>
+</body></html>
