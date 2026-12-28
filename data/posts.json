@@ -1,5 +1,28 @@
 [
   {
+    "slug": "mistral-vibe-sandbox-breach",
+    "date": "2026-12-28",
+    "tags": [
+      "mistral",
+      "ai",
+      "security",
+      "github"
+    ],
+    "cover": "images/2026/cover-mistral-vibe-sandbox-breach.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اختراق ميسترال Vibe: ماذا حدث وماذا تفعل لحماية مشروعك؟",
+      "excerpt": "اختراق ميسترال طال صناديق برمجة Vibe المنشأة يومي 3 و4 نوفمبر: ما الذي انكشف، ومن المتأثر، وخطوات الحماية الآن."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-28"
+  },
+  {
     "slug": "phone-receives-calls-but-cannot-call",
     "date": "2026-12-27",
     "tags": [
