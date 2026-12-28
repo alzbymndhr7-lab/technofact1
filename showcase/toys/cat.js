@@ -65,10 +65,10 @@ Toys.add('cat',{title:'قطة',tip:'اضغط في أي مكان فتلحقك ا�
   const under=(x,y)=>{let b=null;for(const p of plats)if(x>=p.x1&&x<=p.x2&&p.y>=y-1&&(!b||p.y<b.y))b=p;return b;};
   function jumpTo(x,y,run){const g0=2100,up=Math.max(26,cat.y-y+34);cat.vy=-Math.sqrt(2*g0*up);const t=-cat.vy/g0+Math.sqrt(2*Math.max(2,up-(cat.y-y))/g0);cat.vx=(x-cat.x)/t;if(Math.abs(cat.vx)>10)cat.dir=Math.sign(cat.vx);cat.on=null;cat.goal=y;set('air',9);}
   function walk(x,fast){const p=cat.on;if(!p)return;cat.tx=Math.max(p.x1+22,Math.min(p.x2-22,x));cat.fast=fast;set('walk',9);}
-  function think(){const r=Math.random(),others=plats.filter(p=>p!==cat.on&&p.x2-p.x1>70&&Math.abs(p.y-cat.y)<Math.max(330,H*.36));
+  function think(){const r=Math.random(),near=plats.filter(p=>p!==cat.on&&p.x2-p.x1>50&&Math.abs(p.y-cat.y)<Math.max(330,H*(p.file?.5:.36))),fl=near.filter(p=>p.file),others=fl.length&&Math.random()<.75?fl:near;
     if(cat.st==='sleep'){set('sit',rnd(1.5,3));return;}
-    if(r<.30&&others.length){const p=others[Math.random()*others.length|0];const x=Math.max(p.x1+30,Math.min(p.x2-30,cat.x+rnd(-190,190)));cat.leap={x,y:p.y,id:p.id};const from=Math.max(cat.on.x1+22,Math.min(cat.on.x2-22,x+(x<cat.x?1:-1)*rnd(40,110)));walk(from,false);return;}
-    if(r<.60)walk(cat.x+rnd(-1,1)*Math.min(420,W*.5));else if(r<.74)set('lick',rnd(3,5));else if(r<.86)set('sleep',rnd(14,34));else set('sit',rnd(2,6));}
+    if(r<(fl.length?.46:.30)&&others.length){const p=others[Math.random()*others.length|0];const x=Math.max(p.x1+25,Math.min(p.x2-25,cat.x+rnd(-190,190)));cat.leap={x,y:p.y,id:p.id};const from=Math.max(cat.on.x1+22,Math.min(cat.on.x2-22,x+(x<cat.x?1:-1)*rnd(40,110)));walk(from,false);return;}
+    if(r<.66)walk(cat.x+rnd(-1,1)*Math.min(420,W*.5));else if(r<.78)set('lick',rnd(3,5));else if(r<.89)set('sleep',rnd(14,34));else set('sit',rnd(2,6));}
   function chase(x,y){if(!cat.on||held)return;cat.leap=null;const up=cat.y-y;
     const p=plats.filter(o=>x>o.x1&&x<o.x2&&o.y>=y-30).sort((a,b)=>a.y-b.y)[0];
     if(p&&p!==cat.on&&Math.abs(p.y-cat.y)<H*.62){const from=x+(x<cat.x?1:-1)*70;if(cat.on.x1<from&&cat.on.x2>from){cat.leap={x:Math.max(p.x1+26,Math.min(p.x2-26,x)),y:p.y,id:p.id};walk(from,true);return;}if(p.y>cat.y+20){cat.leap={x:Math.max(p.x1+26,Math.min(p.x2-26,x)),y:p.y,id:p.id};walk(x<cat.x?cat.on.x1:cat.on.x2,true);return;}}

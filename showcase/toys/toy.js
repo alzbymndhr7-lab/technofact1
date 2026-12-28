@@ -3,7 +3,7 @@
 const Toys={list:{},add(n,o){this.list[n]=o;}};
 Toys.run=function(name,opt){
   const def=Toys.list[name],off=[],root=document.createElement('div');root.className='toy';document.body.prepend(root);
-  let dead=false,raf=0,tm=0,last=0,cb=null,run=false;
+  let dead=false,raf=0,tm=0,last=0,cap=.05,cb=null,run=false;
   const c={desk:!!opt.desk,bg:opt.bg||null,W:innerWidth,H:innerHeight,dpr:Math.min(devicePixelRatio||1,opt.desk?2:1.75),pad:opt.pad||{top:0,bottom:0},root,tilt:{x:0,y:1,on:false},touch:matchMedia('(pointer:coarse)').matches,
     on(t,e,f,o){t.addEventListener(e,f,o);off.push(()=>t.removeEventListener(e,f,o));},
     canvas(w,h){const k=document.createElement('canvas');if(w===undefined){k.width=Math.round(c.W*c.dpr);k.height=Math.round(c.H*c.dpr);k.style.cssText='position:absolute;inset:0;width:100%;height:100%';}else{k.width=w;k.height=h;}return k;},
@@ -12,8 +12,8 @@ Toys.run=function(name,opt){
     wake(){if(dead||!cb)return;clearTimeout(tm);if(!run){run=true;last=performance.now();raf=requestAnimationFrame(loop);}},
     button(label,f){opt.button&&opt.button(label,f);},
     used(){opt.used&&opt.used();}};
-  function loop(t){run=false;if(dead)return;const dt=Math.min(.05,Math.max(.001,(t-last)/1000));last=t;const r=cb(dt,t/1000);
-    if(r===false)return;if(typeof r==='number'){tm=setTimeout(c.wake,r);return;}run=true;raf=requestAnimationFrame(loop);}
+  function loop(t){run=false;if(dead)return;const dt=Math.min(cap,Math.max(.001,(t-last)/1000));last=t;cap=.05;const r=cb(dt,t/1000);
+    if(r===false)return;if(typeof r==='number'){tm=setTimeout(()=>{if(dead||run)return;run=true;cap=.18;raf=requestAnimationFrame(loop);},r);return;}run=true;raf=requestAnimationFrame(loop);}
   const P=new Set();c.pointers=P;
   const pt=(f)=>e=>{f&&f(e.clientX,e.clientY,e);};
   c.pointer=(d,m,u)=>{
