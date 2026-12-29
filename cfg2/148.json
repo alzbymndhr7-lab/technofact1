@@ -1,0 +1,15 @@
+{
+ "accent": "#fbbf24",
+ "accent2": "#a78bfa",
+ "bpm": 110,
+ "seed": 148,
+ "scenes": [
+  {"type": "hook", "kick": "أكاديمية تكنو فاكت", "lines": ["اختبر حالك", "<span class='hl2'>بـ3 أسئلة</span>"], "say": "تلات أسئلة، جاهز؟"},
+  {"type": "list", "title": "بالـ Linux، أي أمر<br>بيعمل <span class='hl'>مجلد جديد</span>؟", "items": ["rm", "mkdir", "cat"], "say": "باللينكس، أي أمر بيعمل مجلد جديد؟ rm ولا mkdir ولا cat؟"},
+  {"type": "list", "title": "بالـ SQL، أي جملة<br>بت<span class='hl'>رتّب</span> النتائج؟", "items": ["WHERE", "GROUP BY", "ORDER BY"], "say": "بالـ SQL، أي جملة بترتّب النتائج؟ WHERE، ولا GROUP BY، ولا ORDER BY؟"},
+  {"type": "list", "title": "بالـ HTML، أي وسم<br>لـ<span class='hl'>أكبر عنوان</span>؟", "items": ["h6", "p", "h1"], "say": "بالـ HTML، أي وسم لأكبر عنوان بالصفحة؟ h6 ولا p ولا h1؟"},
+  {"type": "list", "title": "<span class='hl'>الأجوبة</span>", "items": ["الأول mkdir", "التاني ORDER BY", "التالت h1"], "say": "الأجوبة: الأول mkdir، التاني ORDER BY، والتالت h1. كم جبت؟"},
+  {"type": "phone", "img": "academy-exam.jpg", "label": "الامتحان <span class='hl'>الحقيقي</span>", "badges": ["40 سؤال", "60 دقيقة", "النجاح 70%"], "scroll": 0, "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."},
+  {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+ ]
+}

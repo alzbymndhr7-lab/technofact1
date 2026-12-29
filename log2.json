@@ -410,5 +410,23 @@
   "topic": "قبل وبعد: موقع عيادة قديم مقابل جديد + الباقات",
   "file": "scheduler-data:media/reels/tf-146.mp4",
   "academy": false
+ },
+ {
+  "id": "147",
+  "date": "2026-12-29",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي الشبكات: DNS",
+  "file": "scheduler-data:media/reels/tf-147.mp4",
+  "academy": true
+ },
+ {
+  "id": "148",
+  "date": "2026-12-29",
+  "slot": "20:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "اختبر حالك بـ3 أسئلة: Linux mkdir، SQL ORDER BY، HTML h1",
+  "file": "scheduler-data:media/reels/tf-148.mp4",
+  "academy": true
  }
 ]
