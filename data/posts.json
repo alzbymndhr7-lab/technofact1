@@ -1,5 +1,27 @@
 [
   {
+    "slug": "claude-desktop-umber-finch-device-check",
+    "date": "2026-12-29",
+    "tags": [
+      "claude",
+      "privacy",
+      "ai"
+    ],
+    "cover": "images/2026/cover-claude-desktop-umber-finch-device-check.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "هل تطبيق كلود يتجسس؟ قصة فحص Umber Finch وماذا تفعل",
+      "excerpt": "هل تطبيق كلود يتجسس على الكمبيوتر؟ فحص خفي لمعلومات الجهاز عمل أسبوعين ثم أُوقف، وهذا ما قالته Anthropic والإصدار الذي يزيله."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-29"
+  },
+  {
     "slug": "recover-hacked-steam-account",
     "date": "2026-12-29",
     "tags": [

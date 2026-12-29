@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-29",
+    "at": "2026-12-29T12:07:34.613Z",
+    "slug": "claude-desktop-umber-finch-device-check",
+    "category": "news",
+    "topic": "claude-desktop-umber-finch",
+    "title": "هل تطبيق كلود يتجسس؟ قصة فحص Umber Finch وماذا تفعل",
+    "query": "هل تطبيق كلود يتجسس"
+  },
+  {
+    "date": "2026-12-29",
     "at": "2026-12-29T07:27:44.757Z",
     "slug": "recover-hacked-steam-account",
     "category": "security",
