@@ -1,5 +1,27 @@
 [
   {
+    "slug": "recover-hacked-steam-account",
+    "date": "2026-12-29",
+    "tags": [
+      "steam",
+      "security",
+      "account-recovery"
+    ],
+    "cover": "images/2026/cover-recover-hacked-steam-account.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "استرجاع حساب ستيم مخترق: الخطوات الرسمية وماذا تفعل بعدها",
+      "excerpt": "استرجاع حساب ستيم مخترق يبدأ بتأمين جهازك وبريدك ثم إعادة تعيين كلمة السر من دعم ستيم الرسمي، مع أدلة الملكية إن تغيّر البريد."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-29"
+  },
+  {
     "slug": "paypal-account-limited",
     "date": "2026-12-28",
     "tags": [
