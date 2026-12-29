@@ -1,5 +1,28 @@
 [
   {
+    "slug": "wifi-connected-no-internet",
+    "date": "2026-12-29",
+    "tags": [
+      "wifi",
+      "android",
+      "iphone",
+      "windows"
+    ],
+    "cover": "images/2026/cover-wifi-connected-no-internet.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حل مشكلة الواي فاي متصل ولكن لا يوجد انترنت: خطوات بالترتيب",
+      "excerpt": "حل مشكلة الواي فاي متصل ولكن لا يوجد انترنت: حدّد أولًا هل العطل في كل الأجهزة أم في جهاز واحد، ثم اتبع الخطوات بالترتيب."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 7,
+    "updated": "2026-12-29"
+  },
+  {
     "slug": "claude-desktop-umber-finch-device-check",
     "date": "2026-12-29",
     "tags": [
