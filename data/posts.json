@@ -1,5 +1,28 @@
 [
   {
+    "slug": "google-gemini-code-theft",
+    "date": "2026-12-30",
+    "tags": [
+      "google",
+      "gemini",
+      "security",
+      "ai"
+    ],
+    "cover": "images/2026/cover-google-gemini-code-theft.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "اختراق جوجل وسرقة كود جيميني: هل بياناتك في خطر؟",
+      "excerpt": "اختراق جوجل وسرقة كود جيميني 4: ما الذي سُرق، ولماذا تقول جوجل إن بيانات المستخدمين بأمان، وماذا تفعل الآن."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2026-12-30"
+  },
+  {
     "slug": "wifi-connected-no-internet",
     "date": "2026-12-29",
     "tags": [
