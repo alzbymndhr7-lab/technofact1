@@ -1,5 +1,27 @@
 [
   {
+    "slug": "iphone-stuck-on-apple-logo",
+    "date": "2026-12-30",
+    "tags": [
+      "iphone",
+      "ios",
+      "troubleshooting"
+    ],
+    "cover": "images/2026/cover-iphone-stuck-on-apple-logo.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حل مشكلة الآيفون يعلق على شعار التفاحة دون مسح بياناتك",
+      "excerpt": "حل مشكلة الايفون يعلق على شعار التفاحة: إعادة تشغيل إجبارية، ثم وضع الاسترداد واختيار «تحديث» الذي لا يمسح بياناتك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-30"
+  },
+  {
     "slug": "google-gemini-code-theft",
     "date": "2026-12-30",
     "tags": [
