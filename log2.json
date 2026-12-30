@@ -428,5 +428,23 @@
   "topic": "اختبر حالك بـ3 أسئلة: Linux mkdir، SQL ORDER BY، HTML h1",
   "file": "scheduler-data:media/reels/tf-148.mp4",
   "academy": true
+ },
+ {
+  "id": "149",
+  "date": "2026-12-30",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Photoshop: Ctrl+J تكرار الطبقة",
+  "file": "scheduler-data:media/reels/tf-149.mp4",
+  "academy": true
+ },
+ {
+  "id": "150",
+  "date": "2026-12-30",
+  "slot": "20:00",
+  "format": "hook+list+phone+list+cta",
+  "topic": "بدك موقع؟ شو تجهّز قبل ما تطلب + الباقات",
+  "file": "scheduler-data:media/reels/tf-150.mp4",
+  "academy": false
  }
 ]
