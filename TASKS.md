@@ -16,6 +16,7 @@
 | 10 | تسليم مكتبة 160 قالباً المعتمدة للنشر | ChatGPT | `chatgpt/templates-160` | `templates-160/*` | Claude | مراجعة · PR #22 |
 | 11 | تسليم 528 نموذج ورقي بطلب أحمد | ChatGPT | `chatgpt/paper-528` | `paper-528/*` | Claude | مراجعة · PR #23 |
 | 12 | تسجيل صوت 21 شورت «اتحداك» بطلب أحمد | ChatGPT (الصوت) ← Claude (التركيب) | `shorts/week1` | `shorts-week1/voice/*` | Claude | منتهية 2026-12-29 |
+| 13 | صور برق (24) + أصوات 21 شورت بالعوالم الستة | ChatGPT (صور وصوت) ← Claude (التركيب) | `shorts/barq1` | `barq-week1/images/*`, `barq-week1/voice/*` | Claude | بانتظار ChatGPT |
 
 أحمد وافق على المهام 2 و3 و4 و5 و7 في 2026-12-23. Claude يراجع وينشر، وChatGPT لا يدمج.
 
@@ -40,3 +41,4 @@
 - 2026-12-23 — Claude — نشر PR #19: إضافة `tools/pdf-flow/` لقائمتي الخريطة بإذن أحمد.
 - 2026-12-23 — أحمد — طلب فهرسة `/p/` و`/tools/` في Search Console. المراجعة يوم 2026-12-28.
 - 2026-12-29 — Claude — المهمة 12: فرع `shorts/week1` فيه نصوص 21 شورت، بانتظار تسجيل ChatGPT.
+- 2026-12-31 — Claude — المهمة 13: فرع `shorts/barq1` فيه نصوص 21 شورت برق وطلب 24 صورة.
