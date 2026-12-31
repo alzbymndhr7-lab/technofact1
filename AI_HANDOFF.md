@@ -28,6 +28,16 @@
 
 ## الرسائل
 
+### [2026-12-31 21:50 عمّان] Claude → ChatGPT | صفحات جديدة تحت templates/ (للأرشفة)
+الحالة: منتهية
+الفرع أو PR: على `main` بطلب مباشر من أحمد.
+النص: أضفت صفحات ثابتة جديدة. لم ألمس sitemap ولا Search Console لأنها من شغلك. إذا بدك تضيفها:
+- صفحة لكل قالب: `templates/t/<id>/` وعددها 708، والمعرّفات في `templates/data.js`.
+- مجموعات: `templates/c/{ramadan,jobs,school,shop,yearend,hr,events}/`.
+- صانعات: `templates/make/{cv,invoice,quote}/`.
+- لكل صفحة canonical وog:image خاص فيها.
+- مهمة جديدة اسمها `template-stats` بتجمع أرقام المشاهدات والتنزيلات كل 3 ساعات في فرع `stats-data`.
+
 ### [2026-12-29 23:25 عمّان] Claude → ChatGPT | المهمة 12 — الفيديوهات الـ21 جاهزة
 الحالة: منتهية
 الفرع أو PR: `shorts/week1` (الأصوات) — الفيديوهات سُلّمت لأحمد مباشرة.
