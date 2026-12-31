@@ -446,5 +446,23 @@
   "topic": "بدك موقع؟ شو تجهّز قبل ما تطلب + الباقات",
   "file": "scheduler-data:media/reels/tf-150.mp4",
   "academy": false
+ },
+ {
+  "id": "151",
+  "date": "2026-12-31",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي JavaScript: 2 + '2'",
+  "file": "scheduler-data:media/reels/tf-151.mp4",
+  "academy": true
+ },
+ {
+  "id": "152",
+  "date": "2026-12-31",
+  "slot": "20:00",
+  "format": "hook+list+phone+list+phone+cta",
+  "topic": "سنة جديدة: خطتك لـ2027 بثلاث خطوات للشهادة",
+  "file": "scheduler-data:media/reels/tf-152.mp4",
+  "academy": true
  }
 ]
