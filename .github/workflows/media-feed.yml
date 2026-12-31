@@ -1,0 +1,36 @@
+name: media-feed
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["automation/media-feed.mjs", ".github/workflows/media-feed.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: media-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read channel feed
+        run: |
+          git fetch --depth=1 origin media-data:media-data 2>/dev/null || true
+          git show media-data:youtube.json > /tmp/old.json 2>/dev/null || echo '{}' > /tmp/old.json
+          rm -f /tmp/youtube.json
+          node automation/media-feed.mjs /tmp/old.json /tmp/youtube.json
+      - name: Publish to media-data branch
+        run: |
+          [ -f /tmp/youtube.json ] || { echo "nothing new"; exit 0; }
+          mkdir -p /tmp/pub && cd /tmp/pub && git init -q -b media-data
+          cp /tmp/youtube.json youtube.json
+          git add youtube.json
+          git -c user.name="technofact-bot" -c user.email="technofact-bot@users.noreply.github.com" commit -qm "Update YouTube feed"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" media-data

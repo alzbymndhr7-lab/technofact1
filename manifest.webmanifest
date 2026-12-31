@@ -6,8 +6,8 @@
   "display": "standalone",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#14284b",
-  "theme_color": "#14284b",
+  "background_color": "#030617",
+  "theme_color": "#030617",
   "icons": [
     {
       "src": "images/og/icon-192.png",
@@ -19,6 +19,25 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "description": "تقنية بالعربي: مقالات وأدوات وقوالب مجانية، وتحديات اتحداك.",
+  "shortcuts": [
+    {
+      "name": "القوالب",
+      "url": "templates/"
+    },
+    {
+      "name": "الأدوات",
+      "url": "tools/"
+    },
+    {
+      "name": "شاهد",
+      "url": "watch/"
+    },
+    {
+      "name": "الأكاديمية",
+      "url": "academy/"
     }
   ]
 }

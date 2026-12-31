@@ -48,6 +48,9 @@
     ['p/', 'كل المقالات', 'All articles', 'مدونة شروحات blog'],
     ['academy/', 'الأكاديمية', 'Academy', 'امتحان شهادة اختبار exam certificate'],
     ['academy/verify.html', 'تحقق من شهادة', 'Verify a certificate', 'رقم الشهادة اكاديمية'],
+    ['watch/', 'شاهد', 'Watch', 'فيديو فيديوهات يوتيوب شورتس اتحداك قناة تيك توك ريلز'],
+    ['advertise/', 'أعلن معنا', 'Advertise', 'اعلان اعلانات رعاية اعلن اعلن معنا'],
+    ['me/', 'عنّي: أحمد الزعبي', 'About me', 'احمد الزعبي مؤسس عني من انا'],
     ['templates/make/cv/', 'اعمل سيرتك الذاتية', 'CV builder', 'سيره ذاتيه cv صانع سيرة اعمل سيرتي'],
     ['templates/make/invoice/', 'اعمل فاتورة', 'Invoice maker', 'فاتوره صانع فواتير ضريبه'],
     ['templates/make/quote/', 'اعمل عرض سعر', 'Quote maker', 'عرض سعر عروض اسعار'],
@@ -103,7 +106,7 @@
       return '<div class="n-dd ' + cls + '"><button type="button" class="n-ddb' + (on ? ' on' : '') + '" id="n-ddb-' + id + '" aria-expanded="false" aria-controls="n-ddm-' + id + '">' + L(ar, eng) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
         '<div class="n-ddm" id="n-ddm-' + id + '" hidden>' + items.map(it).join('') + '</div></div>';
     }
-    var SHOW = [['showcase/', 'معرض البرامج والمواقع', 'Apps & websites', 'برامج شركات ومواقع، جرّبها من متصفحك', 'Business apps and sites to try'], ['templates/', 'قوالب', 'Templates', 'بوربوينت ووورد وإكسل ونماذج ورقية للطباعة', 'PowerPoint, Word and Excel, free']];
+    var SHOW = [['showcase/', 'معرض البرامج والمواقع', 'Apps & websites', 'برامج شركات ومواقع، جرّبها من متصفحك', 'Business apps and sites to try'], ['templates/', 'قوالب', 'Templates', 'بوربوينت ووورد وإكسل ونماذج ورقية للطباعة', 'PowerPoint, Word and Excel, free'], ['watch/', 'شاهد', 'Watch', 'فيديوهات وتحديات قناة اتحداك وتكنو فاكت', 'Atahadaak and Techno Fact videos']];
     var TOOLM = [['tools/', 'صفحة الأدوات', 'All tools', 'أدوات PDF والصور والأمان، كلها مجانية', 'PDF, image and security tools, free'], ['tools/cv-maker/', 'تصميم سيرة ذاتية', 'CV maker', '540 نموذجاً، نزّلها PDF أو صورة أو اطبعها', '540 designs, as PDF, image or print']];
     box.innerHTML = SPRITE + '<header class="n-w n-top"><a class="n-logo" href="' + (here === ROOT ? '#home' : ROOT) + '" aria-label="Techno Fact"><svg width="50" height="46" viewBox="0 0 50 46" aria-hidden="true"><path fill="url(#n-lg)" d="M9 2h40l-3.500 9H29l-8 26c-1.500 5-5 7-11 7l10.500-33H5.500C5.500 6 6.500 3.500 9 2zM31 18h13l-3 8H28.500z"/></svg><span><b>Techno<i>Fact</i></b><small>' + L('أخبار وشروحات تقنية بالعربي', 'Tech news & guides in Arabic') + '</small></span></a>' +
       '<nav class="n-nav" aria-label="' + L('الصفحات الرئيسية', 'Main pages') + '">' + a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('academy/', 'الأكاديمية', 'Academy') + dd('show', 'المعرض', 'Showcase', '', SHOW) + a('p/', 'المقالات', 'Articles') + dd('tools', 'الأدوات', 'Tools', 'o', TOOLM) + a('order/', 'اطلب موقعك', 'Get a website', 'o') + '</nav>' +
@@ -113,9 +116,9 @@
       '<button class="n-sw" id="n-mode" aria-label="' + L('الوضع الليلي أو النهاري', 'Dark or light mode') + '"><span><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></span></button>' +
       '<button class="n-ic" id="n-burger" aria-label="' + L('كل الصفحات', 'All pages') + '">' + ic('menu', 'width:30px;height:30px') + '</button></header>' +
       '<dialog class="n-side" id="n-side"><div><b>' + L('كل الصفحات', 'All pages') + '</b><button class="n-ic" id="n-sideX" aria-label="' + L('إغلاق', 'Close') + '">' + ic('x') + '</button></div>' +
-      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('tools/cv-maker/', 'تصميم سيرة ذاتية', 'CV maker') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('templates/', 'قوالب', 'Templates') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('#about', 'عنّي', 'About') +
-      '<a class="n-g" href="' + ROOT + 'order/">' + L('اطلب موقعك', 'Get a website') + '</a>' + a('order/pricing.html', 'الباقات والأسعار', 'Pricing') + a('academy/verify.html', 'تحقق من شهادة', 'Verify a certificate') + a('contact/', 'اتصل بنا', 'Contact') + a('about/', 'من نحن', 'About us') + a('privacy/', 'سياسة الخصوصية', 'Privacy') +
-      (Neo.i18n ? '<button class="n-side-lang" id="n-lang2">' + L('English', 'العربية') + '</button>' : '') + '</dialog>';
+      a('', 'الرئيسية', 'Home') + a('tools/temp-mail/', 'بريد مؤقت', 'Temp mail') + a('tools/', 'الأدوات', 'Tools') + a('tools/cv-maker/', 'تصميم سيرة ذاتية', 'CV maker') + a('academy/', 'الأكاديمية', 'Academy') + a('showcase/', 'المعرض', 'Showcase') + a('templates/', 'قوالب', 'Templates') + a('atahadaak/', 'اتحداك', 'Atahadaak quiz') + a('watch/', 'شاهد', 'Watch') + a('p/', 'المقالات', 'Articles') + a('#projects', 'المشاريع', 'Projects') + a('#office', 'غرفة العمليات', 'Ops room') + a('me/', 'عنّي', 'About me') +
+      '<a class="n-g" href="' + ROOT + 'order/">' + L('اطلب موقعك', 'Get a website') + '</a>' + a('order/pricing.html', 'الباقات والأسعار', 'Pricing') + a('academy/verify.html', 'تحقق من شهادة', 'Verify a certificate') + a('advertise/', 'أعلن معنا', 'Advertise') + a('contact/', 'اتصل بنا', 'Contact') + a('about/', 'من نحن', 'About us') + a('privacy/', 'سياسة الخصوصية', 'Privacy') +
+      '<button class="n-side-lang" id="n-inst" hidden>' + L('ثبّت تكنو فاكت على جهازك', 'Install Techno Fact') + '</button>' + (Neo.i18n ? '<button class="n-side-lang" id="n-lang2">' + L('English', 'العربية') + '</button>' : '') + '</dialog>';
     var $ = function (i) { return document.getElementById(i); };
     var bell = function (on) { $('n-bellP').hidden = !on; $('n-bell').setAttribute('aria-expanded', on); };
     $('n-bell').onclick = function () { var o = $('n-bellP').hidden, e = $('n-bell').querySelector('em'); if (e) e.remove(); if (!o) return bell(false); load().then(function (ps) { $('n-bellP').innerHTML = list(ps.slice(0, 4)) || '<p>' + L('تعذّر تحميل المقالات.', 'Could not load articles.') + '</p>'; bell(true); }); };
@@ -145,6 +148,19 @@
       document.addEventListener('click', function (e) { if (!w.contains(e.target)) set(false); });
       w.addEventListener('focusout', function (e) { if (!w.contains(e.relatedTarget)) set(false); });
     });
+    (function () { // app install + offline
+      try { if (!document.querySelector('link[rel=manifest]')) { var ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = ROOT + 'manifest.webmanifest'; document.head.appendChild(ml); } } catch (e) {}
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(function () {});
+      var ib = $('n-inst'), ev = null, ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      if (!ib || standalone) return;
+      addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; ib.hidden = false; });
+      if (ios) ib.hidden = false;
+      ib.onclick = function () {
+        if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; ib.hidden = true; }); return; }
+        if (ios) alert(L('على الآيفون: اضغط زر المشاركة أسفل سفاري، ثم «إضافة إلى الشاشة الرئيسية».', 'On iPhone: tap Share in Safari, then "Add to Home Screen".'));
+      };
+      addEventListener('appinstalled', function () { ib.hidden = true; });
+    })();
     $('n-mode').onclick = function () { setMode(mode === 'light' ? 'dark' : 'light'); };
     $('n-burger').onclick = function () { $('n-side').showModal(); };
     $('n-sideX').onclick = function () { $('n-side').close(); };
