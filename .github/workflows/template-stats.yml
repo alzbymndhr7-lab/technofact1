@@ -1,0 +1,36 @@
+name: template-stats
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["automation/template-stats.mjs", ".github/workflows/template-stats.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: template-stats
+  cancel-in-progress: false
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect counts
+        run: |
+          git fetch --depth=1 origin stats-data:stats-data 2>/dev/null || true
+          git show stats-data:templates.json > /tmp/old.json 2>/dev/null || echo '{}' > /tmp/old.json
+          rm -f /tmp/templates.json
+          node automation/template-stats.mjs /tmp/old.json /tmp/templates.json
+      - name: Publish to stats-data branch
+        run: |
+          [ -f /tmp/templates.json ] || { echo "nothing new"; exit 0; }
+          mkdir -p /tmp/pub && cd /tmp/pub && git init -q -b stats-data
+          cp /tmp/templates.json templates.json
+          git add templates.json
+          git -c user.name="technofact-bot" -c user.email="technofact-bot@users.noreply.github.com" commit -qm "Update template stats"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" stats-data

@@ -1,0 +1,33 @@
+main{max-width:1500px;margin:auto;padding:28px 24px 80px;line-height:1.7}
+.mh h1{font-size:clamp(28px,3.4vw,42px);margin:0 0 6px;line-height:1.25}.mh p{margin:0;color:var(--mut);font-size:16px;max-width:70ch}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px}.crumb a{color:inherit}
+.mk-w{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+.mk-f{border:1px solid var(--line);border-radius:18px;padding:18px 18px 24px}
+#mkF{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+#mkF h3{grid-column:1/-1;margin:14px 0 0;font-size:16px;color:var(--a)}#mkF h3:first-of-type{margin-top:4px}
+#mkF label{display:grid;gap:3px;font-size:13.5px;color:var(--mut);min-width:0}#mkF .w{grid-column:1/-1}
+#mkF input,#mkF select,#mkF textarea{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:15px;padding:7px 11px;width:100%;min-width:0}#mkF textarea{min-height:84px;resize:vertical}
+.rep{grid-column:1/-1;display:grid;gap:10px}.rep fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0}
+.rep legend{font-size:13px;color:var(--mut);padding:0 6px;display:flex;align-items:center;gap:6px}.rm{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:6px}.rm:hover{color:#f87171}
+.rep fieldset label:first-of-type{grid-column:1/-1}.add{justify-self:start}
+.acc{grid-column:1/-1;display:flex;gap:10px;align-items:center}.acc button{width:30px;height:30px;border-radius:99px;border:2px solid transparent;cursor:pointer;outline-offset:2px}.acc button[aria-pressed=true]{outline:2px solid var(--ink)}
+.mk-p{position:sticky;top:84px;min-width:0}
+.mk-a{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.mk-a .dl{min-height:46px;font-size:15.5px}.mk-a small{color:var(--mut);font-size:13px}
+#stage{position:relative;width:100%;overflow:hidden;border-radius:6px}
+#page{width:794px;min-height:1123px;transform-origin:top right;position:absolute;top:0;right:0;background:#fff;color:#26262e;padding:56px 60px;box-sizing:border-box;font:15px/1.7 Arial,"IBM Plex Sans Arabic",sans-serif;box-shadow:0 10px 40px #0006;direction:rtl;text-align:right}
+#page h1{font-size:34px;margin:0;color:#1F2A44;line-height:1.3}#page h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid #D5D9E3}
+#page p{margin:0 0 4px}#page .mut{color:#6B7280}#page .sm{font-size:13px}#page .sub{font-size:18px;margin:2px 0}
+#page ul{margin:4px 0 8px;padding-inline-start:20px}#page li{margin-bottom:2px}#page .two{columns:2}
+#page .cv-h{border-bottom:2px solid;padding-bottom:12px;margin-bottom:6px}#page .it{margin-bottom:10px}
+#page .iv-h{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}#page .iv-h h1{font-size:26px}#page .iv-t{text-align:left}#page .iv-t b{font-size:30px;display:block;line-height:1.2}
+#page .bar{height:4px;margin:14px 0 6px}
+#page .tb{width:100%;border-collapse:collapse;font-size:14px}#page .tb th{color:#fff;padding:9px 8px;font-weight:700}#page .tb td{padding:8px;border-bottom:1px solid #E5E7EB;text-align:center}#page .tb td.d{text-align:right;font-weight:600}#page .tb tbody tr:nth-child(even){background:#F7F7F9}
+#page .tot{margin:14px auto 0 0;border-collapse:collapse;min-width:300px;font-size:14.5px}#page .tot td{padding:7px 12px;border-bottom:1px solid #E5E7EB}#page .tot td:last-child{text-align:center;font-weight:700}#page .tot .g td{color:#fff;font-weight:700;font-size:16px;border:0}
+@media(max-width:900px){.mk-w{grid-template-columns:1fr}.mk-p{position:static;order:-1}}
+@media print{
+  @page{size:A4;margin:0}
+  body *{visibility:hidden!important}#page,#page *{visibility:visible!important}
+  #page{position:absolute!important;left:0!important;top:0!important;right:auto!important;transform:none!important;box-shadow:none!important;width:210mm!important;min-height:297mm!important}
+  html,body{background:#fff!important}.nx{display:none!important}
+}
