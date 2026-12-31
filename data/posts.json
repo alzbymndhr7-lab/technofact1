@@ -1,5 +1,27 @@
 [
   {
+    "slug": "forgot-signal-pin",
+    "date": "2026-12-31",
+    "tags": [
+      "signal",
+      "security",
+      "pin"
+    ],
+    "cover": "images/2026/cover-forgot-signal-pin.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "نسيت رمز PIN في سيجنال؟ ماذا تفعل وما الذي ستخسره",
+      "excerpt": "نسيت رمز PIN سيجنال؟ غيّره من الإعدادات إن كان التطبيق يعمل، أو تخطَّه على الهاتف الجديد، أو انتظر 7 أيام إن كان قفل التسجيل مفعّلًا."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2026-12-31"
+  },
+  {
     "slug": "delete-threads-without-instagram",
     "date": "2026-12-30",
     "tags": [

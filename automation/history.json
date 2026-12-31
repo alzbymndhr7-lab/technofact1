@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-31",
+    "at": "2026-12-31T07:27:19.516Z",
+    "slug": "forgot-signal-pin",
+    "category": "security",
+    "topic": "signal",
+    "title": "نسيت رمز PIN في سيجنال؟ ماذا تفعل وما الذي ستخسره",
+    "query": "نسيت رمز PIN سيجنال"
+  },
+  {
     "date": "2026-12-30",
     "at": "2026-12-30T20:49:29.705Z",
     "slug": "delete-threads-without-instagram",
