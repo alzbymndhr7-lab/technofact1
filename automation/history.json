@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-31",
+    "at": "2026-12-31T12:07:42.566Z",
+    "slug": "asus-239-laptops-touchpad-flaw",
+    "category": "news",
+    "topic": "asus-touchpad-driver-eol-flaw",
+    "title": "ثغرة لابتوب أسوس القديم: 239 طرازًا بلا إصلاح، هل جهازك منها؟",
+    "query": "ثغرة لابتوب اسوس"
+  },
+  {
+    "date": "2026-12-31",
     "at": "2026-12-31T07:27:19.516Z",
     "slug": "forgot-signal-pin",
     "category": "security",
