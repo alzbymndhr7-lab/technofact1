@@ -464,5 +464,23 @@
   "topic": "سنة جديدة: خطتك لـ2027 بثلاث خطوات للشهادة",
   "file": "scheduler-data:media/reels/tf-152.mp4",
   "academy": true
+ },
+ {
+  "id": "153",
+  "date": "2027-01-01",
+  "slot": "12:00",
+  "format": "hook+list x2+phone+cta",
+  "topic": "تحدي Excel: Ctrl+; تاريخ اليوم",
+  "file": "scheduler-data:media/reels/tf-153.mp4",
+  "academy": true
+ },
+ {
+  "id": "154",
+  "date": "2027-01-01",
+  "slot": "20:00",
+  "format": "hook+list x4+phone+cta",
+  "topic": "أول تحدي بـ2027 - 3 أسئلة: CSS background-color، Python def، HTTP 80",
+  "file": "scheduler-data:media/reels/tf-154.mp4",
+  "academy": true
  }
 ]

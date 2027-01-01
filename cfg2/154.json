@@ -1,0 +1,15 @@
+{
+ "accent": "#38bdf8",
+ "accent2": "#f472b6",
+ "bpm": 112,
+ "seed": 154,
+ "scenes": [
+  {"type": "hook", "kick": "أكاديمية تكنو فاكت", "lines": ["أول تحدي", "<span class='hl2'>بـ2027</span>"], "say": "أول تحدي بالسنة، جاهز؟"},
+  {"type": "list", "title": "بالـ CSS، أي خاصية<br>بتغيّر <span class='hl'>لون الخلفية</span>؟", "items": ["color", "background-color", "border"], "say": "بالـ CSS، أي خاصية بتغيّر لون الخلفية؟ color، ولا background-color، ولا border؟"},
+  {"type": "list", "title": "بالـ Python، أي كلمة<br>بتعرّف <span class='hl'>دالة</span>؟", "items": ["def", "func", "var"], "say": "بالبايثون، أي كلمة بتعرّف دالة؟ def، ولا func، ولا var؟"},
+  {"type": "list", "title": "شو رقم المنفذ<br>الافتراضي لـ<span class='hl'>HTTP</span>؟", "items": ["21", "80", "443"], "say": "وبالشبكات، شو المنفذ الافتراضي لـ HTTP؟ واحد وعشرين، ولا تمانين، ولا أربعمية تلاتة وأربعين؟"},
+  {"type": "list", "title": "<span class='hl'>الأجوبة</span>", "items": ["الأول background-color", "التاني def", "التالت 80"], "say": "الأجوبة: الأول background-color، التاني def، والتالت تمانين. كم جبت؟"},
+  {"type": "phone", "img": "academy-exam.jpg", "label": "الامتحان <span class='hl'>الحقيقي</span>", "badges": ["40 سؤال", "60 دقيقة", "النجاح 70%"], "scroll": 0, "say": "بالامتحان الحقيقي أربعين سؤال بساعة، والنجاح من سبعين بالمية."},
+  {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+ ]
+}
