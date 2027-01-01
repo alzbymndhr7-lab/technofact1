@@ -1,5 +1,27 @@
 [
   {
+    "slug": "iphone-system-data-storage",
+    "date": "2027-01-01",
+    "tags": [
+      "iphone",
+      "storage",
+      "ios"
+    ],
+    "cover": "images/2027/cover-iphone-system-data-storage.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "بيانات النظام تأخذ مساحة كبيرة في الآيفون؟ الحل بالترتيب",
+      "excerpt": "بيانات النظام تاخذ مساحة كبيرة في الآيفون؟ هذه أسبابها وخطوات تقليلها بالترتيب، وما الذي تقوله Apple عنها."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 5,
+    "updated": "2027-01-01"
+  },
+  {
     "slug": "whatsapp-stops-old-iphones-january-2027",
     "date": "2027-01-01",
     "tags": [
