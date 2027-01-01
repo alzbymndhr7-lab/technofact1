@@ -1,5 +1,28 @@
 [
   {
+    "slug": "outlook-hotmail-account-locked",
+    "date": "2027-01-01",
+    "tags": [
+      "outlook",
+      "hotmail",
+      "microsoft",
+      "security"
+    ],
+    "cover": "images/2027/cover-outlook-hotmail-account-locked.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "حساب هوتميل مقفل؟ طريقة فك قفل حساب Outlook خطوة بخطوة",
+      "excerpt": "حساب هوتميل مقفل؟ اعرف هل هو حظر مؤقت أم قفل بسبب الشروط، وكيف تفتحه برمز الأمان أو نموذج المراجعة الرسمي من مايكروسوفت."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2027-01-01"
+  },
+  {
     "slug": "transfer-whatsapp-android-to-iphone",
     "date": "2026-12-31",
     "tags": [
