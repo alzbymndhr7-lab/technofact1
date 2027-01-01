@@ -1,5 +1,28 @@
 [
   {
+    "slug": "whatsapp-stops-old-iphones-january-2027",
+    "date": "2027-01-01",
+    "tags": [
+      "whatsapp",
+      "iphone",
+      "ios",
+      "security"
+    ],
+    "cover": "images/2027/cover-whatsapp-stops-old-iphones-january-2027.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "واتساب سيتوقف عن العمل على الآيفون في يناير: هل جهازك منها؟",
+      "excerpt": "واتساب سيتوقف عن العمل على الآيفون بنسخ iOS الضعيفة من يناير 2027؛ اعرف إن كان جهازك معنيًّا وكيف تحدّثه دون فقدان محادثاتك."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 7,
+    "updated": "2027-01-01"
+  },
+  {
     "slug": "outlook-hotmail-account-locked",
     "date": "2027-01-01",
     "tags": [
