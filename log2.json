@@ -482,5 +482,23 @@
   "topic": "أول تحدي بـ2027 - 3 أسئلة: CSS background-color، Python def، HTTP 80",
   "file": "scheduler-data:media/reels/tf-154.mp4",
   "academy": true
+ },
+ {
+  "id": "155",
+  "date": "2027-01-02",
+  "slot": "12:00",
+  "format": "hook+list x2+phone x2+cta",
+  "topic": "تحدي Windows: Win+L قفل الجهاز",
+  "file": "scheduler-data:media/reels/tf-155.mp4",
+  "academy": true
+ },
+ {
+  "id": "156",
+  "date": "2027-01-02",
+  "slot": "20:00",
+  "format": "hook+list+phone+list+cta",
+  "topic": "إنت نايم وموقعك شغّال: بيجاوب الزبون بالليل + الباقات",
+  "file": "scheduler-data:media/reels/tf-156.mp4",
+  "academy": false
  }
 ]

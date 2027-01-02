@@ -1,0 +1,14 @@
+{
+ "accent": "#38bdf8",
+ "accent2": "#a78bfa",
+ "bpm": 104,
+ "seed": 155,
+ "scenes": [
+  {"type": "hook", "kick": "تحدي Windows", "lines": ["قمت عن الجهاز؟", "<span class='hl2'>سكّره بكبستين</span>"], "say": "قمت عن الجهاز؟ سكّره بكبستين."},
+  {"type": "list", "title": "أي اختصار بيقفل<br><span class='hl'>الجهاز</span> فوراً؟", "items": ["Win + D", "Win + L", "Win + E"], "say": "أي اختصار بيقفل الجهاز فوراً؟ Win D، ولا Win L، ولا Win E؟"},
+  {"type": "list", "title": "<span class='hl'>الجواب</span>", "items": ["Win + L", "بيقفل الشاشة", "وبترجع بكلمة السر"], "say": "الجواب: Win L. بيقفل الشاشة، وما بترجع إلا بكلمة السر."},
+  {"type": "phone", "img": "academy-exam.jpg", "label": "امتحان <span class='hl'>Windows</span>", "badges": ["4 مستويات", "40 سؤال", "60 دقيقة"], "scroll": 0.2, "say": "وبأكاديمية تكنو فاكت في امتحان ويندوز بأربع مستويات، أربعين سؤال بستين دقيقة."},
+  {"type": "phone", "img": "certificate.jpg", "label": "ونجحت؟ <span class='hl'>شهادتك</span>", "badges": ["اسمك عربي وإنجليزي", "رمز QR للتحقق"], "scroll": 0, "say": "وإذا جبت سبعين بالمية، بتاخذ شهادة باسمك مع رمز تحقق."},
+  {"type": "cta", "title": "اختبر خبرتك<br><span class='hl2'>وخذ شهادتك</span>", "pill": "امتحان + شهادة", "phone": "+962 79 158 7603", "note": "الرابط بالبايو", "say": "اختبر خبرتك وخذ شهادتك. الرابط بالبايو."}
+ ]
+}
