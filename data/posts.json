@@ -1,5 +1,28 @@
 [
   {
+    "slug": "phone-prices-rise-2027-pixel-11",
+    "date": "2027-01-02",
+    "tags": [
+      "phones",
+      "prices",
+      "google",
+      "samsung"
+    ],
+    "cover": "images/2027/cover-phone-prices-rise-2027-pixel-11.webp",
+    "status": "published",
+    "featured": false,
+    "ar": {
+      "title": "ارتفاع أسعار الهواتف 2027: جوجل ترفع بكسل 11، ماذا تفعل؟",
+      "excerpt": "نعم، ارتفاع أسعار الهواتف 2027 بدأ: جوجل رفعت أسعار بكسل 11 وتقارير عن زيادة سامسونج بسبب أزمة الذاكرة، إليك ما تفعله."
+    },
+    "en": {
+      "title": "",
+      "excerpt": ""
+    },
+    "readMin": 6,
+    "updated": "2027-01-02"
+  },
+  {
     "slug": "iphone-system-data-storage",
     "date": "2027-01-01",
     "tags": [
